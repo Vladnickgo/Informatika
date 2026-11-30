@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тема 13. Основи статистичного аналізу даних. Ряди даних</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #d97706;
+      --amber-dark: #92400e;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --green-border: #bbf7d0;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Панель керування (приховується під час друку) */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-info {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Шапка заняття */
+    .lesson-header {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid var(--primary-border);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge-blue {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-teal {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.7rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+
+    .header-meta-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+    }
+
+    .header-meta-grid p {
+      margin: 0 0 6px;
+    }
+
+    .header-meta-grid p:last-child {
+      margin-bottom: 0;
+    }
+
+    .plan-list {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    /* Основні секції */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-page);
+      font-size: 1.35rem;
+      color: #0f172a;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Захист від розривів при друці */
+    .keep-together {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .definition-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pedagogy-box {
+      background: var(--teal-light);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pedagogy-title {
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .warning-box {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Картка окремої статистичної характеристики */
+    .stat-block {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .stat-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .stat-block-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .excel-pill {
+      font-family: Consolas, 'Courier New', monospace;
+      background: var(--green-light);
+      color: #15803d;
+      border: 1px solid var(--green-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Математичні формули */
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      font-size: 1.05rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+
+    .fraction-num {
+      border-bottom: 1.5px solid #0f172a;
+      padding: 0 6px 2px;
+    }
+
+    .fraction-den {
+      padding-top: 2px;
+    }
+
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    .sqrt-symbol {
+      font-size: 2.1rem;
+      line-height: 1;
+      margin-right: 2px;
+      font-weight: 300;
+    }
+
+    .sqrt-content {
+      border-top: 1.5px solid #0f172a;
+      padding-top: 3px;
+    }
+
+    /* Код / формули */
+    code {
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+
+    /* Сітки */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Діаграми */
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Таблиці даних */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 11px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    td.text-left, th.text-left {
+      text-align: left;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .table-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin: 14px 0 6px;
+      font-size: 0.98rem;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Імітація табличного процесора (Excel / Google Таблиці) */
+    .sheet-table th {
+      background: #e2e8f0;
+      color: #334155;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 5px 8px;
+    }
+
+    .sheet-row-num {
+      background: #e2e8f0 !important;
+      color: #334155;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      width: 36px;
+    }
+
+    .sheet-formula-cell {
+      background: #f0fdf4 !important;
+      font-family: Consolas, monospace;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    /* Практичні завдання */
+    .task-card {
+      border: 1px solid var(--primary-border);
+      background: #fafcff;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .file-tag {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: Consolas, monospace;
+    }
+
+    @media (max-width: 768px) {
+      .header-meta-grid, .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .lesson-header, .section-card {
+        padding: 18px;
+      }
+    }
+
+    /* ================= СТИЛІ ДЛЯ ДРУКУ (A4) ================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 13mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+        font-size: 10.2pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .lesson-header,
+      .section-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+      }
+
+      /* Сувора заборона розриву блоків між сторінками */
+      .lesson-header,
+      .header-meta-grid,
+      .keep-together,
+      .definition-box,
+      .pedagogy-box,
+      .warning-box,
+      .stat-block,
+      .formula-box,
+      .diagram-box,
+      .mini-card,
+      .task-card,
+      table,
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      h1, h2, h3, .section-title, .table-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Верхня панель керування -->
+    <div class="toolbar no-print">
+      <div class="toolbar-info">
+        <strong>Навчально-методичний посібник до заняття (Тема 13)</strong> • Оптимізовано для друку на А4
+      </div>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Роздрукувати конспект
+      </button>
+    </div>
+
+    <!-- ШАПКА ЗАНЯТТЯ -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge badge-blue">Дисципліна: Інформатика</span>
+        <span class="badge badge-teal">Спеціальність: Вчитель початкової школи та інформатики</span>
+        <span class="badge badge-amber">Рівень: Базовий (Початковий)</span>
+      </div>
+      <h1>Тема 13. Основи статистичного аналізу даних. Ряди даних. Обчислення основних статистичних характеристик вибірки</h1>
+      
+      <div class="header-meta-grid">
+        <div>
+          <p><strong>Мета заняття:</strong> ознайомитися з поняттями вибірки та ряду даних, формулами й способами обчислення основних статистичних характеристик (<em>середнього арифметичного, моди, медіани, стандартного відхилення</em>); розвивати вміння використовувати табличний процесор у професійній діяльності вчителя; виховувати уважність і цілеспрямованість.</p>
+          <p><strong>Обладнання:</strong> ПЕОМ, табличний процесор (Microsoft Excel / Google Таблиці), опорні конспекти.</p>
+        </div>
+        <div>
+          <strong>План заняття:</strong>
+          <ol class="plan-list">
+            <li>Аналіз рядів даних</li>
+            <li>Статистичні характеристики ряду даних</li>
+            <li>Практикум: розв’язування задач на ПК</li>
+          </ol>
+        </div>
+      </div>
+    </header>
+
+    <!-- РОЗДІЛ 1: АКТУАЛІЗАЦІЯ ТА ОСНОВНІ ПОНЯТТЯ -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <span class="section-num">1</span>
+        Аналіз рядів даних: вибірка, репрезентативність та візуалізація
+      </h2>
+
+      <h3>1.1. Актуалізація опорних знань (обговорення перед вивченням теми)</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <strong>1. Середнє арифметичне</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">
+            <strong>Як обчислити?</strong> Додати всі числа і поділити суму на їх кількість.<br>
+            <strong>Навіщо?</strong> Для виведення семестрової оцінки учня, середньої температури за тиждень або середньої швидкості руху.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>2. Ряди даних у таблицях</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">
+            <strong>Що це?</strong> Послідовність однорідних значень у рядку чи стовпці таблиці, за якою будують діаграму.<br>
+            <strong>Приклад:</strong> стовпець із кількістю опадів за кожен місяць року.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>3. Опитування та анкети</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">
+            <strong>Мета:</strong> швидко зібрати думки чи показники групи людей.<br>
+            <strong>У школі:</strong> вибір гуртків для першокласників, улюблених страв у шкільній їдальні.
+          </p>
+        </div>
+      </div>
+
+      <h3>1.2. Наука статистика, вибірка та ряди даних</h3>
+      <p>
+        У багатьох дослідженнях для виявлення закономірностей, формулювання висновків та прогнозування потрібно опрацювати великі обсяги інформації. Методи збирання, опрацювання й аналізу даних про масові явища вивчає наука <strong>статистика</strong> (від лат. <em>status</em> — стан), а напрям розвитку чи схильність певного явища називають <strong>тенденцією</strong>.
+      </p>
+
+      <div class="definition-box">
+        <strong>Вибірка</strong> — це певна частина об’єктів дослідження, відібрана з усієї множини (<em>генеральної сукупності</em>) для проведення вимірювань або опитування.<br>
+        <strong>Ряд даних</strong> — це впорядкована або записана у вигляді рядка чи стовпця таблиці сукупність числових значень певної ознаки, отриманих у результаті дослідження вибірки.
+      </div>
+
+      <p>
+        Наприклад, щоб дослідити зміну маси учнів 10-х класів України, ризик серцевих захворювань чи популярність продуктів харчування, неможливо обстежити мільйони людей. Тому формують вибірку, яка повинна відповідати двом головним вимогам:
+      </p>
+      <ul>
+        <li><strong>Масовість:</strong> чим більше об’єктів у вибірці, тим точнішими будуть висновки.</li>
+        <li><strong>Репрезентативність</strong> (від франц. <em>représentatif</em> — показовий, типовий): вибірка має відображати структуру всієї сукупності (наприклад, охоплювати учнів із різних регіонів України, із міст і сіл, різної статі).</li>
+      </ul>
+
+      <!-- Діаграма 1: Від генеральної сукупності до статистичних висновків -->
+      <div class="diagram-box">
+        <svg width="780" height="170" viewBox="0 0 780 170" xmlns="http://www.w3.org/2000/svg">
+          <!-- Блок 1 -->
+          <rect x="10" y="25" width="165" height="115" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+          <text x="92" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Уся сукупність</text>
+          <text x="92" y="72" text-anchor="middle" font-size="11.5" fill="#475569">(Мільйони об'єктів)</text>
+          <circle cx="65" cy="105" r="5" fill="#94a3b8"/><circle cx="82" cy="98" r="5" fill="#2563eb"/>
+          <circle cx="100" cy="108" r="5" fill="#94a3b8"/><circle cx="118" cy="96" r="5" fill="#2563eb"/>
+          <circle cx="74" cy="120" r="5" fill="#2563eb"/><circle cx="95" cy="123" r="5" fill="#94a3b8"/>
+          <circle cx="114" cy="118" r="5" fill="#94a3b8"/>
+
+          <line x1="175" y1="82" x2="210" y2="82" stroke="#2563eb" stroke-width="2.2"/>
+          <polygon points="210,77 220,82 210,87" fill="#2563eb"/>
+
+          <!-- Блок 2 -->
+          <rect x="222" y="25" width="175" height="115" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="309" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Вибірка</text>
+          <text x="309" y="74" text-anchor="middle" font-size="11.5" fill="#1e40af">✓ Масова (достатня)</text>
+          <text x="309" y="93" text-anchor="middle" font-size="11.5" fill="#1e40af">✓ Репрезентативна</text>
+          <text x="309" y="114" text-anchor="middle" font-size="11" fill="#475569">(Типова модель цілого)</text>
+
+          <line x1="397" y1="82" x2="432" y2="82" stroke="#2563eb" stroke-width="2.2"/>
+          <polygon points="432,77 442,82 432,87" fill="#2563eb"/>
+
+          <!-- Блок 3 -->
+          <rect x="444" y="25" width="155" height="115" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="521" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Таблиця і ряди</text>
+          <rect x="466" y="66" width="110" height="56" rx="4" fill="#ffffff" stroke="#0d9488"/>
+          <line x1="466" y1="84" x2="576" y2="84" stroke="#0d9488"/>
+          <line x1="466" y1="103" x2="576" y2="103" stroke="#0d9488"/>
+          <line x1="510" y1="66" x2="510" y2="122" stroke="#0d9488"/>
+          <line x1="544" y1="66" x2="544" y2="122" stroke="#0d9488"/>
+
+          <line x1="599" y1="82" x2="634" y2="82" stroke="#0d9488" stroke-width="2.2"/>
+          <polygon points="634,77 644,82 634,87" fill="#0d9488"/>
+
+          <!-- Блок 4 -->
+          <rect x="646" y="25" width="124" height="115" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="708" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Аналіз</text>
+          <text x="708" y="75" text-anchor="middle" font-size="11.5" fill="#334155">• Характеристики</text>
+          <text x="708" y="94" text-anchor="middle" font-size="11.5" fill="#334155">• Діаграми</text>
+          <text x="708" y="113" text-anchor="middle" font-size="11.5" fill="#334155">• Прогнози</text>
+        </svg>
+        <div class="diagram-caption">Рис. 1. Етапи статистичного дослідження: від формування репрезентативної вибірки до аналізу рядів даних.</div>
+      </div>
+
+      <h3>1.3. Приклади вибірок і рядів даних (Таблиці 2.1 та 2.2)</h3>
+      <p>
+        Команда учнівства України бере участь у Міжнародних олімпіадах з інформатики (IOI) з 1992 року (склад команди кожної країни — 4 учні; у 2016 році команда України участі не брала). У <strong>Таблиці 2.1</strong> вибіркою є вказані роки, а рядами даних — загальна кількість медалей та кількість медалей кожного ґатунку.
+      </p>
+
+      <div class="keep-together">
+        <div class="table-title">Таблиця 2.1. Результати виступу команди учнівства України на міжнародних олімпіадах з інформатики за 2005–2017 роки</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Рік</th>
+              <td>2005</td><td>2006</td><td>2007</td><td>2008</td><td>2009</td><td>2010</td>
+              <td>2011</td><td>2012</td><td>2013</td><td>2014</td><td>2015</td><td>2017</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Кількість медалей</th>
+              <td>4</td><td>4</td><td>4</td><td>3</td><td>4</td><td>3</td>
+              <td>3</td><td>4</td><td>4</td><td>3</td><td>4</td><td>3</td>
+            </tr>
+            <tr>
+              <th>Золоті</th>
+              <td>2</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td>
+              <td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td>
+            </tr>
+            <tr>
+              <th>Срібні</th>
+              <td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td>
+              <td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>2</td>
+            </tr>
+            <tr>
+              <th>Бронзові</th>
+              <td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td>
+              <td>2</td><td>2</td><td>3</td><td>2</td><td>1</td><td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top: 14px;">
+        Інший приклад — динаміка посівних площ та врожайності соняшнику в Україні (<strong>Мал. 2.2</strong> та <strong>Таблиця 2.2</strong>). За допомогою комбінованої діаграми легко простежити тенденцію зростання обох показників.
+      </p>
+
+      <div class="grid-2 keep-together" style="align-items: center;">
+        <div>
+          <div class="table-title" style="margin-top:0;">Таблиця 2.2. Урожайність та посівна площа соняшнику в Україні (2006–2015 рр.)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Рік</th>
+                <th>Урожайність, т/га</th>
+                <th>Посівна площа, млн га</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2006</td><td>1,34</td><td>4,2</td></tr>
+              <tr><td>2007</td><td>1,16</td><td>3,6</td></tr>
+              <tr><td>2008</td><td>1,52</td><td>4,4</td></tr>
+              <tr><td>2009</td><td>1,50</td><td>4,3</td></tr>
+              <tr><td>2010</td><td>1,59</td><td>4,5</td></tr>
+              <tr><td>2011</td><td>1,66</td><td>4,6</td></tr>
+              <tr><td>2012</td><td>1,65</td><td>5,0</td></tr>
+              <tr><td>2013</td><td>2,17</td><td>5,2</td></tr>
+              <tr><td>2014</td><td>1,95</td><td>5,3</td></tr>
+              <tr><td>2015</td><td>2,16</td><td>5,3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Діаграма 2: Відтворення Мал. 2.2 (Динаміка соняшнику) -->
+        <div class="diagram-box" style="margin:0;">
+          <svg width="440" height="340" viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg">
+            <text x="220" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Динаміка площі та врожайності (2006–2015)</text>
+            
+            <!-- Легенда -->
+            <rect x="65" y="30" width="14" height="10" fill="#f59e0b" rx="2"/>
+            <text x="84" y="39" font-size="11" fill="#334155">Площа (млн га)</text>
+            <line x1="195" y1="35" x2="215" y2="35" stroke="#16a34a" stroke-width="2.5"/>
+            <circle cx="205" cy="35" r="3.5" fill="#16a34a"/>
+            <text x="220" y="39" font-size="11" fill="#334155">Урожайність (т/га)</text>
+
+            <!-- Сітка та осі -->
+            <line x1="55" y1="52" x2="55" y2="305" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="55" y1="305" x2="415" y2="305" stroke="#64748b" stroke-width="1.5"/>
+
+            <!-- Рядки 2006 - 2015 (крок по Y = 25px) -->
+            <!-- 2006: площа 4.2 (w=210), урож 1.34 (x=55+134=189) -->
+            <text x="48" y="68" text-anchor="end" font-size="11" fill="#334155">2006</text>
+            <rect x="56" y="57" width="210" height="14" fill="#fbbf24" rx="2"/>
+            <text x="272" y="68" font-size="10.5" fill="#92400e">4,2</text>
+
+            <!-- 2007: площа 3.6 (w=180), урож 1.16 (x=171) -->
+            <text x="48" y="93" text-anchor="end" font-size="11" fill="#334155">2007</text>
+            <rect x="56" y="82" width="180" height="14" fill="#fbbf24" rx="2"/>
+            <text x="242" y="93" font-size="10.5" fill="#92400e">3,6</text>
+
+            <!-- 2008: площа 4.4 (w=220), урож 1.52 (x=207) -->
+            <text x="48" y="118" text-anchor="end" font-size="11" fill="#334155">2008</text>
+            <rect x="56" y="107" width="220" height="14" fill="#fbbf24" rx="2"/>
+            <text x="282" y="118" font-size="10.5" fill="#92400e">4,4</text>
+
+            <!-- 2009: площа 4.3 (w=215), урож 1.50 (x=205) -->
+            <text x="48" y="143" text-anchor="end" font-size="11" fill="#334155">2009</text>
+            <rect x="56" y="132" width="215" height="14" fill="#fbbf24" rx="2"/>
+            <text x="277" y="143" font-size="10.5" fill="#92400e">4,3</text>
+
+            <!-- 2010: площа 4.5 (w=225), урож 1.59 (x=214) -->
+            <text x="48" y="168" text-anchor="end" font-size="11" fill="#334155">2010</text>
+            <rect x="56" y="157" width="225" height="14" fill="#fbbf24" rx="2"/>
+            <text x="287" y="168" font-size="10.5" fill="#92400e">4,5</text>
+
+            <!-- 2011: площа 4.6 (w=230), урож 1.66 (x=221) -->
+            <text x="48" y="193" text-anchor="end" font-size="11" fill="#334155">2011</text>
+            <rect x="56" y="182" width="230" height="14" fill="#fbbf24" rx="2"/>
+            <text x="292" y="193" font-size="10.5" fill="#92400e">4,6</text>
+
+            <!-- 2012: площа 5.0 (w=250), урож 1.65 (x=220) -->
+            <text x="48" y="218" text-anchor="end" font-size="11" fill="#334155">2012</text>
+            <rect x="56" y="207" width="250" height="14" fill="#fbbf24" rx="2"/>
+            <text x="312" y="218" font-size="10.5" fill="#92400e">5,0</text>
+
+            <!-- 2013: площа 5.2 (w=260), урож 2.17 (x=272) -->
+            <text x="48" y="243" text-anchor="end" font-size="11" fill="#334155">2013</text>
+            <rect x="56" y="232" width="260" height="14" fill="#fbbf24" rx="2"/>
+            <text x="322" y="243" font-size="10.5" fill="#92400e">5,2</text>
+
+            <!-- 2014: площа 5.3 (w=265), урож 1.95 (x=250) -->
+            <text x="48" y="268" text-anchor="end" font-size="11" fill="#334155">2014</text>
+            <rect x="56" y="257" width="265" height="14" fill="#fbbf24" rx="2"/>
+            <text x="327" y="268" font-size="10.5" fill="#92400e">5,3</text>
+
+            <!-- 2015: площа 5.3 (w=265), урож 2.16 (x=271) -->
+            <text x="48" y="293" text-anchor="end" font-size="11" fill="#334155">2015</text>
+            <rect x="56" y="282" width="265" height="14" fill="#fbbf24" rx="2"/>
+            <text x="327" y="293" font-size="10.5" fill="#92400e">5,3</text>
+
+            <!-- Графік урожайності (зелена лінія поверх смуг) -->
+            <polyline points="189,64 171,89 207,114 205,139 214,164 221,189 220,214 272,239 250,264 271,289"
+                      fill="none" stroke="#15803d" stroke-width="2.5"/>
+            <circle cx="189" cy="64" r="4" fill="#15803d"/><text x="182" y="60" font-size="9.5" font-weight="bold" fill="#14532d">1,34</text>
+            <circle cx="171" cy="89" r="4" fill="#15803d"/><text x="164" y="85" font-size="9.5" font-weight="bold" fill="#14532d">1,16</text>
+            <circle cx="207" cy="114" r="4" fill="#15803d"/><text x="200" y="110" font-size="9.5" font-weight="bold" fill="#14532d">1,52</text>
+            <circle cx="205" cy="139" r="4" fill="#15803d"/>
+            <circle cx="214" cy="164" r="4" fill="#15803d"/>
+            <circle cx="221" cy="189" r="4" fill="#15803d"/>
+            <circle cx="220" cy="214" r="4" fill="#15803d"/>
+            <circle cx="272" cy="239" r="4" fill="#15803d"/><text x="278" y="236" font-size="9.5" font-weight="bold" fill="#14532d">2,17</text>
+            <circle cx="250" cy="264" r="4" fill="#15803d"/>
+            <circle cx="271" cy="289" r="4" fill="#15803d"/><text x="278" y="286" font-size="9.5" font-weight="bold" fill="#14532d">2,16</text>
+          </svg>
+          <div class="diagram-caption">Мал. 2.2 (векторна реконструкція). Комбінована візуалізація двох рядів даних.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2: СТАТИСТИЧНІ ХАРАКТЕРИСТИКИ -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <span class="section-num">2</span>
+        Основні статистичні характеристики ряду даних
+      </h2>
+
+      <p>
+        Щоб охарактеризувати великий масив чисел кількома показовими значеннями, у статистиці використовують чотири базові характеристики: <strong>середнє арифметичне</strong>, <strong>стандартне відхилення</strong>, <strong>моду</strong> та <strong>медіану</strong>.
+      </p>
+
+      <!-- 2.1. СЕРЕДНЄ АРИФМЕТИЧНЕ -->
+      <div class="stat-block">
+        <div class="stat-block-header">
+          <span class="stat-block-title">1. Середнє арифметичне (x₀)</span>
+          <span class="excel-pill">Excel / Таблиці: =AVERAGE(діапазон)</span>
+        </div>
+        <p>
+          <strong>Середнім арифметичним</strong> <em>n</em> чисел називається сума цих чисел, поділена на їх кількість <em>n</em>. Змістовно воно показує, яким було б кожне значення в ряді, якби всі вони були однаковими.
+        </p>
+        <div class="formula-box">
+          <i>x</i><sub>0</sub> =
+          <span class="fraction">
+            <span class="fraction-num"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + … + <i>x</i><sub>n</sub></span>
+            <span class="fraction-den"><i>n</i></span>
+          </span>
+        </div>
+
+        <div class="grid-2" style="align-items: center; margin-top: 10px;">
+          <div>
+            <p><strong>Приклад (Мал. 2.8):</strong> середня врожайність соняшнику за 2006–2015 роки обчислюється формулою <code>=AVERAGE(B2:B11)</code> і становить <strong>1,67 т/га</strong>. Аргументами функції можуть бути діапазони клітинок, окремі клітинки або їх комбінації, наприклад: <code>=AVERAGE(B2:D5; E4; E7)</code>.</p>
+            <p style="margin-bottom:0;"><strong>Коли середнє «обманює»?</strong> Якщо в ряді є різкі стрибки (наприклад, зарплати 10 000, 11 000, 12 000 та 90 000 грн), середнє арифметичне не відображає реальної картини більшості.</p>
+          </div>
+          <div>
+            <!-- Імітація скріншота Мал. 2.8 -->
+            <table class="sheet-table" style="margin:0; font-size:0.84rem;">
+              <thead>
+                <tr>
+                  <th colspan="3" style="text-align:left; background:#f1f5f9; color:#0f172a;">
+                    <span style="color:#2563eb; font-weight:bold;">B12</span> &nbsp;|&nbsp; <i>fx</i> &nbsp;<code>=AVERAGE(B2:B11)</code>
+                  </th>
+                </tr>
+                <tr>
+                  <th></th><th>A</th><th>B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="sheet-row-num">1</td><td><strong>Рік</strong></td><td><strong>Урожайність, т/га</strong></td></tr>
+                <tr><td class="sheet-row-num">2</td><td>2006</td><td>1,34</td></tr>
+                <tr><td class="sheet-row-num">3</td><td>2007</td><td>1,16</td></tr>
+                <tr><td class="sheet-row-num">…</td><td>…</td><td>…</td></tr>
+                <tr><td class="sheet-row-num">11</td><td>2015</td><td>2,16</td></tr>
+                <tr>
+                  <td class="sheet-row-num">12</td>
+                  <td style="color:#1d4ed8; font-weight:bold;">Середнє</td>
+                  <td class="sheet-formula-cell" style="border:2px solid #2563eb; color:#1d4ed8;">1,67</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2. СТАНДАРТНЕ ВІДХИЛЕННЯ -->
+      <div class="stat-block">
+        <div class="stat-block-header">
+          <span class="stat-block-title">2. Стандартне відхилення (S)</span>
+          <span class="excel-pill">Excel / Таблиці: =STDEV.P(діапазон) або =STDEV(діапазон)</span>
+        </div>
+        <p>
+          <strong>Стандартне відхилення</strong> показує, наскільки широко розсіяні значення ряду даних відносно їхнього середнього арифметичного <i>x</i><sub>0</sub>. Чим менше <i>S</i>, тим щільніше числа групуються навколо середнього і тим надійнішим є середнє арифметичне.
+        </p>
+
+        <div class="formula-box">
+          <i>S</i> =
+          <span class="sqrt-wrap">
+            <span class="sqrt-symbol">√</span>
+            <span class="sqrt-content">
+              <span class="fraction">
+                <span class="fraction-num">(<i>x</i><sub>1</sub> − <i>x</i><sub>0</sub>)<sup>2</sup> + (<i>x</i><sub>2</sub> − <i>x</i><sub>0</sub>)<sup>2</sup> + … + (<i>x</i><sub>n</sub> − <i>x</i><sub>0</sub>)<sup>2</sup></span>
+                <span class="fraction-den"><i>n</i></span>
+              </span>
+            </span>
+          </span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+            <strong>Ряд А (однорідні дані):</strong> <code>2,5; 2,8; 2,3; 2,55; 2,47</code><br>
+            Середнє: <i>x</i><sub>0</sub> = <strong>2,524</strong><br>
+            Стандартне відхилення: <strong>S ≈ 0,16</strong> (дуже мале — середнє добре описує весь ряд).
+          </div>
+          <div class="mini-card" style="background:#fffbeb; border-color:#fde68a;">
+            <strong>Ряд Б (великий розкид):</strong> <code>4,7; 6,2; 5,1; 12,4; 14,1</code><br>
+            Середнє: <i>x</i><sub>0</sub> = <strong>8,5</strong><br>
+            Стандартне відхилення: <strong>S ≈ 3,95</strong> (велике — числа далекі від середнього).
+          </div>
+        </div>
+
+        <!-- Діаграма 3: Візуалізація стандартного відхилення -->
+        <div class="diagram-box" style="margin-bottom: 6px;">
+          <svg width="740" height="150" viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ряд А -->
+            <text x="15" y="34" font-size="12.5" font-weight="bold" fill="#15803d">Ряд А (S ≈ 0,16):</text>
+            <line x1="150" y1="30" x2="700" y2="30" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Шкала 2..15 (1 од. = 40px, старт x=170 для 2) -->
+            <rect x="184" y="18" width="14" height="24" rx="4" fill="#bbf7d0" stroke="#16a34a"/>
+            <line x1="191" y1="12" x2="191" y2="48" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+            <circle cx="182" cy="30" r="4.5" fill="#15803d"/>
+            <circle cx="190" cy="30" r="4.5" fill="#15803d"/>
+            <circle cx="192" cy="30" r="4.5" fill="#15803d"/>
+            <circle cx="202" cy="30" r="4.5" fill="#15803d"/>
+            <text x="220" y="34" font-size="11.5" fill="#166534">Точки щільно зібрані біля x₀ = 2,524</text>
+
+            <!-- Ряд Б -->
+            <text x="15" y="96" font-size="12.5" font-weight="bold" fill="#b45309">Ряд Б (S ≈ 3,95):</text>
+            <line x1="150" y1="92" x2="700" y2="92" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="272" y="80" width="316" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
+            <line x1="430" y1="74" x2="430" y2="110" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="430" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">x₀ = 8,5</text>
+
+            <circle cx="278" cy="92" r="5" fill="#d97706"/><text x="278" y="122" text-anchor="middle" font-size="10.5" fill="#475569">4,7</text>
+            <circle cx="294" cy="92" r="5" fill="#d97706"/><text x="294" y="135" text-anchor="middle" font-size="10.5" fill="#475569">5,1</text>
+            <circle cx="338" cy="92" r="5" fill="#d97706"/><text x="338" y="122" text-anchor="middle" font-size="10.5" fill="#475569">6,2</text>
+            <circle cx="586" cy="92" r="5" fill="#d97706"/><text x="586" y="122" text-anchor="middle" font-size="10.5" fill="#475569">12,4</text>
+            <circle cx="654" cy="92" r="5" fill="#d97706"/><text x="654" y="122" text-anchor="middle" font-size="10.5" fill="#475569">14,1</text>
+          </svg>
+          <div class="diagram-caption">Рис. 3. Геометричний зміст стандартного відхилення: чим ширша зона розкиду точок навколо середнього x₀, тим більше S.</div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
+          <strong>Примітка про функції табличного процесора:</strong> <code>=STDEV.P(...)</code> (або застаріла <code>=STDEVP</code>) ділить суму квадратів на <i>n</i> (для повної сукупності, як у формулі вище), а <code>=STDEV(...)</code> (або <code>=STDEV.S</code>) ділить на <i>n − 1</i> (для вибірки).
+        </p>
+      </div>
+
+      <!-- 2.3. МОДА -->
+      <div class="stat-block">
+        <div class="stat-block-header">
+          <span class="stat-block-title">3. Мода (M<sub>o</sub>)</span>
+          <span class="excel-pill">Excel / Таблиці: =MODE(діапазон)</span>
+        </div>
+        <p>
+          <strong>Мода</strong> — це значення в ряді даних, яке повторюється <strong>найчастіше</strong>. Якщо кілька значень трапляються з однаковою найбільшою частотою, кожне з них є модою (наприклад, у ряді <code>2, 3, 3, 2, 1</code> модами є і <strong>2</strong>, і <strong>3</strong>). Якщо всі числа в ряді різні — моди не існує (табличний процесор виведе помилку <code>#N/A</code> або <code>#Н/Д</code>).
+        </p>
+        <ul>
+          <li><strong>Практичне застосування:</strong> визначення найпопулярнішого розміру взуття чи одягу в магазині, найчастішої оцінки за контрольну роботу в класі, найпоширенішої ціни на ринку.</li>
+          <li><strong>Аналіз Таблиці 2.1 (Олімпіади IOI):</strong> мода загальної кількості медалей за 2005–2017 рр. дорівнює <strong>4</strong> (трапляється 7 разів), золотих медалей — <strong>0</strong>, срібних — <strong>1</strong>, бронзових — <strong>2</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- 2.4. МЕДІАНА -->
+      <div class="stat-block">
+        <div class="stat-block-header">
+          <span class="stat-block-title">4. Медіана (M<sub>e</sub>)</span>
+          <span class="excel-pill">Excel / Таблиці: =MEDIAN(діапазон)</span>
+        </div>
+        <p>
+          <strong>Медіаною впорядкованого ряду даних</strong> називається значення, яке стоїть рівно посередині впорядкованого за зростанням (або спаданням) ряду і поділяє його на дві рівні за кількістю елементів частини.
+        </p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Випадок 1: Непарна кількість членів</strong><br>
+            Ряд: <code>2; 3; <span style="color:#2563eb; font-weight:bold;">5</span>; 6; 7</code> (5 чисел)<br>
+            Медіана дорівнює середньому елементу: <strong>M<sub>e</sub> = 5</strong>.<br>
+            Для <code>2; 2; 4; <span style="color:#2563eb; font-weight:bold;">4</span>; 4; 5; 6</code> → <strong>M<sub>e</sub> = 4</strong>.
+          </div>
+          <div class="mini-card">
+            <strong>Випадок 2: Парна кількість членів</strong><br>
+            Ряд: <code>2; 3; <span style="color:#2563eb; font-weight:bold;">5; 6</span>; 7; 9</code> (6 чисел)<br>
+            Медіана дорівнює середньому арифметичному двох центральних чисел: <strong>(5 + 6) : 2 = 5,5</strong>.
+          </div>
+        </div>
+        <p style="margin-bottom:0;">
+          <strong>Практичне застосування:</strong> вибір оптимального місця для будівництва школи, дитячого садка, поліклініки чи магазину (розташування в точці медіани відстаней мінімізує сумарний шлях для всіх мешканців району).
+        </p>
+      </div>
+
+      <!-- Діаграма 4: Порівняння Середнього, Моди та Медіани -->
+      <div class="diagram-box">
+        <svg width="760" height="175" viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg">
+          <text x="380" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">Наочне порівняння характеристик на прикладі ряду: 2; 2; 3; 4; 9</text>
+
+          <!-- 5 стовпчиків значень -->
+          <rect x="130" y="105" width="46" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="153" y="125" text-anchor="middle" font-weight="bold" fill="#1e3a8a">2</text>
+
+          <rect x="200" y="105" width="46" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="223" y="125" text-anchor="middle" font-weight="bold" fill="#1e3a8a">2</text>
+
+          <rect x="270" y="90" width="46" height="45" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+          <text x="293" y="118" text-anchor="middle" font-weight="bold" fill="#0f766e">3</text>
+
+          <rect x="340" y="75" width="46" height="60" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+          <text x="363" y="110" text-anchor="middle" font-weight="bold" fill="#334155">4</text>
+
+          <rect x="410" y="35" width="46" height="100" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="433" y="90" text-anchor="middle" font-weight="bold" fill="#92400e">9</text>
+
+          <!-- Пояснення праворуч -->
+          <rect x="495" y="35" width="245" height="105" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="510" y="58" font-size="12" fill="#1e3a8a">● <strong>Мода = 2</strong> (найчастіше: 2 рази)</text>
+          <text x="510" y="82" font-size="12" fill="#0f766e">● <strong>Медіана = 3</strong> (стоїть у центрі)</text>
+          <text x="510" y="106" font-size="12" fill="#b45309">● <strong>Середнє = 4</strong> ((2+2+3+4+9)/5)</text>
+          <text x="510" y="127" font-size="10.5" fill="#64748b">(число 9 «потягнуло» середнє вгору)</text>
+        </svg>
+        <div class="diagram-caption">Рис. 4. Вплив аномально великого значення (9) на середнє арифметичне, моду та медіану.</div>
+      </div>
+
+      <!-- Зведена таблиця формул для Таблиці 2.1 -->
+      <div class="keep-together">
+        <div class="table-title">Зведена таблиця обчислення всіх характеристик для Таблиці 2.1 (Олімпіади з інформатики)</div>
+        <table class="sheet-table">
+          <thead>
+            <tr>
+              <th>Показник</th>
+              <th>Формула у стовпці B (Кількість медалей)</th>
+              <th>Усього медалей (B2:B13)</th>
+              <th>Золоті (C2:C13)</th>
+              <th>Срібні (D2:D13)</th>
+              <th>Бронзові (E2:E13)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left"><strong>Середнє</strong></td>
+              <td class="sheet-formula-cell"><code>=AVERAGE(B2:B13)</code></td>
+              <td>3,58</td><td>0,58</td><td>1,42</td><td>1,58</td>
+            </tr>
+            <tr>
+              <td class="text-left"><strong>Стандартне відхилення</strong></td>
+              <td class="sheet-formula-cell"><code>=STDEV(B2:B13)</code></td>
+              <td>0,51</td><td>0,67</td><td>0,67</td><td>0,79</td>
+            </tr>
+            <tr>
+              <td class="text-left"><strong>Мода</strong></td>
+              <td class="sheet-formula-cell"><code>=MODE(B2:B13)</code></td>
+              <td>4</td><td>0</td><td>1</td><td>2</td>
+            </tr>
+            <tr>
+              <td class="text-left"><strong>Медіана</strong></td>
+              <td class="sheet-formula-cell"><code>=MEDIAN(B2:B13)</code></td>
+              <td>4</td><td>0,5</td><td>1</td><td>2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pedagogy-box">
+        <div class="pedagogy-title">Методичний місток у початкову школу</div>
+        У 3–4 класах (галузь «Інформатика» та «Математика») діти вчаться збирати дані, будувати прості таблиці й стовпчасті діаграми. Щоб пояснити складні терміни без формул, використайте ігрові образи:
+        <ul style="margin-bottom:0; margin-top:6px;">
+          <li><strong>Мода — «Чемпіон популярності»:</strong> провели в класі голосування за улюблену казку або фрукт; той варіант, за який підняли найбільше рук — це і є <em>мода</em>.</li>
+          <li><strong>Медіана — «Центральний гравець»:</strong> вишикували учнів класу за зростом від найнижчого до найвищого; учень, який стоїть рівно посередині шеренги — це <em>медіана</em>.</li>
+          <li><strong>Середнє арифметичне — «Порівну для всіх»:</strong> у Петрика 2 цукерки, у Оленки 4, у Максима 6; склали всі в кошик і поділили порівну — кожному дісталося по 4 цукерки.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3: ПРАКТИЧНА РОБОТА НА ПК -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <span class="section-num">3</span>
+        Працюємо з комп’ютером: розв’язування практичних задач
+      </h2>
+
+      <div class="warning-box">
+        <strong>Увага! Безпека життєдіяльності:</strong> під час роботи з комп’ютером дотримуйтеся санітарно-гігієнічних норм: сидіть рівно на відстані 50–70 см від екрана, не торкайтеся дротів живлення та роз’ємів, кожні 20–25 хвилин робіть гімнастику для очей.
+      </div>
+
+      <!-- Навчальна задача (бігуни) -->
+      <div class="task-card">
+        <div class="task-header">
+          <span>Навчальна задача з розбором. Відбір фіналістів у легкій атлетиці</span>
+          <span class="badge badge-blue">Інструктаж + Аналіз</span>
+        </div>
+        <p>
+          <strong>Умова:</strong> На шкільних змаганнях із легкої атлетики проводять два півфінальних забіги. У фінал проходить половина учасників кожного півфіналу (5 із 10). Обчисліть середнє арифметичне, стандартне відхилення, моду й медіану для результатів одного з півфіналів.
+        </p>
+
+        <div class="grid-2" style="align-items: start;">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Клітинка</th>
+                  <th class="text-left">Учасник (Стовпець A)</th>
+                  <th>Час, сек (Стовпець B)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2</td><td class="text-left">Учасник 1</td><td>12,5</td></tr>
+                <tr><td>3</td><td class="text-left">Учасник 2</td><td>11,8</td></tr>
+                <tr><td>4</td><td class="text-left">Учасник 3</td><td>13,0</td></tr>
+                <tr><td>5</td><td class="text-left">Учасник 4</td><td>12,2</td></tr>
+                <tr><td>6</td><td class="text-left">Учасник 5</td><td>11,9</td></tr>
+                <tr><td>7</td><td class="text-left">Учасник 6</td><td>12,7</td></tr>
+                <tr><td>8</td><td class="text-left">Учасник 7</td><td>12,0</td></tr>
+                <tr><td>9</td><td class="text-left">Учасник 8</td><td>11,6</td></tr>
+                <tr><td>10</td><td class="text-left">Учасник 9</td><td>12,4</td></tr>
+                <tr><td>11</td><td class="text-left">Учасник 10</td><td>11,7</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <p><strong>Покрокова інструкція в Excel / Google Таблицях:</strong></p>
+            <ol>
+              <li>Уведіть учасників у діапазон <code>A2:A11</code>, а їхній час — у <code>B2:B11</code>.</li>
+              <li>У клітинку <code>B12</code> (Середнє): <code>=AVERAGE(B2:B11)</code> → <em>12,18 сек</em>.</li>
+              <li>У клітинку <code>B13</code> (Стандартне відхилення): <code>=STDEVP(B2:B11)</code> або <code>=STDEV(B2:B11)</code> → <em>≈ 0,46 сек</em>.</li>
+              <li>У клітинку <code>B14</code> (Мода): <code>=MODE(B2:B11)</code> → <em>#N/A (повторів немає)</em>.</li>
+              <li>У клітинку <code>B15</code> (Медіана): <code>=MEDIAN(B2:B11)</code> → <em>12,1 сек</em>.</li>
+            </ol>
+
+            <div class="definition-box" style="margin:10px 0;">
+              <strong>Висновок для запису в зошит:</strong><br>
+              Жодна зі статистичних характеристик (середнє, мода, медіана чи відхилення) <em>безпосередньо</em> не називає прізвищ фіналістів. У фінал проходять <strong>5 учасників із найменшим часом</strong> (Учасники 8, 10, 2, 5, 7 із часом від 11,6 до 12,0 сек). Для їх визначення ряд потрібно <strong>впорядкувати (відсортувати) за зростанням</strong>!
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:8px;">
+          <strong>Експеримент зі зміною даних:</strong> скопіюйте дані часу у стовпець <code>C2:C11</code> та скопіюйте формули в <code>C12:C15</code>. Змініть значення: у клітинці <code>C4</code> (Учасник 3) з <code>13,0</code> на <code>12,1</code>, а у клітинці <code>C7</code> (Учасник 6) з <code>12,7</code> на <code>11,5</code>. Зафіксуйте в зошиті, як зменшилося середнє арифметичне (до <code>11,97 сек</code>) та змістилася медіана (до <code>11,95 сек</code>).
+        </p>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        <em>Технічна підказка:</em> у табличних процесорах з українськими налаштуваннями десятковим роздільником є <strong>кома</strong> (<code>56,5</code>), а в англомовних — <strong>крапка</strong> (<code>56.5</code>). Якщо формула видає помилку <code>#VALUE!</code>, перевірте роздільник дробової частини.
+      </p>
+
+      <!-- Завдання 2.1 -->
+      <div class="task-card">
+        <div class="task-header">
+          <span>Завдання 2.1. Статистичний аналіз довільного числового ряду</span>
+          <span class="file-tag">Файл: Завдання 2.1</span>
+        </div>
+        <p>
+          <strong>Дано ряд даних:</strong> <code>56,5; 27,9; 32,4; 59,23; 44,87; 41; 39,7; 49,98</code>.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Виконайте:</strong> занесіть ряд у табличний процесор, обчисліть за допомогою вбудованих функцій середнє арифметичне, стандартне відхилення, моду й медіану. Збережіть електронну книгу у своїй робочій папці під іменем <strong>«Завдання 2.1»</strong>.
+        </p>
+      </div>
+
+      <!-- Завдання 2.2 -->
+      <div class="task-card">
+        <div class="task-header">
+          <span>Завдання 2.2. Дослідження репрезентативності вибірки (Зріст учнів)</span>
+          <span class="file-tag">Файл: Завдання 2.2</span>
+        </div>
+        <p>
+          <strong>Умова:</strong> Є відомості про зріст хлопців та дівчат класу. Обчисліть середнє арифметичне, стандартне відхилення, моду й медіану для чотирьох вибірок: <em>половина хлопців</em> (перші 3 значення), <em>усі хлопці</em>, <em>половина дівчат</em> (перші 3 значення), <em>усі дівчата</em>. Порівняйте результати і запишіть висновки.
+        </p>
+        <div class="grid-2">
+          <table>
+            <thead>
+              <tr><th colspan="6">Зріст хлопців (см)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>170</td><td>165</td><td>175</td><td>180</td><td>168</td><td>174</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th colspan="6">Зріст дівчат (см)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>160</td><td>158</td><td>162</td><td>155</td><td>163</td><td>159</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;">
+          Збережіть електронну книгу під іменем <strong>«Завдання 2.2»</strong>.
+        </p>
+      </div>
+
+      <!-- Завдання 2.3 -->
+      <div class="task-card">
+        <div class="task-header">
+          <span>Завдання 2.3. Кліматичний аналіз кількості опадів за рік</span>
+          <span class="file-tag">Файл: Завдання 2.3</span>
+        </div>
+        <p>
+          <strong>Умова:</strong> Складіть таблицю кількості опадів за кожен місяць року. Обчисліть середнє арифметичне, стандартне відхилення, моду й медіану для цього ряду даних, побудуйте стовпчасту діаграму та запишіть висновки.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Місяць</th>
+              <td>Січ</td><td>Лют</td><td>Бер</td><td>Кві</td><td>Тра</td><td>Чер</td>
+              <td>Лип</td><td>Сер</td><td>Вер</td><td>Жов</td><td>Лис</td><td>Гру</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Опади, мм</th>
+              <td>30</td><td>25</td><td>40</td><td>50</td><td>45</td><td>55</td>
+              <td>60</td><td>35</td><td>30</td><td>45</td><td>20</td><td>40</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-bottom:0;">
+          Збережіть електронну книгу під іменем <strong>«Завдання 2.3»</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 4: САМОПЕРЕВІРКА -->
+    <section class="section-card">
+      <h2 class="section-title">
+        <span class="section-num">4</span>
+        Питання для самоперевірки та методичної рефлексії
+      </h2>
+      <ol style="margin-bottom:0;">
+        <li>Чому в соціологічних, медичних та педагогічних дослідженнях використовують вибірку замість суцільного обстеження? Які дві вимоги висувають до вибірки?</li>
+        <li>У яких випадках середнє арифметичне не є показовою характеристикою ряду даних і яким показником його варто доповнити?</li>
+        <li>Яке значення поверне функція <code>=MODE(...)</code>, якщо в ряді даних немає жодного числа, що повторюється?</li>
+        <li>Чим відрізняється алгоритм знаходження медіани для ряду з парною та непарною кількістю елементів?</li>
+        <li>Наведіть приклад навчального мініпроєкту для учнів 4 класу, у якому діти зможуть застосувати збір даних, побудову таблиці та пошук моди (найпопулярнішого вибору).</li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>
