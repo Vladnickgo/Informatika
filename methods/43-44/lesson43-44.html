@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Організація фізкультхвилинок та релаксації на уроці інформатики | Методика викладання</title>
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Підключення академічного шрифту Inter та літературного шрифту Nunito для віршів -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       БАЗОВІ АКАДЕМІЧНІ СТИЛІ ТА КОЛЬОРОВІ ЗМІННІ
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --border-subtle: #e2e8f0;
+      --accent-blue: #1d4ed8;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-violet: #6d28d9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body {
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .verse-font {
+      font-family: 'Nunito', 'Inter', sans-serif;
+    }
+
+    /* Поля для заповнення студентом */
+    .student-input, .student-textarea {
+      width: 100%;
+      border: 1.5px dashed #94a3b8;
+      background-color: #f8fafc;
+      border-radius: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.92rem;
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+
+    .student-input:focus, .student-textarea:focus {
+      outline: none;
+      border-style: solid;
+      border-color: #1d4ed8;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Ліновані бланки для зручного письма ручкою після друку */
+    .lined-paper {
+      background-image: linear-gradient(to bottom, transparent 94%, #cbd5e1 95%);
+      background-size: 100% 1.95rem;
+      line-height: 1.95rem;
+      padding-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       СУВОРІ ПРАВИЛА ДЛЯ ДРУКУ НА А4 БЕЗ РОЗРИВІВ БЛОКІВ (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+        line-height: 1.42 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Приховуємо панелі навігації та інтерактивні кнопки */
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* ЗАБОРОНА РОЗРИВУ КОЖНОГО ОКРЕМОГО БЛОКУ МІЖ СТОРІНКАМИ */
+      .avoid-break,
+      .passport-card,
+      .kind-card,
+      .verse-box,
+      .eye-card,
+      .diagram-box,
+      .task-card,
+      .slide-card,
+      .control-card,
+      .callout-box,
+      table,
+      tr,
+      thead,
+      tbody,
+      svg {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Заголовки не відриваються від свого контенту */
+      h1, h2, h3, h4, .section-heading {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      /* Прибираємо тіні, додаємо чіткі тонкі рамки */
+      .passport-card,
+      .kind-card,
+      .eye-card,
+      .diagram-box,
+      .task-card,
+      .slide-card,
+      .control-card,
+      .section-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 10pt !important;
+        border-radius: 8pt !important;
+      }
+
+      /* Поля введення виглядають як чисті ліновані бланки */
+      .student-input, .student-textarea {
+        border: 1px solid #94a3b8 !important;
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==========================================================================
+       ВЕРХНЯ ПАНЕЛЬ КЕРУВАННЯ ТА НАВІГАЦІЇ (КЛАС no-print)
+       ========================================================================== -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Ліва частина: назва дисципліни -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Методика викладання інформатичної освітньої галузі</p>
+          <p class="text-sm font-bold text-slate-900 hidden md:block">Практичне заняття • Фізкультхвилинки та релаксація</p>
+        </div>
+      </div>
+
+      <!-- Швидкі якорі по розділах -->
+      <nav class="hidden xl:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+        <a href="#passport" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">Паспорт</a>
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">1. Основи</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">2. Види (5)</a>
+        <a href="#sec3" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">3. Для очей (10)</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">4. Практикум</a>
+        <a href="#sec5" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-700 transition">5. Контроль</a>
+      </nav>
+
+      <!-- 3 обов'язкові кнопки керування -->
+ 
+    </div>
+  </header>
+
+  <!-- Сповіщення-тост (замість alert) -->
+  <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-msg">Готово</span>
+  </div>
+
+  <!-- ==========================================================================
+       ОСНОВНИЙ КОНТЕЙНЕР НАВЧАЛЬНО-МЕТОДИЧНОГО ПОСІБНИКА
+       ========================================================================== -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- ========================================================================
+         БЛОК 0: ПАСПОРТ ПРАКТИЧНОГО ЗАНЯТТЯ
+         ======================================================================== -->
+    <section id="passport" class="passport-card bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border-b border-slate-200 px-6 sm:px-8 py-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-700 text-white">
+            Практичне заняття
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">
+            Педагогічний коледж • Спеціальність: Вчитель початкової школи, вчитель інформатики початкової школи
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+          Тема: Організація фізкультхвилинок та релаксації як обов’язкових структурних елементів уроку інформатики
+        </h1>
+        <p class="text-sm text-slate-600 font-medium">
+          Дисципліна: <strong class="text-slate-900">«Методика викладання інформатичної освітньої галузі»</strong>
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Мета та обладнання -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <h2 class="font-extrabold text-slate-900 text-base mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">🎯</span>
+              <span>Мета практичного заняття</span>
+            </h2>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-xs shrink-0 mt-0.5">Навчальна</span>
+                <span>Формувати практичні навички підбору та проведення різних видів фізкультхвилинок і вправ для релаксації.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs shrink-0 mt-0.5">Розвивальна</span>
+                <span>Розвивати креативність у створенні власних комплексів вправ, пов'язаних з темою уроку інформатики.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-xs shrink-0 mt-0.5">Виховна</span>
+                <span>Виховувати звичку дотримуватися здоров'язбережувального режиму під час роботи з комп'ютером.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base mb-2 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm">🧰</span>
+                <span>Обладнання</span>
+              </h2>
+              <p class="text-sm text-slate-700">
+                <strong>Інструкційні картки</strong> (візуальні схеми рухових та зорових вправ), мультимедійні засоби навчання (презентації, відеоруханки) та робочий аркуш студента.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-amber-200 text-xs font-semibold text-amber-900">
+              Цільова група: учні 1–4 класів початкової школи (НУШ).
+            </div>
+          </div>
+        </div>
+
+        <!-- Література -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200">
+          <h2 class="font-extrabold text-slate-900 text-base mb-2.5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center text-sm">📚</span>
+            <span>Рекомендована література</span>
+          </h2>
+          <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+            <li>Тимченко А. А. Інформатика та сучасні інформаційні технології з методикою навчання (для дистанційного та змішаного навчання) : навчально-методичний посібник / А. А. Тимченко. Миколаїв : СПД Румянцева, 2021.</li>
+            <li>Методика викладання інформатики в початкових класах: навчально-методичний посібник / Т. В. Ляховська, О. М. Біліченко, Л. І. Сікорська та ін. Київ: Видавничий дім "Освіта", 2018.</li>
+            <li>Вдовенко В.В. Методика навчання інформатики в початковій школі: навч.- метод. посіб. Кіровоград : ПП «Центр оперативної поліграфії «Авангард», 2016, 106 с.</li>
+          </ol>
+        </div>
+
+        <!-- Блок ідентифікації студента для друку -->
+        <div class="bg-blue-50/60 rounded-2xl p-4 border border-blue-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Прізвище, ім'я студента</label>
+            <input type="text" id="student-name" class="student-input bg-white" placeholder="Впишіть прізвище та ім'я...">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Група</label>
+            <input type="text" id="student-group" class="student-input bg-white" placeholder="Наприклад: ПО-32">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Дата виконання</label>
+            <input type="text" id="student-date" class="student-input bg-white" placeholder="«___» ____________ 202_ р.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 1. ТЕОРЕТИКО-ГІГІЄНІЧНІ ОСНОВИ ЗДОРОВ’ЯЗБЕРЕЖЕННЯ НА УРОЦІ ІНФОРМАТИКИ
+         ======================================================================== -->
+    <section id="sec1" class="space-y-6">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">1</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Теоретичний блок • Хід заняття</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Теоретико-гігієнічні основи здоров’язбереження на уроці інформатики</h2>
+        </div>
+      </div>
+
+      <!-- Повний виклад теоретичного матеріалу + 3 чинники ризику -->
+      <div class="section-wrapper avoid-break bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Широке використання дітьми сучасних засобів інформаційно-комунікаційних технологій (ІКТ) актуалізує проблему їх здоров’язбереження. Молодші школярі (6–10 років) перебувають у фазі активного росту хребта, формування постави та становлення зорового апарату, тому будь-яке тривале порушення ергономіки праці має накопичувальний негативний ефект.
+        </p>
+
+        <!-- 3 головні негативні чинники -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="avoid-break bg-rose-50/70 rounded-2xl p-4 border border-rose-200">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center">1</span>
+              <h3 class="font-extrabold text-rose-950 text-sm">Статичність тіла</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Вимушене нерухоме сидіння в одній позі протягом тривалого часу викликає застій крові у м'язах спини, шиї, плечового поясу та органах малого тазу, провокуючи сутулість і сколіоз.
+            </p>
+          </div>
+
+          <div class="avoid-break bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-extrabold text-xs flex items-center justify-center">2</span>
+              <h3 class="font-extrabold text-amber-950 text-sm">Утома рук та кистей</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              За відсутності спеціальних комп'ютерних меблів із підлокітниками рука постійно перебуває у напруженому підвішеному стані під час роботи з мишею та клавіатурою.
+            </p>
+          </div>
+
+          <div class="avoid-break bg-blue-50/70 rounded-2xl p-4 border border-blue-200">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center">3</span>
+              <h3 class="font-extrabold text-blue-950 text-sm">Навантаження на зір</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Підвищене навантаження на органи зору через близьку фіксацію погляду (50–60 см), мерехтіння екрана, відблиски та рідке моргання перед монітором.
+            </p>
+          </div>
+        </div>
+
+        <!-- Специфіка зорового сприйняття екрана + мета структурних елементів -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="avoid-break bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🖥️ Специфіка зорового сприйняття екрана монітора</h3>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Оскільки будь-яке зображення на екрані монітора — це <strong>не сукупність неперервних ліній</strong> (як у паперовій книзі), а <strong>множина окремих точок (пікселів)</strong>, які до того ж мерехтять і випромінюють світло, зорова система людини змушена безперервно налаштовуватися на сприйняття такого зображення. За умов неправильної організації робочого місця, неякісної техніки та ПЗ, недотримання санітарно-гігієнічних правил у користувача з’являється ціла низка захворювань.
+            </p>
+          </div>
+
+          <div class="avoid-break bg-emerald-50/70 rounded-2xl p-5 border border-emerald-200 space-y-2">
+            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">🛡️ Мета обов’язкових структурних елементів уроку</h3>
+            <p class="text-xs sm:text-sm text-slate-700">
+              <strong>Фізкультхвилинки</strong> та <strong>вправи для зняття втоми очей (хвилинки релаксації)</strong> є обов’язковими структурними елементами уроків інформатики. Їхня мета полягає у знятті <strong>психічного, статичного, динамічного навантаження</strong> як на окремі органи (очі, кисті, шию), так і на весь організм дитини в цілому, покращенні працездатності та емоційного стану учнів.
+            </p>
+          </div>
+        </div>
+
+        <!-- Санітарно-гігієнічні норми безперервної роботи за ПК у початковій школі -->
+        <div class="callout-box avoid-break bg-indigo-50/70 border-l-4 border-indigo-600 rounded-r-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <h3 class="font-extrabold text-indigo-950 text-sm sm:text-base">⏱️ Санітарно-гігієнічні норми безперервної роботи за ПК (Санітарний регламент)</h3>
+            <p class="text-xs sm:text-sm text-slate-700">
+              У початковій школі час безперервної роботи з комп'ютером суворо регламентований: для учнів <strong>1 класу — до 10 хвилин</strong>, для учнів <strong>2–4 класів — до 15 хвилин</strong> на одному уроці. Фізкультхвилинка зазвичай проводиться <strong>перед практичною роботою за ПК</strong>, а вправи для релаксації очей — <strong>одразу після завершення роботи за комп'ютером і вимкнення монітора</strong>.
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <div class="bg-white rounded-xl px-3.5 py-2 border border-indigo-200 text-center">
+              <span class="block text-[10px] font-bold uppercase text-indigo-600">1 клас</span>
+              <span class="text-base font-extrabold text-slate-900">до 10 хв</span>
+            </div>
+            <div class="bg-white rounded-xl px-3.5 py-2 border border-indigo-200 text-center">
+              <span class="block text-[10px] font-bold uppercase text-emerald-600">2–4 класи</span>
+              <span class="text-base font-extrabold text-slate-900">до 15 хв</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG-ДІАГРАМА №1 ТА SVG-ДІАГРАМА №2 У ДВОХ КОЛОНКАХ -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- SVG-ДІАГРАМА №1: Тріада чинників ризику та компенсаторні механізми -->
+        <div class="diagram-box avoid-break bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold uppercase mb-1">Діаграма №1</span>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3">Тріада чинників ризику за ПК та компенсаторні механізми</h3>
+          <svg viewBox="0 0 440 275" class="w-full h-auto" role="img" aria-label="Тріада чинників ризику та компенсаторні механізми">
+            <!-- Фактор 1 -->
+            <rect x="10" y="14" width="185" height="68" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="102" y="34" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">1. Статичність тіла</text>
+            <text x="102" y="51" text-anchor="middle" fill="#334155" font-size="9.5">Нерухоме сидіння,</text>
+            <text x="102" y="65" text-anchor="middle" fill="#334155" font-size="9.5">напруга спини і шиї</text>
+
+            <path d="M202 48 L236 48 M230 43 L238 48 L230 53" stroke="#059669" stroke-width="2.2" fill="none"/>
+
+            <rect x="245" y="14" width="185" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="337" y="34" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">Фізкультхвилинка</text>
+            <text x="337" y="51" text-anchor="middle" fill="#334155" font-size="9.5">Динамічна розминка тіла,</text>
+            <text x="337" y="65" text-anchor="middle" fill="#334155" font-size="9.5">відновлення кровообігу</text>
+
+            <!-- Фактор 2 -->
+            <rect x="10" y="102" width="185" height="68" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="102" y="122" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">2. Утома рук і кистей</text>
+            <text x="102" y="139" text-anchor="middle" fill="#334155" font-size="9.5">Робота без підлокітників,</text>
+            <text x="102" y="153" text-anchor="middle" fill="#334155" font-size="9.5">мікрорухи мишею/клавішами</text>
+
+            <path d="M202 136 L236 136 M230 131 L238 136 L230 141" stroke="#059669" stroke-width="2.2" fill="none"/>
+
+            <rect x="245" y="102" width="185" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="337" y="122" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">Оздоровчо-гігієнічні</text>
+            <text x="337" y="139" text-anchor="middle" fill="#334155" font-size="9.5">Пальчикова гімнастика,</text>
+            <text x="337" y="153" text-anchor="middle" fill="#334155" font-size="9.5">розслаблення зап'ясть</text>
+
+            <!-- Фактор 3 -->
+            <rect x="10" y="190" width="185" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="102" y="210" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">3. Навантаження на зір</text>
+            <text x="102" y="227" text-anchor="middle" fill="#334155" font-size="9.5">Піксельна структура,</text>
+            <text x="102" y="241" text-anchor="middle" fill="#334155" font-size="9.5">мерехтіння та сухість очей</text>
+
+            <path d="M202 226 L236 226 M230 221 L238 226 L230 231" stroke="#059669" stroke-width="2.2" fill="none"/>
+
+            <rect x="245" y="190" width="185" height="72" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="337" y="210" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">Хвилинка релаксації</text>
+            <text x="337" y="227" text-anchor="middle" fill="#334155" font-size="9.5">Офтальмотренаж після</text>
+            <text x="337" y="241" text-anchor="middle" fill="#334155" font-size="9.5">вимкнення монітора</text>
+          </svg>
+        </div>
+
+        <!-- SVG-ДІАГРАМА №2: Друкована книга vs Екран монітора -->
+        <div class="diagram-box avoid-break bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold uppercase mb-1">Діаграма №2</span>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3">Порівняння зорового навантаження: Книга vs Монітор</h3>
+          <svg viewBox="0 0 440 275" class="w-full h-auto" role="img" aria-label="Порівняння друкованої книги та екрана монітора">
+            <!-- Ліва панель: Друкована книга -->
+            <rect x="10" y="14" width="198" height="248" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="109" y="36" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">ДРУКОВАНА КНИГА</text>
+            <!-- Візуалізація неперервної лінії -->
+            <rect x="34" y="48" width="150" height="72" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+            <path d="M52 86 Q85 58 109 86 T166 86" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="109" y="112" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">Суцільні неперервні лінії</text>
+            <!-- Характеристики -->
+            <text x="24" y="144" fill="#1e293b" font-size="10" font-weight="700">✓ Відбите природне світло</text>
+            <text x="24" y="164" fill="#1e293b" font-size="10" font-weight="700">✓ Відсутність мерехтіння</text>
+            <text x="24" y="184" fill="#1e293b" font-size="10" font-weight="700">✓ Природна частота моргання</text>
+            <text x="24" y="204" fill="#1e293b" font-size="10" font-weight="700">✓ Фізіологічний контраст</text>
+            <rect x="26" y="220" width="166" height="28" rx="6" fill="#dcfce7"/>
+            <text x="109" y="238" text-anchor="middle" fill="#14532d" font-size="9.5" font-weight="800">Помірне зорове навантаження</text>
+
+            <!-- VS -->
+            <circle cx="220" cy="138" r="16" fill="#0f172a"/>
+            <text x="220" y="142" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">VS</text>
+
+            <!-- Права панель: Екран монітора -->
+            <rect x="232" y="14" width="198" height="248" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="331" y="36" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">ЕКРАН МОНІТОРА</text>
+            <!-- Візуалізація піксельної сітки -->
+            <rect x="256" y="48" width="150" height="72" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+            <!-- Піксельна дуга -->
+            <g fill="#38bdf8">
+              <rect x="274" y="82" width="7" height="7" rx="1"/><rect x="283" y="74" width="7" height="7" rx="1"/>
+              <rect x="292" y="67" width="7" height="7" rx="1"/><rect x="301" y="64" width="7" height="7" rx="1"/>
+              <rect x="310" y="67" width="7" height="7" rx="1"/><rect x="319" y="74" width="7" height="7" rx="1"/>
+              <rect x="328" y="82" width="7" height="7" rx="1"/><rect x="337" y="89" width="7" height="7" rx="1"/>
+              <rect x="346" y="92" width="7" height="7" rx="1"/><rect x="355" y="89" width="7" height="7" rx="1"/>
+              <rect x="364" y="82" width="7" height="7" rx="1"/><rect x="373" y="74" width="7" height="7" rx="1"/>
+            </g>
+            <text x="331" y="112" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">Дискретні точки (пікселі)</text>
+            <!-- Характеристики -->
+            <text x="246" y="144" fill="#1e293b" font-size="10" font-weight="700">! Пряме випромінювання світла</text>
+            <text x="246" y="164" fill="#1e293b" font-size="10" font-weight="700">! Непомітне мерехтіння матриці</text>
+            <text x="246" y="184" fill="#1e293b" font-size="10" font-weight="700">! У 2–3 рази рідше моргання</text>
+            <text x="246" y="204" fill="#1e293b" font-size="10" font-weight="700">! Постійне перефокусування</text>
+            <rect x="248" y="220" width="166" height="28" rx="6" fill="#dbeafe"/>
+            <text x="331" y="238" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="800">Обов'язкова релаксація очей!</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SVG-ДІАГРАМА №3: Хронологічна карта уроку інформатики в 1–4 класах -->
+      <div class="diagram-box avoid-break bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">Діаграма №3</span>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mt-0.5">Хронологічна карта уроку інформатики в 1–4 класах (місце оздоровчих пауз)</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Тривалість уроку: 35 хв (1 кл.) / 40 хв (2–4 кл.)</span>
+        </div>
+
+        <svg viewBox="0 0 880 185" class="w-full h-auto" role="img" aria-label="Хронологічна карта уроку інформатики">
+          <!-- Шкала етапів уроку -->
+          <rect x="20" y="78" width="840" height="24" rx="12" fill="#e2e8f0"/>
+          <!-- 1. Оргмомент і актуалізація -->
+          <rect x="20" y="78" width="145" height="24" rx="12" fill="#64748b"/>
+          <text x="92" y="94" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">1. Вступ (3–5 хв)</text>
+
+          <!-- 2. Вивчення нового матеріалу -->
+          <rect x="165" y="78" width="175" height="24" fill="#3b82f6"/>
+          <text x="252" y="94" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">2. Новий матеріал (8–10 хв)</text>
+
+          <!-- 3. ФІЗКУЛЬТХВИЛИНКА (ДО ПК) -->
+          <rect x="340" y="78" width="95" height="24" fill="#d97706"/>
+          <text x="387" y="94" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">ФІЗКУЛЬТХВ.</text>
+
+          <!-- 4. Практична робота за ПК -->
+          <rect x="435" y="78" width="215" height="24" fill="#1d4ed8"/>
+          <text x="542" y="94" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">3. Робота за ПК (10–15 хв)</text>
+
+          <!-- 5. РЕЛАКСАЦІЯ ОЧЕЙ (ПІСЛЯ ПК) -->
+          <rect x="650" y="78" width="95" height="24" fill="#059669"/>
+          <text x="697" y="94" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">ОЧІ (1 ХВ)</text>
+
+          <!-- 6. Підсумок і рефлексія -->
+          <rect x="745" y="78" width="115" height="24" rx="12" fill="#6d28d9"/>
+          <text x="802" y="94" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">4. Підсумок (5 хв)</text>
+
+          <!-- Виноска зверху 1: Фізкультхвилинка перед ПК -->
+          <rect x="275" y="10" width="225" height="48" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="387" y="29" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Фізкультхвилинка (1–2 хв)</text>
+          <text x="387" y="46" text-anchor="middle" fill="#78350f" font-size="9.5">Проводиться ПЕРЕД роботою за ПК</text>
+          <line x1="387" y1="58" x2="387" y2="78" stroke="#d97706" stroke-width="2.2"/>
+
+          <!-- Виноска зверху 2: Релаксація очей після ПК -->
+          <rect x="580" y="10" width="245" height="48" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="702" y="29" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">Хвилинка релаксації очей (~1 хв)</text>
+          <text x="702" y="46" text-anchor="middle" fill="#047857" font-size="9.5">ОДРАЗУ після ПК та вимкнення монітора</text>
+          <line x1="697" y1="58" x2="697" y2="78" stroke="#059669" stroke-width="2.2"/>
+
+          <!-- Нижні пояснення -->
+          <rect x="20" y="122" width="315" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+          <text x="177" y="142" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Безоцінковий / безкомп'ютерний етап</text>
+          <text x="177" y="158" text-anchor="middle" fill="#64748b" font-size="9.5">Робота з підручником, зошитом, усні вправи</text>
+
+          <rect x="435" y="122" width="215" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+          <text x="542" y="142" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">Санітарний ліміт часу за ПК:</text>
+          <text x="542" y="158" text-anchor="middle" fill="#1d4ed8" font-size="9.5">1 клас — до 10 хв • 2–4 класи — до 15 хв</text>
+
+          <rect x="665" y="122" width="195" height="48" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+          <text x="762" y="142" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="700">Завершення уроку</text>
+          <text x="762" y="158" text-anchor="middle" fill="#6d28d9" font-size="9.5">Рефлексія, вербальне оцінювання</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 2. КЛАСИФІКАЦІЯ ФІЗКУЛЬТХВИЛИНОК ТА МЕТОДИКА ЇХ ПРОВЕДЕННЯ
+         ======================================================================== -->
+    <section id="sec2" class="space-y-6">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">2</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Типологія рухових пауз • Приклади для 1–4 класів</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Класифікація фізкультхвилинок та методика їх проведення</h2>
+        </div>
+      </div>
+
+      <!-- SVG-ДІАГРАМА №4: Класифікація 5 видів фізкультхвилинок -->
+      <div class="diagram-box avoid-break bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase mb-1">Діаграма №4</span>
+        <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mb-3">Структурно-логічна схема класифікації фізкультхвилинок на уроці інформатики (5 видів)</h3>
+        <svg viewBox="0 0 880 250" class="w-full h-auto" role="img" aria-label="Схема класифікації 5 видів фізкультхвилинок">
+          <!-- Центральний блок -->
+          <rect x="290" y="12" width="300" height="50" rx="14" fill="#1e293b"/>
+          <text x="440" y="34" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">ВИДИ ФІЗКУЛЬТХВИЛИНОК</text>
+          <text x="440" y="51" text-anchor="middle" fill="#cbd5e1" font-size="10.5">на уроці інформатики в початковій школі</text>
+
+          <!-- Розгалужувальні лінії -->
+          <path d="M440 62 L440 84 M92 84 L788 84" stroke="#94a3b8" stroke-width="2.2" fill="none"/>
+          <line x1="92" y1="84" x2="92" y2="104" stroke="#059669" stroke-width="2.2"/>
+          <line x1="266" y1="84" x2="266" y2="104" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="440" y1="84" x2="440" y2="104" stroke="#6d28d9" stroke-width="2.2"/>
+          <line x1="614" y1="84" x2="614" y2="104" stroke="#d97706" stroke-width="2.2"/>
+          <line x1="788" y1="84" x2="788" y2="104" stroke="#e11d48" stroke-width="2.2"/>
+
+          <!-- 1. Оздоровчо-гігієнічні -->
+          <rect x="12" y="104" width="160" height="132" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <rect x="22" y="114" width="140" height="28" rx="6" fill="#059669"/>
+          <text x="92" y="126" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">1. ОЗДОРОВЧО-</text>
+          <text x="92" y="137" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">ГІГІЄНІЧНІ</text>
+          <text x="92" y="160" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Можна виконувати</text>
+          <text x="92" y="173" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">навіть сидячи</text>
+          <text x="92" y="195" text-anchor="middle" fill="#475569" font-size="9">Розминка кистей,</text>
+          <text x="92" y="208" text-anchor="middle" fill="#475569" font-size="9">пальців, плечей</text>
+          <text x="92" y="226" text-anchor="middle" fill="#047857" font-size="9" font-weight="800">«Ви піаністи»</text>
+
+          <!-- 2. Фізкультурні (гімнастичні) -->
+          <rect x="186" y="104" width="160" height="132" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+          <rect x="196" y="114" width="140" height="28" rx="6" fill="#1d4ed8"/>
+          <text x="266" y="126" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">2. ФІЗКУЛЬТУРНІ</text>
+          <text x="266" y="137" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">(ГІМНАСТИЧНІ)</text>
+          <text x="266" y="160" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Обов'язковий</text>
+          <text x="266" y="173" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">контроль дихання</text>
+          <text x="266" y="195" text-anchor="middle" fill="#475569" font-size="9">Вплив на конкретні</text>
+          <text x="266" y="208" text-anchor="middle" fill="#475569" font-size="9">групи м'язів</text>
+          <text x="266" y="226" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="800">«Розминка-веселинка»</text>
+
+          <!-- 3. Музично-ритмічні -->
+          <rect x="360" y="104" width="160" height="132" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+          <rect x="370" y="114" width="140" height="28" rx="6" fill="#6d28d9"/>
+          <text x="440" y="126" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">3. МУЗИЧНО-</text>
+          <text x="440" y="137" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">РИТМІЧНІ</text>
+          <text x="440" y="160" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Під супровід</text>
+          <text x="440" y="173" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">дитячих пісень</text>
+          <text x="440" y="195" text-anchor="middle" fill="#475569" font-size="9">Вільне рухання без</text>
+          <text x="440" y="208" text-anchor="middle" fill="#475569" font-size="9">суворого контролю</text>
+          <text x="440" y="226" text-anchor="middle" fill="#5b21b6" font-size="9" font-weight="800">Відеоруханки НУШ</text>
+
+          <!-- 4. Імітаційні -->
+          <rect x="534" y="104" width="160" height="132" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <rect x="544" y="114" width="140" height="28" rx="6" fill="#d97706"/>
+          <text x="614" y="132" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">4. ІМІТАЦІЙНІ</text>
+          <text x="614" y="160" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Імітація рухів і</text>
+          <text x="614" y="173" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">звуків тварин, техніки</text>
+          <text x="614" y="195" text-anchor="middle" fill="#475569" font-size="9">Розвиток уяви та</text>
+          <text x="614" y="208" text-anchor="middle" fill="#475569" font-size="9">координації</text>
+          <text x="614" y="226" text-anchor="middle" fill="#b45309" font-size="9" font-weight="800">«Комарики», «Сад»</text>
+
+          <!-- 5. Мовленнєво-рухові -->
+          <rect x="708" y="104" width="160" height="132" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+          <rect x="718" y="114" width="140" height="28" rx="6" fill="#e11d48"/>
+          <text x="788" y="126" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">5. МОВЛЕННЄВО-</text>
+          <text x="788" y="137" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">РУХОВІ</text>
+          <text x="788" y="160" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Інсценізація віршів,</text>
+          <text x="788" y="173" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">які читає вчитель</text>
+          <text x="788" y="195" text-anchor="middle" fill="#475569" font-size="9">Поєднання слова,</text>
+          <text x="788" y="208" text-anchor="middle" fill="#475569" font-size="9">ритму й пластичних дій</text>
+          <text x="788" y="226" text-anchor="middle" fill="#be123c" font-size="9" font-weight="800">«Каруселі та поїзд»</text>
+        </svg>
+      </div>
+
+      <!-- КАРТКА ВИДУ 1: ОЗДОРОВЧО-ГІГІЄНІЧНІ ФІЗКУЛЬТХВИЛИНКИ -->
+      <article class="kind-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">Вид 1</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Оздоровчо-гігієнічні фізкультхвилинки</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Можна виконувати сидячи</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Оздоровчо-гігієнічні фізкультхвилинки</strong> — це локальні вправи для розвантаження дрібних м'язів кисті, пальців, передпліччя, шиї та плечового поясу, які <strong>можна виконувати навіть сидячи</strong> на робочому місці. Ідеально підходять для підготовки рук учнів 1–4 класів до роботи з клавіатурою та мишею.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Повний вірш із тексту заняття -->
+          <div class="verse-box bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold mb-2">Класичний приклад із заняття</span>
+            <div class="verse-font text-sm sm:text-base text-slate-900 leading-relaxed">
+              Приготуймо ваші руки,<br>
+              Чарівні хай линуть звуки.<br>
+              Звуки Баха, звуки Ліста,<br>
+              Уявіть: ви піаністи.<br>
+              Ваші пальці, мов спішать,<br>
+              Бо по клавішам біжать,<br>
+              Раз, і два, і три підряд<br>
+              Тільки з музикою в лад.
+            </div>
+            <p class="mt-2.5 text-xs text-emerald-900 font-semibold">
+              Методика: діти сидять рівно, кисті напівзігнуті над столом, почергово імітують легку гру на піаніно всіма пальцями обох рук.
+            </p>
+          </div>
+
+          <!-- Розширений приклад для 1-2 класів -->
+          <div class="verse-box bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-slate-700 text-white text-[11px] font-bold mb-2">Розширений приклад (1–2 кл.) «Мишка та клавіші»</span>
+            <div class="verse-font text-sm sm:text-base text-slate-900 leading-relaxed">
+              Мишка бігає по килимку,<br>
+              Розминаєм праву руку:<br>
+              Вказівний палець — клік-клік-клік,<br>
+              Середній палець — тик-тик-тик!<br>
+              А тепер долоні разом,<br>
+              Розітрем їх швидко зразу,<br>
+              Струсимо краплинки з рук —<br>
+              Починаєм наш друк!
+            </div>
+            <p class="mt-2.5 text-xs text-slate-600 font-semibold">
+              Методика: почергове натискання подушечками вказівного та середнього пальців по столу, розтирання долонь, струшування кистей.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- КАРТКА ВИДУ 2: ФІЗКУЛЬТУРНІ АБО ГІМНАСТИЧНІ ФІЗКУЛЬТХВИЛИНКИ -->
+      <article class="kind-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-blue-700 text-white font-extrabold text-xs">Вид 2</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Фізкультурні або гімнастичні фізкультхвилинки</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">Обов'язковий контроль дихання</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Фізкультурні (гімнастичні) фізкультхвилинки</strong> виконуються стоячи біля парт <strong>з обов’язковим контролем дихання</strong> (глибокий вдих при підніманні рук/випрямленні тулуба, плавний видих при нахилах і присіданнях); кожна вправа спрямована на покращення роботи конкретної групи м’язів.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Повний вірш із тексту заняття -->
+          <div class="lg:col-span-6 verse-box bg-blue-50/70 rounded-2xl p-4 border border-blue-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold mb-2">Повний приклад із заняття</span>
+            <div class="verse-font text-sm sm:text-base text-slate-900 leading-relaxed grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+              <div>
+                Хлопчики й дівчатка!<br>
+                Колони підрівняйте<br>
+                Й розминку-веселинку<br>
+                Зі мною починайте.<br>
+                Раз — підняти руки вгору,<br>
+                Два нагнутися додолу.<br>
+                Три, чотири — прямо стати.<br>
+                Будем знову починати.<br>
+                Руки в боки, руки так,
+              </div>
+              <div>
+                Руки вгору, як вітряк.<br>
+                Вище руки підніміть<br>
+                І голівки покрутіть.<br>
+                Нахил вліво — раз, два, три.<br>
+                Нахил вправо — раз, два, три.<br>
+                Нахилились, розігнулись.<br>
+                Навкруг себе повернулись.<br>
+                Раз присядьте. Два присядьте.<br>
+                І за парти тихо сядьте.
+              </div>
+            </div>
+          </div>
+
+          <!-- Таблиця-розбір за групами м'язів та фазами дихання -->
+          <div class="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200">
+            <div class="bg-slate-100 px-3.5 py-2 font-bold text-xs text-slate-800 border-b border-slate-200">
+              Анатомічно-дихальний розбір комплексу
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                  <th class="py-2 px-3 font-bold">Елемент вправи</th>
+                  <th class="py-2 px-3 font-bold">Група м'язів</th>
+                  <th class="py-2 px-3 font-bold">Фаза дихання</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-1.5 px-3 font-semibold">Підняти руки вгору</td>
+                  <td class="py-1.5 px-3">Плечовий пояс, грудна клітка</td>
+                  <td class="py-1.5 px-3 text-blue-700 font-bold">Глибокий вдих</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-semibold">Нагнутися додолу / вбоки</td>
+                  <td class="py-1.5 px-3">Довгі м'язи спини, косі м'язи</td>
+                  <td class="py-1.5 px-3 text-emerald-700 font-bold">Плавний видих</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-semibold">Голівки покрутіть</td>
+                  <td class="py-1.5 px-3">М'язи шийного відділу хребта</td>
+                  <td class="py-1.5 px-3">Рівномірне</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-semibold">Раз присядьте. Два присядьте</td>
+                  <td class="py-1.5 px-3">М'язи ніг, кровообіг малого тазу</td>
+                  <td class="py-1.5 px-3 text-emerald-700 font-bold">Вниз — видих</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- КАРТКА ВИДУ 3: МУЗИЧНО-РИТМІЧНІ ФІЗКУЛЬТХВИЛИНКИ -->
+      <article class="kind-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-violet-700 text-white font-extrabold text-xs">Вид 3</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Музично-ритмічні фізкультхвилинки</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-xs font-bold">Вільне рухання під музику</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Музично-ритмічні фізкультхвилинки</strong> виконуються під супровід дитячих пісень або ритмічних мелодій <strong>без суворого контролю з боку вчителя за правильністю виконання рухів</strong>, тобто як вільне, розкуте рухання. У сучасній початковій школі широкої популярності набули анімовані відеоролики (відеоруханки НУШ) із музичним супроводом.
+        </p>
+
+        <!-- Таблиця порівняння відеороликів та традиційних вправ -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-violet-50 text-violet-950 border-b border-violet-200">
+                <th class="py-2.5 px-4 font-bold">Форма організації</th>
+                <th class="py-2.5 px-4 font-bold">Методичні переваги</th>
+                <th class="py-2.5 px-4 font-bold">Можливі недоліки та застереження</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-violet-800">Анімовані відеоролики з музичним супроводом</td>
+                <td class="py-2.5 px-4 text-slate-700">Високий емоційний підйом, яскрава наочність для 1–2 класів, чіткий музичний ритм, автоматична зміна темпу.</td>
+                <td class="py-2.5 px-4 text-slate-700"><strong>Додаткове зорове навантаження</strong> (діти продовжують дивитися на екран), ризик перезбудження перед складним завданням.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-blue-800">Традиційні вправи під диктовку вчителя / учня</td>
+                <td class="py-2.5 px-4 text-slate-700">Повний відпочинок очей від екрана, гнучке регулювання темпу залежно від стану класу, можливість інтеграції з темою уроку.</td>
+                <td class="py-2.5 px-4 text-slate-700">Потребує артистичності вчителя та регулярного оновлення віршованого репертуару, щоб уникнути одноманітності.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- КАРТКА ВИДУ 4: ІМІТАЦІЙНІ ФІЗКУЛЬТХВИЛИНКИ -->
+      <article class="kind-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-amber-600 text-white font-extrabold text-xs">Вид 4</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Імітаційні фізкультхвилинки</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Імітація рухів та звуків</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          Під час виконання <strong>імітаційних фізкультхвилинок</strong> діти відтворюють (імітують) характерні рухи та звуки тварин, природних явищ або технічних засобів (роботів, принтера, поїзда тощо).
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Гра «Комарики» -->
+          <div class="verse-box bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-bold mb-2">Ігрова форма: Гра «Комарики»</span>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              Школярі виходять із-за парт, спочатку звуками імітують дзижчання комара («з-з-з»), потім рухами — його політ навколо голови, рук, ніг, ловлять його оплесками. За командою <em>«Комарик над головою»</em> діти плещуть в долоні над головою; <em>«Комарик біля вуха»</em> — плещуть біля одного вуха, потім біля іншого і т.д.
+            </p>
+          </div>
+
+          <!-- Повний вірш «Вирушаємо у сад» -->
+          <div class="verse-box bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-slate-700 text-white text-[11px] font-bold mb-2">У віршованій формі (із заняття)</span>
+            <div class="verse-font text-xs sm:text-sm text-slate-900 leading-relaxed">
+              Станьмо, діти, чітко в ряд.<br>
+              Вирушаємо у сад.<br>
+              Руки вгору піднімаєм.<br>
+              Назбираємо багато,<br>
+              яблук, грушок і сливок,<br>
+              Щоб узимку ласувати.<br>
+              Ширше, діти, треба стати,<br>
+              Будемо дрова рубати.<br>
+              Раз — підняти руки вгору,<br>
+              Два змахнули всі додолу.<br>
+              І рубаємо завзято.<br>
+              Хай тепло приходить в хату.<br>
+              Руки на пояс ставимо всі.<br>
+              Будем стрибати, мов горобці.<br>
+              Скік вперед і скік назад.<br>
+              Крильця вниз всі опустили.<br>
+              І на місці походили.
+            </div>
+          </div>
+
+          <!-- Авторський тематичний приклад для уроку інформатики (2-3 класи) -->
+          <div class="verse-box bg-blue-50/70 rounded-2xl p-4 border border-blue-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold mb-2">Авторський (2–3 кл.) «Робот-виконавець»</span>
+            <div class="verse-font text-xs sm:text-sm text-slate-900 leading-relaxed">
+              Я — розумний Робот-бот,<br>
+              Виконаю без турбот:<br>
+              «Біп-біп!» — головою кивну,<br>
+              Руки в сторони зігну.<br>
+              Крок ліворуч, крок праворуч,<br>
+              Обернуся я навколо!<br>
+              Принтер друкує: «Тр-р-р-дзінь!» —<br>
+              Присідаємо: раз, два, три!<br>
+              Алгоритм завершив я —<br>
+              Сіла рівно дітвора!
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- КАРТКА ВИДУ 5: МОВЛЕННЄВО-РУХОВІ ФІЗКУЛЬТХВИЛИНКИ -->
+      <article class="kind-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-xl bg-rose-600 text-white font-extrabold text-xs">Вид 5</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Мовленнєво-рухові фізкультхвилинки</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">Інсценізація віршів</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Мовленнєво-рухові фізкультхвилинки</strong> передбачають виразну інсценізацію віршованих текстів, які читає вчитель (або промовляють разом учні), де кожен поетичний образ миттєво втілюється у відповідний рух.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Повний вірш із тексту заняття -->
+          <div class="lg:col-span-6 verse-box bg-rose-50/60 rounded-2xl p-4 border border-rose-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold mb-2">Повний вірш із заняття</span>
+            <div class="verse-font text-sm sm:text-base text-slate-900 leading-relaxed grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+              <div>
+                Що ж, мабуть, прийшла пора<br>
+                Всім нам відпочити.<br>
+                Хочу на фізкультхвилинку<br>
+                Усіх запросити.<br>
+                Раз, два — всі присіли,<br>
+                Потім вгору підлетіли.<br>
+                Три, чотири — нахилились,
+              </div>
+              <div>
+                Із струмочка гарно вмились.<br>
+                П’ять, шість — всі веселі —<br>
+                Летимо на каруселі!<br>
+                Сім, вісім — в поїзд сіли<br>
+                Ніжками затупотіли.<br>
+                Дев’ять, десять — відпочили<br>
+                І за парту дружно сіли.
+              </div>
+            </div>
+          </div>
+
+          <!-- Покрокова схема інсценізації -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-extrabold text-slate-900">Покрокова схема інсценізації рухів учнів:</h4>
+            <ul class="space-y-1.5 text-slate-700">
+              <li><strong class="text-rose-700">«Раз, два — всі присіли, потім вгору підлетіли»</strong> — присідання з витягуванням рук уперед, випрямлення і підйом на носки з руками вгору.</li>
+              <li><strong class="text-rose-700">«Три, чотири — нахилились, із струмочка гарно вмились»</strong> — нахил тулуба вперед, імітація вмивання обличчя долонями.</li>
+              <li><strong class="text-rose-700">«П’ять, шість — летимо на каруселі!»</strong> — розведення рук у сторони, плавний поворот тулуба ліворуч-праворуч.</li>
+              <li><strong class="text-rose-700">«Сім, вісім — в поїзд сіли, ніжками затупотіли»</strong> — зігнуті в ліктях руки роблять колові рухи («колеса»), легке тупотіння на місці.</li>
+              <li><strong class="text-rose-700">«Дев’ять, десять — відпочили і за парту дружно сіли»</strong> — глибокий вдих-видих і спокійна посадка за парту.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Методична пам'ятка: Коли і хто проводить фізкультхвилинку -->
+      <div class="callout-box avoid-break bg-white rounded-2xl border-2 border-amber-300 p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-2xl shrink-0">
+          🧭
+        </div>
+        <div class="space-y-1">
+          <h3 class="font-extrabold text-slate-900 text-base">Методична пам'ятка: «Коли і хто проводить фізкультхвилинку на уроці інформатики»</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>Коли:</strong> як правило, фізкультхвилинка проводиться <strong>перед практичною роботою учнів за комп’ютером</strong> (на 10–15 хв уроку), щоб розім'яти м'язи після сидіння за партами та підготувати кисті рук. <strong>Хто проводить:</strong> вправи скеровуються <strong>вчителем</strong>, одним із підготовлених <strong>учнів-інструкторів</strong> (елемент дитячого самоврядування НУШ) або через <strong>анімовані відеоролики</strong> з музичним супроводом.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 3. ВПРАВИ ДЛЯ ЗНЯТТЯ ВТОМИ З ОЧЕЙ (ХВИЛИНКИ РЕЛАКСАЦІЇ)
+         ======================================================================== -->
+    <section id="sec3" class="space-y-6">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">3</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Офтальмотренаж • Інструкційна картка</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Вправи для зняття втоми з очей (хвилинки релаксації)</h2>
+        </div>
+      </div>
+
+      <!-- Методичні правила проведення -->
+      <div class="avoid-break bg-emerald-50/80 border border-emerald-200 rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200">
+          <span class="text-xs font-extrabold uppercase text-emerald-700 block mb-1">1. Момент проведення</span>
+          <p class="text-xs sm:text-sm text-slate-800 font-semibold">Одразу після роботи за комп’ютером і вимкнення монітора.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200">
+          <span class="text-xs font-extrabold uppercase text-emerald-700 block mb-1">2. Тривалість</span>
+          <p class="text-xs sm:text-sm text-slate-800 font-semibold">Невеликі за часом — близько 1 хвилини (3–4 вправи за раз).</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200">
+          <span class="text-xs font-extrabold uppercase text-emerald-700 block mb-1">3. Положення голови</span>
+          <p class="text-xs sm:text-sm text-slate-800 font-semibold">Голова тримається прямо та нерухомо; працюють тільки очні яблука.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200">
+          <span class="text-xs font-extrabold uppercase text-emerald-700 block mb-1">4. Призначення</span>
+          <p class="text-xs sm:text-sm text-slate-800 font-semibold">Збереження зору, профілактика спазму акомодації та короткозорості.</p>
+        </div>
+      </div>
+
+      <!-- ІНСТРУКЦІЙНА КАРТКА №5: СІТКА З 10 ОКРЕМИХ НЕРОЗРИВНИХ КАРТОК ВПРАВ ДЛЯ ОЧЕЙ -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase">Інструкційна картка №5</span>
+          <span class="text-xs font-semibold text-slate-500">10 базових офтальмологічних вправ із візуальними траєкторіями</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+          <!-- 1. «Метелик» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Метелик">
+              <rect width="110" height="110" rx="14" fill="#ecfdf5"/>
+              <circle cx="55" cy="56" r="28" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+              <path d="M40 53 Q46 47 52 53 M58 53 Q64 47 70 53" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+              <path d="M47 67 Q55 74 63 67" stroke="#1e293b" stroke-width="2" fill="none"/>
+              <text x="55" y="21" text-anchor="middle" fill="#059669" font-size="10" font-weight="800">БЛИМ-БЛИМ!</text>
+              <path d="M22 46 L30 50 M22 58 L30 56 M88 46 L80 50 M88 58 L80 56" stroke="#059669" stroke-width="2"/>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-extrabold mb-1">Вправа 1</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Метелик»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Часто-часто поплескайте віями, тобто легко поморгайте (10–15 с). Перед монітором очі «лінуються» і перестають моргати, що пересушує рогівку і шкодить зору.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. «Вгору-вниз» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Вгору-вниз">
+              <rect width="110" height="110" rx="14" fill="#eff6ff"/>
+              <ellipse cx="42" cy="55" rx="14" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="42" cy="50" r="4.5" fill="#1d4ed8"/>
+              <ellipse cx="74" cy="55" rx="14" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="74" cy="60" r="4.5" fill="#1d4ed8"/>
+              <path d="M18 82 L18 28 M13 35 L18 26 L23 35 M13 75 L18 84 L23 75" stroke="#1d4ed8" stroke-width="2.5" fill="none"/>
+              <text x="58" y="98" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="800">СТЕЛЯ ↔ ПІДЛОГА</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-extrabold mb-1">Вправа 2</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Вгору-вниз»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Голову тримайте прямо, не закидайте. Повільно підніміть погляд на стелю, затримайте на 2 секунди, потім плавно опустіть на підлогу і теж затримайте.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. «Маятник» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Маятник">
+              <rect width="110" height="110" rx="14" fill="#fffbeb"/>
+              <ellipse cx="40" cy="52" rx="14" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="33" cy="52" r="4.5" fill="#d97706"/>
+              <ellipse cx="72" cy="52" rx="14" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="65" cy="52" r="4.5" fill="#d97706"/>
+              <path d="M22 80 L88 80 M29 75 L20 80 L29 85 M81 75 L90 80 L81 85" stroke="#d97706" stroke-width="2.5" fill="none"/>
+              <text x="55" y="98" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">ВЛІВО ↔ ВПРАВО</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-extrabold mb-1">Вправа 3</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Маятник»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Голова нерухома, працюйте тільки очима: подивіться вліво, повільно переведіть погляд вправо. Не перенапружуйте м’язи очних яблук!
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. «Вісімка» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Вісімка">
+              <rect width="110" height="110" rx="14" fill="#f5f3ff"/>
+              <path d="M55 55 C35 30, 15 35, 15 55 C15 75, 35 80, 55 55 C75 30, 95 35, 95 55 C95 75, 75 80, 55 55 Z" fill="none" stroke="#6d28d9" stroke-width="3.5"/>
+              <circle cx="55" cy="55" r="4" fill="#ef4444"/>
+              <text x="55" y="98" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="800">ЗНАК ∞ (В ОБИДВА БОКИ)</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-violet-100 text-violet-800 text-[11px] font-extrabold mb-1">Вправа 4</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Вісімка»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Уявіть горизонтальну вісімку (знак нескінченності ∞) максимального розміру в межах обличчя і плавно опишіть її очима кілька разів в один бік, потім в інший, після чого поморгайте.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. «Циферблат» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Циферблат">
+              <rect width="110" height="110" rx="14" fill="#fefce8"/>
+              <circle cx="55" cy="55" r="34" fill="#fef08a" stroke="#ca8a04" stroke-width="3" stroke-dasharray="6,3"/>
+              <path d="M86 44 L89 54 L79 51" stroke="#ca8a04" stroke-width="2.5" fill="none"/>
+              <text x="55" y="32" text-anchor="middle" fill="#854d0e" font-size="9" font-weight="800">12</text>
+              <text x="80" y="58" text-anchor="middle" fill="#854d0e" font-size="9" font-weight="800">3</text>
+              <text x="55" y="84" text-anchor="middle" fill="#854d0e" font-size="9" font-weight="800">6</text>
+              <text x="30" y="58" text-anchor="middle" fill="#854d0e" font-size="9" font-weight="800">9</text>
+              <circle cx="55" cy="55" r="4" fill="#1e293b"/>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-[11px] font-extrabold mb-1">Вправа 5</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Циферблат»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Уявіть перед собою великий циферблат золотого кольору (сприяє відновленню зору). Виконуйте плавні кругові рухи очними яблуками, залишаючи голову нерухомою.
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. «Олівець» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Олівець">
+              <rect width="110" height="110" rx="14" fill="#f0f9ff"/>
+              <!-- Олівець вертикально -->
+              <rect x="51" y="34" width="8" height="48" rx="2" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>
+              <polygon points="51,34 55,22 59,34" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+              <circle cx="55" cy="22" r="2.5" fill="#ef4444"/>
+              <path d="M20 55 L42 55 M26 50 L18 55 L26 60 M68 55 L90 55 M84 50 L92 55 L84 60" stroke="#0284c7" stroke-width="2.2" fill="none"/>
+              <text x="55" y="98" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="800">СТЕЖЕННЯ ЗА КІНЧИКОМ</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-extrabold mb-1">Вправа 6</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Олівець»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Візьміть олівець у витягнуту руку на рівні очей. Дивіться на кінчик олівця і повільно відводьте руку вправо, потім вліво, проводжаючи предмет очима без руху головою.
+              </p>
+            </div>
+          </div>
+
+          <!-- 7. «Прекрасне далеке» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Прекрасне далеке">
+              <rect width="110" height="110" rx="14" fill="#ecfdf5"/>
+              <!-- Вікно вдалині -->
+              <rect x="64" y="18" width="32" height="32" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="85" cy="28" r="5" fill="#facc15"/>
+              <!-- Ніс поблизу -->
+              <circle cx="26" cy="76" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+              <circle cx="26" cy="76" r="3" fill="#ef4444"/>
+              <!-- Лінія перефокусування -->
+              <path d="M38 66 L62 42" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,2"/>
+              <text x="55" y="100" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="800">НІС (БЛИЗЬКО) ↔ ВІКНО</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-extrabold mb-1">Вправа 7</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Прекрасне далеке»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Підійдіть до вікна і подивіться вдалину (на дерево чи хмаринку), потім переведіть погляд на кінчик носа — це тренує акомодаційний м’яз ока. Повторіть кілька разів.
+              </p>
+            </div>
+          </div>
+
+          <!-- 8. «З широко закритими очима» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи З широко закритими очима">
+              <rect width="110" height="110" rx="14" fill="#f8fafc"/>
+              <circle cx="30" cy="48" r="14" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+              <path d="M54 48 C46 38, 38 40, 38 48" stroke="none"/>
+              <path d="M52 48 C46 40, 40 42, 40 48" stroke="none"/>
+              <path d="M62 48 C54 36, 46 38, 46 48 C46 58, 54 60, 62 48 C70 36, 78 38, 78 48 C78 58, 70 60, 62 48 Z" fill="none" stroke="#6d28d9" stroke-width="2.2"/>
+              <path d="M86 38 L100 58 M100 38 L86 58" stroke="#e11d48" stroke-width="2.5"/>
+              <text x="55" y="88" text-anchor="middle" fill="#334155" font-size="9" font-weight="800">ЗАКРИТІ ОЧІ: ○  ∞  ✕</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-extrabold mb-1">Вправа 8</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«З широко закритими очима»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Закрийте очі та спробуйте подумки описати ними спочатку уявне коло, потім горизонтальну вісімку, а потім хрестик.
+              </p>
+            </div>
+          </div>
+
+          <!-- 9. «Жмурки» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Жмурки">
+              <rect width="110" height="110" rx="14" fill="#fff1f2"/>
+              <circle cx="55" cy="52" r="26" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+              <path d="M41 47 L49 51 L41 55 M69 47 L61 51 L69 55" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+              <path d="M48 64 Q55 69 62 64" stroke="#1e293b" stroke-width="1.8" fill="none"/>
+              <rect x="25" y="84" width="60" height="18" rx="6" fill="#e11d48"/>
+              <text x="55" y="96" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">20–30 СЕК</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-extrabold mb-1">Вправа 9</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Жмурки»</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                Кілька разів сильно примружтеся, потім просто закрийте очі та посидьте у повному спокої 20–30 секунд.
+              </p>
+            </div>
+          </div>
+
+          <!-- 10. «Масаж» -->
+          <div class="eye-card bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
+            <svg viewBox="0 0 110 110" class="w-24 h-24 shrink-0" role="img" aria-label="Схема вправи Масаж мочок вух">
+              <rect width="110" height="110" rx="14" fill="#fdf4ff"/>
+              <!-- Контур вуха -->
+              <path d="M48 25 C68 20, 76 42, 68 62 C64 72, 64 84, 52 84 C43 84, 41 74, 46 68" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+              <!-- Активна точка на мочці вуха -->
+              <circle cx="52" cy="77" r="7" fill="none" stroke="#c026d3" stroke-width="2.2"/>
+              <circle cx="52" cy="77" r="3" fill="#c026d3"/>
+              <text x="55" y="100" text-anchor="middle" fill="#86198f" font-size="9" font-weight="800">АКУПУНКТУРА МОЧКИ</text>
+            </svg>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-800 text-[11px] font-extrabold mb-1">Вправа 10</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">«Масаж» (акупунктурний)</h4>
+              <p class="text-xs text-slate-700 mt-1">
+                На мочках вух розташовані рефлексогенні точки, пов'язані із зором. Легке розминання мочки вуха великим і вказівним пальцями опосередковано стимулює гостроту зору.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОКРЕМА ІЛЮСТРОВАНА КАРТКА: ВІРШОВАНА ЗОРОВА ГІМНАСТИКА «МАЛЕНЬКІ СОВЕНЯТА» -->
+      <div class="avoid-break bg-gradient-to-r from-indigo-50 via-blue-50 to-emerald-50 rounded-3xl border-2 border-indigo-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🦉</span>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Імітаційно-віршована релаксація очей</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">«Маленькі совенята» (повний текст та схема рухів)</h3>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-indigo-800 border border-indigo-200 text-xs font-bold">1–4 класи</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-6 verse-box bg-white rounded-2xl p-5 border border-indigo-200">
+            <div class="verse-font text-base sm:text-lg text-slate-900 leading-relaxed space-y-1">
+              <p>Сплять маленькі «совенята».</p>
+              <p>Раз — розкрили оченята.</p>
+              <p>Подивилися навколо,</p>
+              <p>Потім вгору і додолу.</p>
+              <p>Оченята — блим, блим, блим.</p>
+              <p>Відпочити треба їм.</p>
+              <p>Вправо, вліво оченята</p>
+              <p>Повертали совенята.</p>
+              <p>Совенята будуть спати,</p>
+              <p>А ми — далі працювати.</p>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 space-y-2.5 text-xs sm:text-sm">
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs shrink-0">Рядки 1–2</span>
+              <span class="text-slate-700">Міцно заплющити очі на 2 с, потім широко розплющити.</span>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-lg bg-blue-100 text-blue-800 font-extrabold text-xs shrink-0">Рядки 3–4</span>
+              <span class="text-slate-700">Круговий огляд очима, далі — погляд на стелю та на підлогу.</span>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs shrink-0">Рядки 5–6</span>
+              <span class="text-slate-700">Швидке легке моргання віями («Метелик»).</span>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-xs shrink-0">Рядки 7–8</span>
+              <span class="text-slate-700">Горизонтальні рухи очима вправо та вліво («Маятник»).</span>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-lg bg-violet-100 text-violet-800 font-extrabold text-xs shrink-0">Рядки 9–10</span>
+              <span class="text-slate-700">Заплющити очі на 5 с, спокійно відкрити та продовжити урок.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 4. ПРАКТИЧНІ ЗАВДАННЯ ДЛЯ САМОСТІЙНОГО ОПРАЦЮВАННЯ (РОБОЧИЙ ЗОШИТ)
+         ======================================================================== -->
+    <section id="sec4" class="space-y-6">
+      <div class="section-heading flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">4</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Практикум студента • Робочий зошит</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Завдання для практичного опрацювання</h2>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <button onclick="fillTask2Sample()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition cursor-pointer">
+            Показати еталонний зразок таблиці (Завд. 2)
+          </button>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 1. ТЕОРЕТИЧНИЙ БЛІЦ-ОГЛЯД -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-extrabold uppercase">Завдання 1</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Теоретичний бліц-огляд</h3>
+          <p class="text-sm text-slate-600">Дайте стислі, методично обґрунтовані письмові відповіді на 4 запитання:</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Питання 1.1 -->
+          <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-bold text-slate-900 text-sm">1. Назвіть структурні елементи уроку інформатики в їхній логічній послідовності.</label>
+              <button onclick="toggleSingleHint('h1-1')" class="no-print text-xs font-bold text-amber-700 hover:underline cursor-pointer">💡 Методична підказка</button>
+            </div>
+            <div id="h1-1" class="method-hint hidden text-xs text-amber-950 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+              <strong>Орієнтир:</strong> 1) Організаційний момент (1–2 хв); 2) Актуалізація опорних знань і мотивація (4–5 хв); 3) Вивчення нового матеріалу / первинне осмислення (8–10 хв); 4) <em>Фізкультхвилинка (1–2 хв)</em>; 5) Практична робота за комп'ютером із інструктажем з БЖД (10–15 хв); 6) <em>Хвилинка релаксації для очей (~1 хв)</em>; 7) Підсумок уроку та рефлексія (4–5 хв).
+            </div>
+            <textarea rows="2" class="student-textarea lined-paper" data-sample="1. Організаційний момент; 2. Актуалізація опорних знань та мотивація; 3. Вивчення нового матеріалу; 4. Фізкультхвилинка; 5. Практична робота за ПК; 6. Хвилинка релаксації очей; 7. Підсумок уроку та рефлексія." placeholder="Впишіть відповідь..."></textarea>
+          </div>
+
+          <!-- Питання 1.2 -->
+          <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-bold text-slate-900 text-sm">2. Які особливості формулювання мети уроку інформатики (навчальна, розвивальна, виховна)?</label>
+              <button onclick="toggleSingleHint('h1-2')" class="no-print text-xs font-bold text-amber-700 hover:underline cursor-pointer">💡 Методична підказка</button>
+            </div>
+            <div id="h1-2" class="method-hint hidden text-xs text-amber-950 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+              <strong>Орієнтир:</strong> <em>Навчальна</em> формулюється через конкретні дії учнів із предметним змістом (ознайомити, навчити створювати/виконувати); <em>розвивальна</em> спрямована на мислення (алгоритмічне, логічне), увагу, дрібну моторику та креативність; <em>виховна</em> — на інформаційну культуру, дбайливе ставлення до техніки та здоров'язбережувальну поведінку.
+            </div>
+            <textarea rows="2" class="student-textarea lined-paper" data-sample="Навчальна мета визначає конкретні предметні знання та ІКТ-уміння; розвивальна спрямована на формування алгоритмічного мислення, уваги й моторики; виховна — на культуру праці та дотримання здоров'язбережувального режиму за ПК." placeholder="Впишіть відповідь..."></textarea>
+          </div>
+
+          <!-- Питання 1.3 -->
+          <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-bold text-slate-900 text-sm">3. Перерахуйте основні види фізкультхвилинок та вкажіть оптимальний час їх проведення на уроці.</label>
+              <button onclick="toggleSingleHint('h1-3')" class="no-print text-xs font-bold text-amber-700 hover:underline cursor-pointer">💡 Методична підказка</button>
+            </div>
+            <div id="h1-3" class="method-hint hidden text-xs text-amber-950 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+              <strong>Орієнтир:</strong> 5 видів: оздоровчо-гігієнічні, фізкультурні (гімнастичні), музично-ритмічні, імітаційні, мовленнєво-рухові. Оптимальний час: на 10–15 хвилині уроку, безпосередньо перед практичною роботою за комп'ютером (тривалість 1–2 хв).
+            </div>
+            <textarea rows="2" class="student-textarea lined-paper" data-sample="Основні види: оздоровчо-гігієнічні, фізкультурні (гімнастичні), музично-ритмічні, імітаційні та мовленнєво-рухові. Оптимальний час: 1–2 хв перед початком практичної роботи за комп'ютером." placeholder="Впишіть відповідь..."></textarea>
+          </div>
+
+          <!-- Питання 1.4 -->
+          <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-bold text-slate-900 text-sm">4. Обґрунтуйте необхідність вправ для релаксації очей саме на уроках інформатики, спираючись на специфіку роботи з монітором.</label>
+              <button onclick="toggleSingleHint('h1-4')" class="no-print text-xs font-bold text-amber-700 hover:underline cursor-pointer">💡 Методична підказка</button>
+            </div>
+            <div id="h1-4" class="method-hint hidden text-xs text-amber-950 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+              <strong>Орієнтир:</strong> Зображення на екрані складається з дискретних мерехтливих пікселів, а не суцільних ліній; монітор випромінює світло, а дитина під час зосередженої роботи в 2–3 рази рідше моргає. Це викликає спазм акомодації та сухість рогівки, тому релаксація очей одразу після вимкнення монітора є обов'язковою.
+            </div>
+            <textarea rows="2" class="student-textarea lined-paper" data-sample="Зображення на екрані формується з мерехтливих пікселів і випромінює світло, а учень перед монітором рідше моргає. Це перевантажує очні м'язи та пересушує рогівку, тому одразу після вимкнення екрана потрібна 1-хвилинна зорова релаксація." placeholder="Впишіть відповідь..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 2. АНАЛІТИЧНА ТАБЛИЦЯ «КЛАСИФІКАЦІЯ ТА ХАРАКТЕРИСТИКА ОЗДОРОВЧИХ ХВИЛИНОК» -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">Завдання 2</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Аналітична таблиця «Класифікація та характеристика оздоровчих хвилинок»</h3>
+          <p class="text-sm text-slate-600">Проаналізуйте наведений у теоретичних відомостях матеріал та заповніть таблицю:</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm" id="task2-table">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                <th class="py-3 px-3 font-bold w-1/5">Вид фізкультхвилинки / вправи</th>
+                <th class="py-3 px-3 font-bold w-1/3">Основна мета (на що спрямована)</th>
+                <th class="py-3 px-3 font-bold w-1/4">Приклад (коротка назва або опис дії)</th>
+                <th class="py-3 px-3 font-bold w-1/5">Рекомендований час проведення (до, під час чи після ПК)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-emerald-800 bg-emerald-50/40">Оздоровчо-гігієнічна</td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Зняття локальної втоми кистей, пальців та шиї (можна виконувати сидячи)." placeholder="Впишіть мету..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="«Уявіть: ви піаністи» (імітація гри на клавішах)." placeholder="Впишіть приклад..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="До роботи на клавіатурі або під час паузи в роботі за ПК." placeholder="Коли проводити..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-blue-800 bg-blue-50/40">Музично-ритмічна</td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Зняття психоемоційного напруження через вільні рухи під музику." placeholder="Впишіть мету..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Вільне рухання під дитячу пісню або відеоруханку." placeholder="Впишіть приклад..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="До практичної роботи за ПК (у середині уроку)." placeholder="Коли проводити..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-amber-800 bg-amber-50/40">Імітаційна</td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Активація великих груп м'язів та уяви через відтворення рухів і звуків." placeholder="Впишіть мету..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Гра «Комарики» або «Вирушаємо у сад»." placeholder="Впишіть приклад..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="До практичної роботи за комп'ютером." placeholder="Коли проводити..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-rose-800 bg-rose-50/40">Мовленнєво-рухова</td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Зняття статичної втоми через інсценізацію віршованого тексту." placeholder="Впишіть мету..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="«Летимо на каруселі! / В поїзд сіли» (рухи за змістом вірша)." placeholder="Впишіть приклад..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="До роботи за комп'ютером." placeholder="Коли проводити..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-violet-800 bg-violet-50/40">Вправи для очей (релаксація)</td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Зняття зорової втоми, зволоження рогівки, профілактика короткозорості." placeholder="Впишіть мету..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="«Метелик», «Маятник», «Вісімка», «Маленькі совенята»." placeholder="Впишіть приклад..."></textarea></td>
+                <td class="py-2 px-2.5"><textarea rows="2" class="student-textarea text-xs" data-sample="Одразу після роботи за ПК і вимкнення монітора." placeholder="Коли проводити..."></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 3. РОЗРОБКА МУЛЬТИМЕДІЙНОГО СУПРОВОДУ (РОЗКАДРОВКА НА 5 СЛАЙДІВ) -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="px-2.5 py-0.5 rounded-md bg-violet-100 text-violet-800 text-xs font-extrabold uppercase">Завдання 3</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Розробка мультимедійного супроводу (розкадровка презентації)</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Доберіть або розробіть самостійно комплекс фізкультхвилинки (1–2 вправи) та вправи для релаксації очей, тематично пов'язаних з інформатикою (наприклад: <strong>«Робот»</strong>, <strong>«Клавіатура»</strong>, <strong>«Пошукова система»</strong>), та спроєктуйте розкадровку мультимедійної презентації на <strong>5 слайдів</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <!-- Слайд 1 -->
+          <div class="slide-card bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-3">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-blue-700 text-white text-xs font-extrabold mb-1.5">Слайд 1 • Титульний</span>
+              <input type="text" class="student-input text-xs bg-white" data-sample="Фізкультхвилинка «У країні Роботів» (2 клас)" placeholder="Назва слайду...">
+              <div class="mt-2">
+                <label class="block text-[11px] font-bold text-slate-500">Час виконання:</label>
+                <input type="text" class="student-input text-xs bg-white mt-0.5" data-sample="10 секунд" placeholder="Напр.: 10 с">
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Текст / вірш / команда вчителя:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Увага, юні програмісти! Час розім'ятися та зарядити наші батарейки!" placeholder="Впишіть текст слайду..."></textarea>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Опис візуалізації / анімації:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Анімований доброзичливий робот махає рукою, шкала заряду батареї заповнюється зеленим кольором." placeholder="Опишіть картинку й анімацію..."></textarea>
+            </div>
+          </div>
+
+          <!-- Слайд 2 -->
+          <div class="slide-card bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-3">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-600 text-white text-xs font-extrabold mb-1.5">Слайд 2 • Вправа 1 (Тіло)</span>
+              <input type="text" class="student-input text-xs bg-white" data-sample="Вправа 1. «Антени та маніпулятори»" placeholder="Назва слайду...">
+              <div class="mt-2">
+                <label class="block text-[11px] font-bold text-slate-500">Час виконання:</label>
+                <input type="text" class="student-input text-xs bg-white mt-0.5" data-sample="30 секунд" placeholder="Напр.: 30 с">
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Текст / вірш / команда вчителя:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Руки вгору — вдих глибокий, нахил вліво, нахил вправо — видих спокійний (повторити 3 рази)." placeholder="Впишіть вірш або інструкцію..."></textarea>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Опис візуалізації / анімації:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Робот піднімає руки вгору та нахиляє корпус вліво-вправо зі стрілками траєкторії руху." placeholder="Опишіть картинку й анімацію..."></textarea>
+            </div>
+          </div>
+
+          <!-- Слайд 3 -->
+          <div class="slide-card bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-3">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-600 text-white text-xs font-extrabold mb-1.5">Слайд 3 • Вправа 2 (Кисті)</span>
+              <input type="text" class="student-input text-xs bg-white" data-sample="Вправа 2. «Швидка клавіатура»" placeholder="Назва слайду...">
+              <div class="mt-2">
+                <label class="block text-[11px] font-bold text-slate-500">Час виконання:</label>
+                <input type="text" class="student-input text-xs bg-white mt-0.5" data-sample="30 секунд" placeholder="Напр.: 30 с">
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Текст / вірш / команда вчителя:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Пальці весело стрибають, на клавішах вправно грають! Стисли кулачки — розкрили віялом." placeholder="Впишіть вірш або інструкцію..."></textarea>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Опис візуалізації / анімації:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Крупний план долонь і клавіш, які почергово підсвічуються кольоровими вогниками." placeholder="Опишіть картинку й анімацію..."></textarea>
+            </div>
+          </div>
+
+          <!-- Слайд 4 -->
+          <div class="slide-card bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-3">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-600 text-white text-xs font-extrabold mb-1.5">Слайд 4 • Релаксація очей</span>
+              <input type="text" class="student-input text-xs bg-white" data-sample="Вправа для очей «Курсор-ліхтарик»" placeholder="Назва слайду...">
+              <div class="mt-2">
+                <label class="block text-[11px] font-bold text-slate-500">Час виконання:</label>
+                <input type="text" class="student-input text-xs bg-white mt-0.5" data-sample="40 секунд" placeholder="Напр.: 40 с">
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Текст / вірш / команда вчителя:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Стежимо очима за зеленим курсором по вісімці, потім часто поморгаємо і подивимось у вікно." placeholder="Впишіть інструкцію для очей..."></textarea>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Опис візуалізації / анімації:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="М'який зелений об'єкт плавно рухається по траєкторії знака нескінченності ∞ на спокійному фоні." placeholder="Опишіть візуальну траєкторію..."></textarea>
+            </div>
+          </div>
+
+          <!-- Слайд 5 -->
+          <div class="slide-card bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-3">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-violet-700 text-white text-xs font-extrabold mb-1.5">Слайд 5 • Завершення</span>
+              <input type="text" class="student-input text-xs bg-white" data-sample="Система готова до роботи!" placeholder="Назва слайду...">
+              <div class="mt-2">
+                <label class="block text-[11px] font-bold text-slate-500">Час виконання:</label>
+                <input type="text" class="student-input text-xs bg-white mt-0.5" data-sample="10 секунд" placeholder="Напр.: 10 с">
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Текст / вірш / команда вчителя:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Глибокий вдих — тихий видих. Сідаємо рівно, спинка пряма — продовжуємо урок!" placeholder="Впишіть завершальну фразу..."></textarea>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Опис візуалізації / анімації:</label>
+              <textarea rows="3" class="student-textarea text-xs bg-white" data-sample="Схема правильної постави учня за партою та усміхнений робот із позначкою «100% ОК»." placeholder="Опишіть фінальний кадр..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 5. КОНТРОЛЬНІ ЗАПИТАННЯ ДЛЯ САМОПЕРЕВІРКИ (6 КАРТОК)
+         ======================================================================== -->
+    <section id="sec5" class="space-y-5">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-violet-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">5</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-700">Підготовка до захисту практичного заняття</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Контрольні запитання для самоперевірки</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Контрольне питання 1 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <h3 class="font-bold text-slate-900 text-sm">Чому зображення на екрані монітора вважається більш виснажливим для очей, ніж читання друкованої книги?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> У книзі лінії суцільні, а світло — відбите. На моніторі зображення складається з окремих мерехтливих пікселів і випромінює світло прямо в очі, а людина під час роботи за екраном моргає у 2–3 рази рідше, що призводить до пересихання рогівки й перевтоми акомодаційних м'язів.
+          </div>
+        </div>
+
+        <!-- Контрольне питання 2 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <h3 class="font-bold text-slate-900 text-sm">Яка тривалість безперервної роботи за комп'ютером встановлена санітарними нормами для учнів початкової / середньої школи?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> Відповідно до чинного Санітарного регламенту для закладів загальної середньої освіти: для учнів <strong>1 класу — до 10 хвилин</strong>, для учнів <strong>2–4 класів — до 15 хвилин</strong>, для учнів <strong>5–7 класів — до 20 хвилин</strong>, для <strong>8–9 класів — до 25 хвилин</strong> безперервної роботи за ПК.
+          </div>
+        </div>
+
+        <!-- Контрольне питання 3 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <h3 class="font-bold text-slate-900 text-sm">У чому полягає відмінність між фізкультхвилинкою та хвилинкою релаксації за часом проведення на уроці?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> <em>Фізкультхвилинку</em> зазвичай проводять <strong>перед практичною роботою за комп'ютером</strong> (після етапу пояснення нового матеріалу за партами), щоб зняти статичну напругу спини й розім'яти кисті. <em>Хвилинку релаксації для очей</em> проводять <strong>одразу після завершення роботи за ПК та вимкнення монітора</strong>.
+          </div>
+        </div>
+
+        <!-- Контрольне питання 4 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <h3 class="font-bold text-slate-900 text-sm">Які групи м'язів, окрім очей, найбільше втомлюються під час роботи за комп'ютерним столом?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> Найбільше статичне та локальне навантаження відчувають м'язи <strong>шийного відділу хребта</strong>, <strong>плечового поясу</strong>, <strong>довгі м'язи спини</strong> (утримання вертикальної пози), а також <strong>м'язи передпліччя, зап'ястя та пальців рук</strong> (особливо за відсутності підлокітників).
+          </div>
+        </div>
+
+        <!-- Контрольне питання 5 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <h3 class="font-bold text-slate-900 text-sm">Чому під час виконання вправ для очей (наприклад, «Маятник» або «Циферблат») важливо тримати голову нерухомою?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> Якщо учень повертає голову, навантаження переноситься на м'язи шиї, а окорухові м'язи майже не працюють. Лише при фіксованій голові тренуються 6 зовнішніх м'язів кожного очного яблука та покращується кровопостачання сітківки.
+          </div>
+        </div>
+
+        <!-- Контрольне питання 6 -->
+        <div class="control-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <h3 class="font-bold text-slate-900 text-sm">Які переваги мають анімовані відеоролики для фізкультхвилинок порівняно з традиційними вправами під диктовку вчителя? Чи є у них недоліки?</h3>
+          </div>
+          <div class="method-hint hidden text-xs text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+            <strong>Відповідь-орієнтир:</strong> <em>Переваги:</em> висока емоційна привабливість, музичний ритм, чіткий візуальний зразок рухів для молодших школярів. <em>Недоліки:</em> діти продовжують дивитися на яскравий екран (очі не відпочивають від випромінювання), можливе надмірне емоційне збудження класу та складність індивідуального регулювання темпу.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер документа -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200">
+    Навчально-методичні матеріали до практичного заняття • Дисципліна «Методика викладання інформатичної освітньої галузі» • Педагогічний коледж
+  </footer>
+
+  <!-- ==========================================================================
+       ІНТЕРАКТИВНІ СКРИПТИ ДЛЯ КЕРУВАННЯ ПІДКАЗКАМИ ТА ЗРАЗКАМИ ЗАПОВНЕННЯ
+       ========================================================================== -->
+  <script>
+    let hintsVisible = false;
+    let isSampleFilled = false;
+
+    /**
+     * Показ ненав'язливого повідомлення у правому нижньому куті
+     */
+    function showToast(text) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      if (!box || !msg) return;
+      msg.textContent = text;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    /**
+     * Перемикання видимості всіх методичних підказок на сторінці
+     */
+    function toggleAllHints() {
+      hintsVisible = !hintsVisible;
+      const hints = document.querySelectorAll('.method-hint');
+      hints.forEach(el => {
+        if (hintsVisible) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      showToast(hintsVisible ? 'Методичні підказки відкрито' : 'Методичні підказки приховано');
+    }
+
+    /**
+     * Перемикання окремої підказки біля конкретного питання
+     */
+    function toggleSingleHint(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    /**
+     * Заповнення лише таблиці Завдання 2 еталонним зразком
+     */
+    function fillTask2Sample() {
+      const tableFields = document.querySelectorAll('#task2-table [data-sample]');
+      tableFields.forEach(field => {
+        field.value = field.getAttribute('data-sample');
+      });
+      showToast('Таблицю Завдання 2 заповнено еталонним зразком!');
+    }
+
+    /**
+     * Глобальне заповнення всіх бланків зразком або їх очищення
+     */
+    function toggleSampleFill() {
+      isSampleFilled = !isSampleFilled;
+      const sampleFields = document.querySelectorAll('[data-sample]');
+
+      if (isSampleFilled) {
+        sampleFields.forEach(field => {
+          field.value = field.getAttribute('data-sample');
+        });
+        document.getElementById('student-name').value = 'Коваленко Олена Вікторівна (зразок)';
+        document.getElementById('student-group').value = 'ПО-31';
+        document.getElementById('student-date').value = '«01» грудня 2026 р.';
+        showToast('Усі бланки заповнено методичним зразком');
+      } else {
+        sampleFields.forEach(field => {
+          field.value = '';
+        });
+        document.getElementById('student-name').value = '';
+        document.getElementById('student-group').value = '';
+        document.getElementById('student-date').value = '';
+        showToast('Усі поля бланків очищено');
+      }
+    }
+  </script>
+</body>
+</html>
