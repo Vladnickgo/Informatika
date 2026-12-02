@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="uk"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNzkwNDkzODk3MjM4NzY3NDQ1NSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzBkNjk5YjM2OTczNmExMDhfUHJha3R5Y2huZV9HVUlfTGludXguaHRtbC0yMDgifSwiZXhwIjoxNzk2MjE1MzQyLCJpYXQiOjE3OTYyMTE3NDIsImFsZyI6IlJTMjU2In0.bNlmFKjC5RaTC1NwD62880tAQBNmjxrhIlP8dXIod0CdGQ6M8W6O1ZCuSF6maGw0k9JzIMd5hksMqzVZ2E4LSoKaWTPB8C3NA67Suuezoi63ApRAqxAHXb91UXYX5Zljl3fU6LPyGQ7boqBifQkOodB0XDChOnY-PMCISbUvRHK000ZNmISdXg1ZzHZo3reyBj6GgGPmlLmtJUF2p223rLGCP5z1_dKAsomSXr8R2PXlBChDxOUbNQAhe-kCFt_FYd3YcZfGBQhSkYmoWIqnlm43ZfsMovCE8otL3enufto-VGoB-QpwXmI1a4Q2rvaNtvMP-hkUasjgkKe4uPgHMA","c_0d699b369736a108_Praktychne_GUI_Linux.html-208")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практичне заняття: Графічний інтерфейс Linux — Основи операційних систем</title>
+  <!-- Підключення сучасних академічних шрифтів Inter та моноширинного JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            slatebg: '#f8fafc',
+            ink: '#0f172a',
+            bodytext: '#334155',
+            gnome: '#2563eb',
+            kde: '#059669',
+            xfce: '#d97706',
+            adapt: '#7c3aed',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Базові налаштування читабельності та світлого стилю */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #0f172a;
+      background-color: #f8fafc;
+    }
+
+    body {
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Реалістичний вигляд клавіатурних кнопок <kbd> */
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #0f172a;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 0.22rem 0.52rem;
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+    }
+
+    /* Професійні правила форматування для друку на аркушах A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Приховати верхню панель навігації, кнопки дій та інтерактивні підказки */
+      .no-print,
+      .answer-toggle-btn,
+      .answer-box,
+      #toast-message {
+        display: none !important;
+      }
+
+      /* Скинути декоративні тіні та градієнти фону, зробити чіткі рамки */
+      .card,
+      .print-block,
+      .diagram-card,
+      .env-card,
+      .element-card,
+      .shortcut-item,
+      .question-card,
+      .header-passport {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+      }
+
+      /* КРИТИЧНО: Заборона розриву логічних блоків під час друку */
+      .print-block,
+      .card,
+      .diagram-card,
+      .env-card,
+      .element-card,
+      .shortcut-item,
+      .question-card,
+      .pedagogical-note,
+      .step-card,
+      table,
+      tr,
+      thead,
+      tbody,
+      figure,
+      svg {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Заборона відриву заголовків від наступного абзацу */
+      h1, h2, h3, h4, .section-heading {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      /* Адаптація сіток під ширину A4 без горизонтального обрізання */
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10pt !important;
+      }
+
+      .print-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8pt !important;
+      }
+
+      svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-0{left:0px}.right-0{right:0px}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-auto{height:auto}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254 / var(--tw-border-opacity, 1))}.bg-amber-50\/30{background-color:rgb(255 251 235 / 0.3)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/30{background-color:rgb(239 246 255 / 0.3)}.bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-50\/60{background-color:rgb(239 246 255 / 0.6)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/30{background-color:rgb(236 253 245 / 0.3)}.bg-emerald-50\/60{background-color:rgb(236 253 245 / 0.6)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/80{background-color:rgb(241 245 249 / 0.8)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slatebg{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-violet-50\/30{background-color:rgb(245 243 255 / 0.3)}.bg-violet-50\/60{background-color:rgb(245 243 255 / 0.6)}.bg-violet-50\/70{background-color:rgb(245 243 255 / 0.7)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-500{--tw-gradient-to:rgb(16 185 129 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #10b981 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-violet-600{--tw-gradient-to:#7c3aed var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-900\/90{color:rgb(120 53 15 / 0.9)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-violet-950{--tw-text-opacity:1;color:rgb(46 16 101 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-blue-100 *::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\:bg-amber-50\/40:hover{background-color:rgb(255 251 235 / 0.4)}.hover\:bg-blue-50\/40:hover{background-color:rgb(239 246 255 / 0.4)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50\/40:hover{background-color:rgb(236 253 245 / 0.4)}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.hover\:text-blue-800:hover{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:flex{display:flex}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="bg-slatebg text-ink antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Повідомлення (Toast) замість alert() -->
+  <div id="toast-message" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-lg transition-all">
+    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 font-bold">✓</span>
+    <span id="toast-text">Готово!</span>
+  </div>
+
+  <!-- Верхня панель дій та швидкої навігації (не друкується) -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-xs">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-xs">
+          OS
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Основи операційних систем</p>
+          <p class="text-xs text-slate-500 hidden sm:block">Методичний комплекс • Педагогічний коледж</p>
+        </div>
+      </div>
+
+      <!-- Навігація по розділах -->
+      <nav aria-label="Розділи заняття" class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600">
+        <a href="#sec-1" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">1. Поняття GUI</a>
+        <a href="#sec-2" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">2. Оболонки</a>
+        <a href="#sec-3" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">3. Елементи</a>
+        <a href="#sec-4" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">4. Windows → Linux</a>
+        <a href="#sec-5" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">5. Клавіші</a>
+        <a href="#sec-6" class="rounded-lg px-2.5 py-1.5 hover:bg-slate-100 hover:text-blue-700 transition">6. Практика та контроль</a>
+      </nav>
+
+      <!-- Кнопки дій: Друк / PDF та Завантаження HTML -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"></path></svg>
+          <span>Друкувати / Зберегти PDF</span>
+        </button>
+        <button type="button" onclick="downloadHtmlFile()" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-50 hover:border-slate-400 active:scale-[0.99] transition cursor-pointer">
+          <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
+          <span>Завантажити HTML-файл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основний контейнер документа -->
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-8">
+
+    <!-- ШАПКА ЗАНЯТТЯ (ПАСПОРТ ПРАКТИЧНОГО ЗАНЯТТЯ) -->
+    <section class="header-passport print-block rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-emerald-500 to-violet-600"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-700">
+          Дисципліна: «Основи операційних систем» | Педагогічний коледж
+        </span>
+        <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+          Спеціальність: Вчитель початкової школи, вчитель інформатики початкової школи
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-5 leading-snug">
+        Практичне заняття: Графічний інтерфейс Linux. Огляд графічних оболонок (GNOME, KDE, XFCE тощо) та використання основних елементів інтерфейсу
+      </h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+        <!-- Мета заняття -->
+        <div class="rounded-xl bg-blue-50/60 border border-blue-100 p-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-1.5 flex items-center gap-1.5">
+            <span class="inline-block h-2 w-2 rounded-full bg-blue-600"></span>
+            Мета заняття
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Ознайомити з основними графічними середовищами Linux (<strong>GNOME</strong>, <strong>KDE</strong>, <strong>XFCE</strong>) та їх базовими елементами (панель, меню, робочі області). Розвивати здатність до адаптації при переході між різними графічними інтерфейсами (<em>Windows → Linux</em>). Виховувати повагу до вільного програмного забезпечення та розуміння цінності відкритих стандартів.
+          </p>
+        </div>
+
+        <!-- Обладнання та література -->
+        <div class="space-y-3">
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-100 p-3.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1 flex items-center gap-1.5">
+              <span class="inline-block h-2 w-2 rounded-full bg-emerald-600"></span>
+              Обладнання та програмне забезпечення
+            </h2>
+            <p class="text-sm text-slate-700">
+              Інструкційні картки, персональні комп'ютери з ОС Linux (Ubuntu / Kubuntu / Linux Mint / Xubuntu) або завантажувальні носії LiveUSB.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Рекомендована література
+            </h2>
+            <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-600 space-y-0.5">
+              <li>Сільвестр В., Гансен П. <em>Основи операційних систем.</em> Київ : Нова Книга, 2016.</li>
+              <li>Таненбаум А., Бос Г. <em>Операційні системи: проектування та реалізація.</em> Київ : Вильямс, 2015.</li>
+              <li>Томпсон Д., Черніченко В. <em>Операційні системи.</em> Київ : Кондор, 2017.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 1. ЩО ТАКЕ ГРАФІЧНИЙ ІНТЕРФЕЙС У LINUX -->
+    <section id="sec-1" class="space-y-5">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-base font-extrabold text-white">1</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Що таке графічний інтерфейс у Linux</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Теоретичні засади побудови GUI, протоколи X11 та Wayland, принцип свободи вибору</p>
+        </div>
+      </div>
+
+      <!-- Основний теоретичний блок -->
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+        <p class="text-slate-700">
+          <strong>Графічний інтерфейс користувача (GUI — Graphical User Interface)</strong> — це сукупність вікон, меню, піктограм, кнопок і панелей, за допомогою яких людина взаємодіє з комп'ютером за допомогою мишки, тачпада, сенсорного екрана та клавіатури без потреби вводити текстові команди вручну.
+        </p>
+        <p class="text-slate-700">
+          У Linux графічна підсистема побудована модульно. За базове виведення графіки на екран та обробку натискань клавіш і рухів миші відповідає графічний сервер на базі класичного протоколу <strong>X11 (X Window System)</strong> або сучаснішого, захищеного та плавного протоколу <strong>Wayland</strong>. Поверх них працює <strong>віконний менеджер</strong> та <strong>графічне середовище (Desktop Environment, DE)</strong>, яке визначає зовнішній вигляд і поведінку робочого столу.
+        </p>
+        <div class="rounded-xl bg-blue-50 border-l-4 border-blue-600 p-4 text-sm text-slate-800">
+          <strong>Ключова відмінність від Windows:</strong> у Windows графічна оболонка єдина й невіддільна від самої операційної системи. У Linux користувач або адміністратор навчального закладу може вільно обрати будь-яке з десятків середовищ (або навіть встановити кілька одночасно). Це одна з фундаментальних переваг <strong>вільного програмного забезпечення (СПО)</strong> — <em>свобода вибору</em> та дотримання відкритих стандартів.
+        </div>
+      </div>
+
+      <!-- ДІАГРАМА №1: Багаторівнева архітектура графічної підсистеми Linux -->
+      <figure class="diagram-card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-900">Діаграма 1. Багаторівнева архітектура графічної підсистеми Linux (знизу вгору)</span>
+          <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">Модульна модель ОС</span>
+        </figcaption>
+
+        <svg viewBox="0 0 820 355" class="w-full h-auto" role="img" aria-label="Багаторівнева архітектура графічної підсистеми Linux">
+          <defs>
+            <marker id="arrowUp" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+              <path d="M0,7 L5,0 L10,7 Z" fill="#64748b"></path>
+            </marker>
+          </defs>
+
+          <!-- Фон -->
+          <rect x="2" y="2" width="816" height="351" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"></rect>
+
+          <!-- Ліва вісь напрямку взаємодії -->
+          <line x1="42" y1="312" x2="42" y2="42" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowUp)"></line>
+          <text x="24" y="185" font-size="11" font-weight="700" fill="#475569" transform="rotate(-90 24 185)" text-anchor="middle">ВІД ЗАЛІЗА ДО КОРИСТУВАЧА</text>
+
+          <!-- Рівень 6 (Верхній): Освітні програми вчителя -->
+          <rect x="72" y="18" width="722" height="44" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"></rect>
+          <text x="90" y="37" font-size="12" font-weight="800" fill="#5b21b6">6. Освітні програми вчителя та учня (Прикладний рівень)</text>
+          <text x="90" y="53" font-size="11" fill="#4c1d95">LibreOffice (конспекти, презентації), GCompris (розвивальні ігри), Scratch, Tux Paint, браузер</text>
+
+          <!-- Рівень 5: Графічне середовище (DE) -->
+          <rect x="72" y="72" width="722" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"></rect>
+          <text x="90" y="91" font-size="12" font-weight="800" fill="#1e40af">5. Графічне середовище робочого столу (Desktop Environment — DE)</text>
+          <text x="90" y="107" font-size="11" fill="#1e3a8a">GNOME, KDE Plasma, XFCE, Cinnamon, Deepin — панелі, головне меню, віджети, файлові менеджери</text>
+
+          <!-- Рівень 4: Віконний менеджер (WM) -->
+          <rect x="72" y="126" width="722" height="44" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.8"></rect>
+          <text x="90" y="145" font-size="12" font-weight="800" fill="#065f46">4. Віконний менеджер (Window Manager — WM)</text>
+          <text x="90" y="161" font-size="11" fill="#064e3b">Mutter (GNOME), KWin (KDE), Xfwm (XFCE) — розміщення, згортання, рамки та анімація вікон</text>
+
+          <!-- Рівень 3: Графічний сервер / протокол -->
+          <rect x="72" y="180" width="722" height="44" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"></rect>
+          <text x="90" y="199" font-size="12" font-weight="800" fill="#92400e">3. Графічний сервер та дисплейний протокол</text>
+          <text x="90" y="215" font-size="11" fill="#78350f">X11 (X.Org — класичний стандарт) або Wayland (сучасний швидкий та безпечний протокол)</text>
+
+          <!-- Рівень 2: Ядро Linux -->
+          <rect x="72" y="234" width="722" height="44" rx="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"></rect>
+          <text x="90" y="253" font-size="12" font-weight="800" fill="#1e293b">2. Ядро операційної системи (Linux Kernel) та драйвери (DRM / Mesa)</text>
+          <text x="90" y="269" font-size="11" fill="#334155">Керування пам'яттю, процесами, відеокартою, обробка сигналів від миші, клавіатури та сенсора</text>
+
+          <!-- Рівень 1 (Нижній): Апаратне забезпечення -->
+          <rect x="72" y="288" width="722" height="44" rx="9" fill="#0f172a" stroke="#0f172a" stroke-width="1.8"></rect>
+          <text x="90" y="307" font-size="12" font-weight="800" fill="#ffffff">1. Апаратне забезпечення (Hardware)</text>
+          <text x="90" y="323" font-size="11" fill="#cbd5e1">Процесор (CPU), оперативна пам'ять (RAM), відеоадаптер (GPU), монітор, інтерактивна панель, миша</text>
+        </svg>
+      </figure>
+
+      <!-- Педагогічний коментар для майбутнього вчителя початкової школи -->
+      <div class="pedagogical-note print-block rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-xs">
+        <div class="flex items-start gap-3.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white font-bold text-lg">
+            🎓
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base font-bold text-amber-950">Педагогічний коментар для майбутнього вчителя початкової школи (НУШ)</h3>
+            <p class="text-sm text-amber-900/90 leading-relaxed">
+              Навіщо вчителю початкових класів та вчителю інформатики знати графічні інтерфейси Linux? У багатьох закладах загальної середньої освіти України впроваджується вільне програмне забезпечення на базі Linux (Ubuntu, Linux Mint, Edubuntu), що дає школі чотири суттєві переваги:
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm text-amber-950">
+              <li class="rounded-lg bg-white/80 border border-amber-200/80 px-3 py-2">
+                <strong>1. Легальність та економія бюджету:</strong> відсутність витрат на дорогі ліцензії ОС та офісних пакетів.
+              </li>
+              <li class="rounded-lg bg-white/80 border border-amber-200/80 px-3 py-2">
+                <strong>2. Кібербезпека в класі:</strong> висока стійкість до типових вірусів із учнівських флешок.
+              </li>
+              <li class="rounded-lg bg-white/80 border border-amber-200/80 px-3 py-2">
+                <strong>3. Друге життя шкільних ПК:</strong> легкі оболонки (XFCE) швидко працюють навіть на старіших ноутбуках.
+              </li>
+              <li class="rounded-lg bg-white/80 border border-amber-200/80 px-3 py-2">
+                <strong>4. Інтерактивні дошки:</strong> оболонка GNOME має великі елементи, зручні для роботи пальцем або стилусом.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2. ОГЛЯД ГРАФІЧНИХ СЕРЕДОВИЩ LINUX -->
+    <section id="sec-2" class="space-y-5">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-base font-extrabold text-white">2</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Огляд графічних середовищ Linux (GNOME, KDE Plasma, XFCE, Cinnamon, Deepin)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Особливості дизайну, візуальні макети робочих столів та порівняння вимог до ресурсів ПК</p>
+        </div>
+      </div>
+
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <p class="text-slate-700 mb-4">
+          Linux підтримує широкий спектр графічних оболонок (GUI), кожна з яких має свій власний набір функцій, філософію керування та стиль оформлення. Розглянемо п'ять найпопулярніших середовищ, з якими ви можете зустрітися у навчальних закладах:
+        </p>
+
+        <!-- Сітка 5 оболонок з векторними міні-скріншотами -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 print-grid-2 gap-4">
+
+          <!-- 1. GNOME -->
+          <article class="env-card rounded-xl border-2 border-blue-200 bg-blue-50/30 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-blue-800">1. GNOME</h3>
+                <span class="rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white">Ubuntu / Fedora</span>
+              </div>
+              <!-- SVG Міні-макет GNOME -->
+              <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-blue-200 bg-white mb-2.5" role="img" aria-label="Схема інтерфейсу GNOME">
+                <rect x="0" y="0" width="280" height="155" fill="#eff6ff"></rect>
+                <!-- Верхня панель GNOME -->
+                <rect x="0" y="0" width="280" height="16" fill="#1e293b"></rect>
+                <rect x="6" y="3" width="44" height="10" rx="4" fill="#2563eb"></rect>
+                <text x="28" y="10.5" font-size="6.5" font-weight="700" fill="#ffffff" text-anchor="middle">Оглядач</text>
+                <text x="140" y="10.5" font-size="6.5" fill="#e2e8f0" text-anchor="middle">Ср 14:54</text>
+                <circle cx="266" cy="8" r="3" fill="#38bdf8"></circle>
+                <circle cx="256" cy="8" r="3" fill="#4ade80"></circle>
+                <!-- Лівий Dock -->
+                <rect x="5" y="24" width="20" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></rect>
+                <rect x="9" y="29" width="12" height="12" rx="3" fill="#2563eb"></rect>
+                <rect x="9" y="45" width="12" height="12" rx="3" fill="#f97316"></rect>
+                <rect x="9" y="61" width="12" height="12" rx="3" fill="#10b981"></rect>
+                <rect x="9" y="77" width="12" height="12" rx="3" fill="#8b5cf6"></rect>
+                <circle cx="15" cy="133" r="4" fill="#64748b"></circle>
+                <!-- Центральний огляд програм -->
+                <rect x="95" y="24" width="90" height="12" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"></rect>
+                <text x="140" y="32" font-size="6.5" fill="#64748b" text-anchor="middle">Пошук програм...</text>
+                <!-- Сітка іконок -->
+                <rect x="55" y="46" width="26" height="26" rx="6" fill="#3b82f6"></rect>
+                <rect x="95" y="46" width="26" height="26" rx="6" fill="#10b981"></rect>
+                <rect x="135" y="46" width="26" height="26" rx="6" fill="#f59e0b"></rect>
+                <rect x="175" y="46" width="26" height="26" rx="6" fill="#ec4899"></rect>
+                <rect x="215" y="46" width="26" height="26" rx="6" fill="#6366f1"></rect>
+                <rect x="55" y="84" width="26" height="26" rx="6" fill="#06b6d4"></rect>
+                <rect x="95" y="84" width="26" height="26" rx="6" fill="#84cc16"></rect>
+                <rect x="135" y="84" width="26" height="26" rx="6" fill="#ef4444"></rect>
+                <rect x="175" y="84" width="26" height="26" rx="6" fill="#8b5cf6"></rect>
+                <rect x="215" y="84" width="26" height="26" rx="6" fill="#14b8a6"></rect>
+                <text x="140" y="142" font-size="7.5" font-weight="700" fill="#1e40af" text-anchor="middle">Верхня панель + Лівий Dock + Режим «Оглядач»</text>
+              </svg>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>GNOME</strong> — стандартна графічна оболонка для багатьох дистрибутивів Linux (типова в Ubuntu). Пропонує сучасний мінімалістичний дизайн, орієнтований на простоту й зручність, який легко освоїти учням і вчителям.
+              </p>
+            </div>
+            <div class="rounded-lg bg-white border border-blue-100 px-2.5 py-1.5 text-[11px] text-blue-900">
+              <strong>Плюс для школи:</strong> великі кнопки, зручно на інтерактивних сенсорних панелях.
+            </div>
+          </article>
+
+          <!-- 2. KDE Plasma -->
+          <article class="env-card rounded-xl border-2 border-emerald-200 bg-emerald-50/30 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-emerald-800">2. KDE Plasma</h3>
+                <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">Kubuntu / openSUSE</span>
+              </div>
+              <!-- SVG Міні-макет KDE Plasma -->
+              <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-emerald-200 bg-white mb-2.5" role="img" aria-label="Схема інтерфейсу KDE Plasma">
+                <rect x="0" y="0" width="280" height="155" fill="#ecfdf5"></rect>
+                <!-- Відкрите вікно Dolphin -->
+                <rect x="92" y="14" width="174" height="104" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.3"></rect>
+                <rect x="92" y="14" width="174" height="16" rx="6" fill="#065f46"></rect>
+                <text x="102" y="24.5" font-size="6.5" font-weight="700" fill="#ffffff">Домашня тека — Dolphin</text>
+                <circle cx="256" cy="22" r="3" fill="#f87171"></circle>
+                <rect x="100" y="38" width="32" height="72" rx="3" fill="#f1f5f9"></rect>
+                <rect x="140" y="40" width="24" height="20" rx="3" fill="#38bdf8"></rect>
+                <rect x="172" y="40" width="24" height="20" rx="3" fill="#38bdf8"></rect>
+                <rect x="204" y="40" width="24" height="20" rx="3" fill="#38bdf8"></rect>
+                <!-- Меню Kickoff зліва знизу -->
+                <rect x="8" y="42" width="102" height="92" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.3"></rect>
+                <rect x="14" y="48" width="90" height="11" rx="3" fill="#f1f5f9"></rect>
+                <text x="20" y="55.5" font-size="6" fill="#64748b">Пошук у KDE...</text>
+                <rect x="14" y="64" width="40" height="8" rx="2" fill="#d1fae5"></rect>
+                <rect x="14" y="76" width="40" height="8" rx="2" fill="#f1f5f9"></rect>
+                <rect x="14" y="88" width="40" height="8" rx="2" fill="#f1f5f9"></rect>
+                <rect x="62" y="64" width="18" height="18" rx="3" fill="#059669"></rect>
+                <rect x="84" y="64" width="18" height="18" rx="3" fill="#0284c7"></rect>
+                <!-- Нижня панель завдань -->
+                <rect x="0" y="137" width="280" height="18" fill="#0f172a"></rect>
+                <rect x="5" y="140" width="18" height="12" rx="3" fill="#10b981"></rect>
+                <rect x="28" y="140" width="38" height="12" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="0.8"></rect>
+                <text x="47" y="148" font-size="6" fill="#ffffff" text-anchor="middle">Dolphin</text>
+                <text x="256" y="148.5" font-size="6.5" fill="#e2e8f0" text-anchor="middle">22:33</text>
+              </svg>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>KDE Plasma</strong> — гнучке й потужне середовище з широкими можливостями налаштування. Схоже за концепцією на Windows (нижня панель, меню зліва внизу), але пропонує значно функціональніший і гнучкіший інтерфейс.
+              </p>
+            </div>
+            <div class="rounded-lg bg-white border border-emerald-100 px-2.5 py-1.5 text-[11px] text-emerald-900">
+              <strong>Плюс для школи:</strong> найлегша візуальна адаптація для вчителів після Windows.
+            </div>
+          </article>
+
+          <!-- 3. XFCE -->
+          <article class="env-card rounded-xl border-2 border-amber-200 bg-amber-50/30 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-amber-800">3. XFCE</h3>
+                <span class="rounded-full bg-amber-600 px-2.5 py-0.5 text-[11px] font-bold text-white">Xubuntu / MX Linux</span>
+              </div>
+              <!-- SVG Міні-макет XFCE -->
+              <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-amber-200 bg-white mb-2.5" role="img" aria-label="Схема інтерфейсу XFCE">
+                <rect x="0" y="0" width="280" height="155" fill="#fffbeb"></rect>
+                <!-- Верхня панель XFCE -->
+                <rect x="0" y="0" width="280" height="16" fill="#1e293b"></rect>
+                <rect x="5" y="3" width="46" height="10" rx="3" fill="#d97706"></rect>
+                <text x="28" y="10.5" font-size="6.5" font-weight="700" fill="#ffffff" text-anchor="middle">Програми</text>
+                <text x="255" y="10.5" font-size="6.5" fill="#e2e8f0" text-anchor="middle">16:59</text>
+                <!-- Ярлики на робочому столі зліва -->
+                <rect x="12" y="25" width="18" height="18" rx="4" fill="#10b981"></rect>
+                <text x="21" y="50" font-size="6" fill="#334155" text-anchor="middle">Кошик</text>
+                <rect x="12" y="58" width="18" height="18" rx="4" fill="#3b82f6"></rect>
+                <text x="21" y="83" font-size="6" fill="#334155" text-anchor="middle">Домашня</text>
+                <!-- Силует мишки XFCE по центру -->
+                <ellipse cx="142" cy="76" rx="22" ry="13" fill="#1e293b"></ellipse>
+                <circle cx="158" cy="64" r="6" fill="#1e293b"></circle>
+                <circle cx="151" cy="63" r="5" fill="#334155"></circle>
+                <path d="M120,76 Q102,65 98,74" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"></path>
+                <text x="142" y="102" font-size="7.5" font-weight="800" fill="#b45309" text-anchor="middle">XFCE — швидкість та легкість</text>
+                <!-- Нижня панель швидкого запуску -->
+                <rect x="85" y="133" width="110" height="18" rx="5" fill="#1e293b"></rect>
+                <rect x="93" y="136" width="12" height="12" rx="2" fill="#38bdf8"></rect>
+                <rect x="111" y="136" width="12" height="12" rx="2" fill="#f59e0b"></rect>
+                <rect x="129" y="136" width="12" height="12" rx="2" fill="#10b981"></rect>
+                <rect x="147" y="136" width="12" height="12" rx="2" fill="#a855f7"></rect>
+                <rect x="165" y="136" width="12" height="12" rx="2" fill="#ef4444"></rect>
+              </svg>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>XFCE</strong> — легке класичне середовище (символ — чорна мишка), яке споживає мінімум ресурсів і стабільно працює на старих або малопотужних комп'ютерах без затримок.
+              </p>
+            </div>
+            <div class="rounded-lg bg-white border border-amber-100 px-2.5 py-1.5 text-[11px] text-amber-900">
+              <strong>Плюс для школи:</strong> найкращий вибір для комп'ютерів зі слабким процесором чи 2–4 ГБ ОЗП.
+            </div>
+          </article>
+
+          <!-- 4. Cinnamon -->
+          <article class="env-card rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-slate-800">4. Cinnamon</h3>
+                <span class="rounded-full bg-teal-600 px-2.5 py-0.5 text-[11px] font-bold text-white">Linux Mint</span>
+              </div>
+              <!-- SVG Міні-макет Cinnamon -->
+              <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-slate-200 bg-white mb-2.5" role="img" aria-label="Схема інтерфейсу Cinnamon">
+                <rect x="0" y="0" width="280" height="155" fill="#f1f5f9"></rect>
+                <!-- Класичне меню Cinnamon -->
+                <rect x="6" y="34" width="118" height="100" rx="6" fill="#1e293b"></rect>
+                <rect x="12" y="40" width="18" height="88" rx="3" fill="#334155"></rect>
+                <rect x="36" y="40" width="82" height="12" rx="3" fill="#475569"></rect>
+                <rect x="36" y="57" width="82" height="10" rx="2" fill="#14b8a6"></rect>
+                <rect x="36" y="71" width="82" height="10" rx="2" fill="#334155"></rect>
+                <rect x="36" y="85" width="82" height="10" rx="2" fill="#334155"></rect>
+                <!-- Лого Mint по центру -->
+                <circle cx="195" cy="76" r="24" fill="#ffffff" stroke="#14b8a6" stroke-width="2.5"></circle>
+                <text x="195" y="81" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">LM</text>
+                <!-- Нижня панель -->
+                <rect x="0" y="137" width="280" height="18" fill="#0f172a"></rect>
+                <rect x="5" y="140" width="26" height="12" rx="3" fill="#14b8a6"></rect>
+                <text x="18" y="148" font-size="6" font-weight="700" fill="#ffffff" text-anchor="middle">Меню</text>
+                <text x="255" y="148.5" font-size="6.5" fill="#e2e8f0" text-anchor="middle">12:00</text>
+              </svg>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Cinnamon</strong> — графічна оболонка, заснована на базі технологій GNOME, яка пропонує традиційний, інтуїтивний інтерфейс із нижньою панеллю та класичним меню «Пуск» (основна оболонка Linux Mint).
+              </p>
+            </div>
+            <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-[11px] text-slate-700">
+              <strong>Плюс для школи:</strong> не потребує перенавчання при переході з Windows 7/10.
+            </div>
+          </article>
+
+          <!-- 5. Deepin (DDE) -->
+          <article class="env-card rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-slate-800">5. Deepin (DDE)</h3>
+                <span class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-bold text-white">Deepin OS / UOS</span>
+              </div>
+              <!-- SVG Міні-макет Deepin -->
+              <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-slate-200 bg-white mb-2.5" role="img" aria-label="Схема інтерфейсу Deepin">
+                <rect x="0" y="0" width="280" height="155" fill="#eef2ff"></rect>
+                <!-- Права бічна панель керування Deepin -->
+                <rect x="196" y="6" width="78" height="143" rx="8" fill="#1e293b"></rect>
+                <circle cx="235" cy="24" r="10" fill="#6366f1"></circle>
+                <rect x="206" y="42" width="24" height="18" rx="4" fill="#334155"></rect>
+                <rect x="238" y="42" width="24" height="18" rx="4" fill="#334155"></rect>
+                <rect x="206" y="66" width="24" height="18" rx="4" fill="#334155"></rect>
+                <rect x="238" y="66" width="24" height="18" rx="4" fill="#334155"></rect>
+                <rect x="206" y="90" width="24" height="18" rx="4" fill="#334155"></rect>
+                <rect x="238" y="90" width="24" height="18" rx="4" fill="#334155"></rect>
+                <!-- Центральний нижній док -->
+                <rect x="24" y="130" width="156" height="19" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></rect>
+                <circle cx="42" cy="139.5" r="5.5" fill="#ef4444"></circle>
+                <circle cx="60" cy="139.5" r="5.5" fill="#f59e0b"></circle>
+                <circle cx="78" cy="139.5" r="5.5" fill="#10b981"></circle>
+                <circle cx="96" cy="139.5" r="5.5" fill="#3b82f6"></circle>
+                <circle cx="114" cy="139.5" r="5.5" fill="#8b5cf6"></circle>
+                <circle cx="132" cy="139.5" r="5.5" fill="#06b6d4"></circle>
+                <circle cx="150" cy="139.5" r="5.5" fill="#64748b"></circle>
+              </svg>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Deepin (DDE)</strong> — графічна оболонка, заснована на бібліотеці Qt, яка пропонує елегантний, естетичний та сучасний інтерфейс із нижнім доком і зручною правою бічною панеллю швидких налаштувань.
+              </p>
+            </div>
+            <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-[11px] text-slate-700">
+              <strong>Плюс для школи:</strong> естетичний дизайн, візуально привабливий для молодших школярів.
+            </div>
+          </article>
+
+          <!-- Картка-пам'ятка про вибір середовища -->
+          <div class="env-card rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/40 p-4 flex flex-col justify-center space-y-2.5">
+            <span class="inline-flex w-fit items-center gap-1.5 rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
+              💡 Методична порада
+            </span>
+            <h3 class="text-base font-bold text-slate-900">Як обрати середовище для класу?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Ядро Linux та освітні програми (LibreOffice, Scratch, GCompris) залишаються <strong>однаковими</strong> у будь-якому середовищі. Вибір оболонки залежить лише від потужності комп'ютера:
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1">
+              <li>• <strong>Старий ПК (2–4 ГБ ОЗП):</strong> обирайте <em>XFCE</em>.</li>
+              <li>• <strong>Звичка до Windows:</strong> обирайте <em>Cinnamon</em> або <em>KDE</em>.</li>
+              <li>• <strong>Сучасний ноутбук / сенсорна дошка:</strong> <em>GNOME</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ДІАГРАМА №2: Порівняння споживання оперативної пам'яті (ОЗП) -->
+      <figure class="diagram-card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-900">Діаграма 2. Орієнтовне споживання оперативної пам'яті (ОЗП / RAM) одразу після завантаження системи</span>
+          <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-xs font-semibold text-emerald-700">Менше МБ = швидше на старих ПК</span>
+        </figcaption>
+
+        <svg viewBox="0 0 820 245" class="w-full h-auto" role="img" aria-label="Стовпчаста діаграма споживання оперативної пам'яті різними середовищами Linux">
+          <rect x="2" y="2" width="816" height="241" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"></rect>
+
+          <!-- Сітка шкали X -->
+          <line x1="170" y1="25" x2="170" y2="195" stroke="#94a3b8" stroke-width="1.5"></line>
+          <line x1="290" y1="25" x2="290" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"></line>
+          <line x1="410" y1="25" x2="410" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"></line>
+          <line x1="530" y1="25" x2="530" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"></line>
+          <line x1="650" y1="25" x2="650" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"></line>
+          <line x1="770" y1="25" x2="770" y2="195" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"></line>
+
+          <!-- Підписи шкали МБ (1500 МБ = 600px => 0.4px на 1 МБ) -->
+          <text x="170" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">0 МБ</text>
+          <text x="290" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">300 МБ</text>
+          <text x="410" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">600 МБ</text>
+          <text x="530" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">900 МБ</text>
+          <text x="650" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">1200 МБ</text>
+          <text x="770" y="213" font-size="10.5" fill="#64748b" text-anchor="middle">1500 МБ</text>
+
+          <!-- 1. XFCE (~500 МБ -> 200px) -->
+          <text x="158" y="47" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">XFCE</text>
+          <rect x="170" y="31" width="200" height="22" rx="6" fill="#d97706"></rect>
+          <text x="380" y="46" font-size="11" font-weight="700" fill="#92400e">~500 МБ (найекономніше)</text>
+
+          <!-- 2. Cinnamon (~800 МБ -> 320px) -->
+          <text x="158" y="80" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">Cinnamon</text>
+          <rect x="170" y="64" width="320" height="22" rx="6" fill="#0d9488"></rect>
+          <text x="500" y="79" font-size="11" font-weight="700" fill="#115e59">~800 МБ (збалансоване)</text>
+
+          <!-- 3. KDE Plasma (~950 МБ -> 380px) -->
+          <text x="158" y="113" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">KDE Plasma</text>
+          <rect x="170" y="97" width="380" height="22" rx="6" fill="#059669"></rect>
+          <text x="560" y="112" font-size="11" font-weight="700" fill="#065f46">~950 МБ (потужне й гнучке)</text>
+
+          <!-- 4. GNOME (~1200 МБ -> 480px) -->
+          <text x="158" y="146" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">GNOME</text>
+          <rect x="170" y="130" width="480" height="22" rx="6" fill="#2563eb"></rect>
+          <text x="660" y="145" font-size="11" font-weight="700" fill="#1e40af">~1200 МБ (сучасний стандарт)</text>
+
+          <!-- 5. Deepin (~1300 МБ -> 520px) -->
+          <text x="158" y="179" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">Deepin (DDE)</text>
+          <rect x="170" y="163" width="520" height="22" rx="6" fill="#6366f1"></rect>
+          <text x="698" y="178" font-size="11" font-weight="700" fill="#3730a3">~1300 МБ (ефектний дизайн)</text>
+
+          <text x="410" y="233" font-size="10.5" fill="#475569" text-anchor="middle">Для порівняння: сучасна Windows 11 після запуску споживає приблизно 3200–4000 МБ оперативної пам'яті.</text>
+        </svg>
+      </figure>
+
+      <!-- Зведена порівняльна таблиця середовищ -->
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+        <div class="border-b border-slate-200 bg-slate-50 px-5 py-3">
+          <h3 class="text-sm font-bold text-slate-900">Таблиця 1. Зведена характеристика популярних графічних середовищ Linux</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-100/80 text-slate-800">
+                <th class="py-3 px-4 font-bold">Середовище</th>
+                <th class="py-3 px-4 font-bold">Стиль інтерфейсу</th>
+                <th class="py-3 px-4 font-bold">Споживання ресурсів</th>
+                <th class="py-3 px-4 font-bold">Типові дистрибутиви</th>
+                <th class="py-3 px-4 font-bold">Рекомендація для школи</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-bold text-blue-700">GNOME</td>
+                <td class="py-3 px-4">Мінімалістичний, сучасний</td>
+                <td class="py-3 px-4">Середні (~1,2 ГБ ОЗП)</td>
+                <td class="py-3 px-4">Ubuntu, Fedora</td>
+                <td class="py-3 px-4">Інтерактивні панелі, сучасні ноутбуки вчителя</td>
+              </tr>
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-3 px-4 font-bold text-emerald-700">KDE Plasma</td>
+                <td class="py-3 px-4">Гнучкий, налаштовуваний</td>
+                <td class="py-3 px-4">Вище середніх (~0,95 ГБ ОЗП)</td>
+                <td class="py-3 px-4">Kubuntu, openSUSE</td>
+                <td class="py-3 px-4">ПК середньої потужності, звичний після Windows</td>
+              </tr>
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-bold text-amber-700">XFCE</td>
+                <td class="py-3 px-4">Класичний, легкий</td>
+                <td class="py-3 px-4">Низькі (~0,5 ГБ ОЗП)</td>
+                <td class="py-3 px-4">Xubuntu, MX Linux</td>
+                <td class="py-3 px-4">Старіші шкільні комп'ютери та нетбуки</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-teal-700">Cinnamon</td>
+                <td class="py-3 px-4">Традиційний, класичний</td>
+                <td class="py-3 px-4">Середні (~0,8 ГБ ОЗП)</td>
+                <td class="py-3 px-4">Linux Mint</td>
+                <td class="py-3 px-4">Швидке опанування учнями початкових класів</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-indigo-700">Deepin (DDE)</td>
+                <td class="py-3 px-4">Елегантний, сучасний (Qt)</td>
+                <td class="py-3 px-4">Вище середніх (~1,3 ГБ ОЗП)</td>
+                <td class="py-3 px-4">Deepin OS, UbuntuDDE</td>
+                <td class="py-3 px-4">Нові мультимедійні класи</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3. АНАТОМІЯ ТА ОСНОВНІ ЕЛЕМЕНТИ ІНТЕРФЕЙСУ В LINUX -->
+    <section id="sec-3" class="space-y-5">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-base font-extrabold text-white">3</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Анатомія та основні елементи інтерфейсу в Linux</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Візуальний розбір кожного елемента робочого столу та вікна програми</p>
+        </div>
+      </div>
+
+      <!-- ДІАГРАМА №3: Анатомія робочого столу та вікна програми в Linux (виноски 1–9) -->
+      <figure class="diagram-card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-900">Діаграма 3. Анатомія робочого столу та вікна програми в Linux (елементи 1–9)</span>
+          <span class="rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-xs font-semibold text-blue-700">Наочна схема екрана</span>
+        </figcaption>
+
+        <svg viewBox="0 0 820 430" class="w-full h-auto" role="img" aria-label="Схема елементів інтерфейсу Linux з виносками від 1 до 9">
+          <!-- Зовнішня рамка екрана -->
+          <rect x="10" y="10" width="800" height="350" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"></rect>
+
+          <!-- 2. Верхня панель (Panel) -->
+          <rect x="10" y="10" width="800" height="30" rx="10" fill="#0f172a"></rect>
+          <rect x="10" y="28" width="800" height="12" fill="#0f172a"></rect>
+
+          <!-- 3. Головне меню / Оглядач -->
+          <rect x="20" y="15" width="96" height="20" rx="6" fill="#2563eb"></rect>
+          <text x="68" y="28" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Оглядач (Menu)</text>
+
+          <!-- Центр панелі: годинник -->
+          <text x="410" y="28" font-size="10.5" font-weight="600" fill="#f8fafc" text-anchor="middle">Середа, 12:30</text>
+
+          <!-- Індикатор робочих областей на панелі -->
+          <rect x="615" y="16" width="56" height="18" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"></rect>
+          <rect x="619" y="19" width="22" height="12" rx="2" fill="#38bdf8"></rect>
+          <text x="630" y="28" font-size="8.5" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+          <text x="655" y="28" font-size="8.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">2</text>
+
+          <!-- Системний трей справа -->
+          <text x="745" y="28" font-size="10" fill="#e2e8f0" text-anchor="middle">UK • Wi-Fi • 🔊</text>
+
+          <!-- 4. Іконки ярликів і тек на робочому столі -->
+          <g transform="translate(32, 62)">
+            <rect x="6" y="0" width="38" height="32" rx="6" fill="#f59e0b"></rect>
+            <path d="M6,6 Q6,0 12,0 L20,0 L24,5 L44,5 L44,26 Q44,32 38,32 L12,32 Q6,32 6,26 Z" fill="#fbbf24"></path>
+            <text x="25" y="45" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Уроки НУШ</text>
+          </g>
+          <g transform="translate(32, 125)">
+            <rect x="6" y="0" width="38" height="32" rx="6" fill="#2563eb"></rect>
+            <text x="25" y="20" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">W</text>
+            <text x="25" y="45" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">План.odt</text>
+          </g>
+
+          <!-- 5. Вікно програми (Window) -->
+          <rect x="165" y="58" width="490" height="275" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"></rect>
+          <!-- Заголовок вікна -->
+          <rect x="165" y="58" width="490" height="30" rx="9" fill="#334155"></rect>
+          <rect x="165" y="78" width="490" height="10" fill="#334155"></rect>
+          <text x="182" y="77" font-size="11" font-weight="700" fill="#ffffff">LibreOffice Writer — Конспект_уроку_інформатики.odt</text>
+
+          <!-- 6. Кнопки керування вікном -->
+          <circle cx="595" cy="73" r="7" fill="#fbbf24"></circle>
+          <text x="595" y="76" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">−</text>
+          <circle cx="616" cy="73" r="7" fill="#34d399"></circle>
+          <text x="616" y="76" font-size="8" font-weight="800" fill="#0f172a" text-anchor="middle">□</text>
+          <circle cx="637" cy="73" r="7" fill="#ef4444"></circle>
+          <text x="637" y="76" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">×</text>
+
+          <!-- 8. Рядок меню (Menu) -->
+          <rect x="166" y="88" width="488" height="24" fill="#f1f5f9"></rect>
+          <text x="182" y="104" font-size="10.5" font-weight="600" fill="#1e293b">Файл   Правка   Вигляд   Вставка   Формат   Довідка</text>
+
+          <!-- Панель інструментів з кнопками -->
+          <rect x="166" y="112" width="488" height="32" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+          <!-- 7. Кнопка дії (Button) -->
+          <rect x="180" y="117" width="76" height="22" rx="5" fill="#2563eb"></rect>
+          <text x="218" y="131" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Зберегти</text>
+          <rect x="266" y="117" width="66" height="22" rx="5" fill="#e2e8f0"></rect>
+          <text x="299" y="131" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">Друк</text>
+
+          <!-- Робоча область документа всередині вікна -->
+          <rect x="195" y="156" width="320" height="160" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></rect>
+          <text x="210" y="178" font-size="11" font-weight="700" fill="#0f172a">Тема уроку: Алгоритми у нашому житті</text>
+          <line x1="210" y1="192" x2="490" y2="192" stroke="#cbd5e1" stroke-width="2"></line>
+          <line x1="210" y1="206" x2="470" y2="206" stroke="#cbd5e1" stroke-width="2"></line>
+          <line x1="210" y1="220" x2="440" y2="220" stroke="#cbd5e1" stroke-width="2"></line>
+
+          <!-- 9. Спливне / контекстне меню (Popup Menu) -->
+          <rect x="445" y="195" width="165" height="104" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"></rect>
+          <rect x="446" y="196" width="163" height="20" rx="6" fill="#ede9fe"></rect>
+          <text x="456" y="209" font-size="9.5" font-weight="700" fill="#5b21b6">Спливне меню (ПКМ)</text>
+          <text x="456" y="230" font-size="10" fill="#1e293b">Копіювати       Ctrl+C</text>
+          <text x="456" y="248" font-size="10" fill="#1e293b">Вставити         Ctrl+V</text>
+          <line x1="452" y1="256" x2="602" y2="256" stroke="#e2e8f0" stroke-width="1"></line>
+          <text x="456" y="273" font-size="10" fill="#1e293b">Перевірка орфографії</text>
+          <text x="456" y="290" font-size="10" fill="#1e293b">Властивості абзацу...</text>
+
+          <!-- МАРКЕРИ ВИНОСОК (1 - 9) -->
+          <!-- 1. Робочий стіл -->
+          <circle cx="115" cy="285" r="13" fill="#0284c7" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="115" y="289.5" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+
+          <!-- 2. Панель -->
+          <circle cx="290" cy="25" r="12" fill="#059669" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="290" y="29" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+
+          <!-- 3. Головне меню -->
+          <circle cx="128" cy="25" r="12" fill="#2563eb" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="128" y="29" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+
+          <!-- 4. Іконки ярликів і тек -->
+          <circle cx="96" cy="96" r="12" fill="#d97706" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="96" y="100" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+
+          <!-- 5. Вікно програми -->
+          <circle cx="165" cy="58" r="13" fill="#0f172a" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="165" y="62.5" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+
+          <!-- 6. Кнопки керування вікном -->
+          <circle cx="662" cy="73" r="12" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="662" y="77" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">6</text>
+
+          <!-- 7. Кнопка дії -->
+          <circle cx="218" cy="148" r="12" fill="#2563eb" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="218" y="152" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">7</text>
+
+          <!-- 8. Рядок меню -->
+          <circle cx="515" cy="100" r="12" fill="#0d9488" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="515" y="104" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">8</text>
+
+          <!-- 9. Спливне меню -->
+          <circle cx="614" cy="200" r="12" fill="#7c3aed" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="614" y="204" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">9</text>
+
+          <!-- Легенда під схемою -->
+          <rect x="10" y="368" width="800" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"></rect>
+          <text x="24" y="388" font-size="10.5" font-weight="700" fill="#0f172a">
+            1 — Робочий стіл   |   2 — Панель   |   3 — Головне меню («Оглядач»)   |   4 — Іконки ярликів і тек   |   5 — Вікно програми
+          </text>
+          <text x="24" y="408" font-size="10.5" font-weight="700" fill="#334155">
+            6 — Кнопки керування вікном (згорнути, розгорнути, закрити ×)   |   7 — Кнопка дії   |   8 — Рядок меню   |   9 — Спливне меню
+          </text>
+        </svg>
+      </figure>
+
+      <!-- Картки-пояснення кожного елемента інтерфейсу -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 print-grid-3 gap-3.5">
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-xs font-bold text-white">1</span>
+            <h3 class="text-sm font-bold text-slate-900">Робочий стіл (Desktop)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Основна область екрана, на якій розміщуються вікна програм, панелі, віджети та піктограми файлів.
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">2</span>
+            <h3 class="text-sm font-bold text-slate-900">Панель (Panel)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Горизонтальна або вертикальна смужка (вгорі чи внизу екрана), яка містить кнопки меню, системні індикатори (Wi-Fi, гучність, розкладка <kbd>UK</kbd>/<kbd>EN</kbd>), годинник та перемикач робочих областей.
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">3</span>
+            <h3 class="text-sm font-bold text-slate-900">Головне меню («Оглядач»)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            У GNOME називається <strong>«Оглядач» (Activities)</strong>. Відкриває доступ до всіх встановлених програм, відкритих вікон і миттєвого пошуку за назвою.
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">4</span>
+            <h3 class="text-sm font-bold text-slate-900">Іконки ярликів і тек</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Графічні значки (піктограми), які забезпечують швидкий доступ до програм, навчальних файлів і каталогів.
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-white">5–6</span>
+            <h3 class="text-sm font-bold text-slate-900">Вікно та кнопки керування</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>Вікно</strong> — прямокутна область екрана, в якій працює програма. У правому верхньому куті містить кнопки: <em>згорнути</em>, <em>розгорнути</em> та <em>закрити</em> (<code class="font-mono font-bold text-red-600">×</code>).
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">7</span>
+            <h3 class="text-sm font-bold text-slate-900">Кнопка (Button)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Інтерактивний елемент інтерфейсу, який використовується для запуску програми або виконання конкретної дії (наприклад, «Зберегти», «Друкувати», «ОК»).
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">8</span>
+            <h3 class="text-sm font-bold text-slate-900">Меню (Menu)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Структурований список команд програми, які можна вибрати мишею або клавіатурою (наприклад: <em>Файл → Експортувати у PDF</em>).
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white">9</span>
+            <h3 class="text-sm font-bold text-slate-900">Спливне меню (Popup)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Меню або підказка, що відкривається при наведенні курсора миші на елемент інтерфейсу або при натисканні правої кнопки миші (контекстне меню).
+          </p>
+        </div>
+
+        <div class="element-card rounded-xl border-2 border-blue-200 bg-blue-50/50 p-4 shadow-xs">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">★</span>
+            <h3 class="text-sm font-bold text-blue-950">Робочі області (Workspaces)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Віртуальні столи для організації простору. <strong>Приклад для вчителя:</strong> на 1-й області відкрито презентацію уроку, на 2-й — гру GCompris. Перемикання: у GNOME — <kbd>Super</kbd>+<kbd>Page Up</kbd>/<kbd>Down</kbd>, у KDE/XFCE — <kbd>Ctrl</kbd>+<kbd>F1…F4</kbd>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Алгоритм роботи мишею та клавіатурою -->
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Базові дії користувача: робота мишею та клавіатурою</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-2 gap-3 text-xs sm:text-sm">
+          <div class="step-card rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <p class="font-bold text-blue-700 mb-1">1. Запустити програму</p>
+            <p class="text-slate-700"><strong>Мишею:</strong> клацніть на її значку на робочому столі або в меню («Оглядач»).</p>
+            <p class="text-slate-700 mt-1"><strong>Клавіатурою:</strong> натисніть <kbd>Super</kbd>, введіть назву та натисніть <kbd>Enter</kbd>.</p>
+          </div>
+          <div class="step-card rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <p class="font-bold text-emerald-700 mb-1">2. Відкрити / перемкнути вікно</p>
+            <p class="text-slate-700"><strong>Мишею:</strong> клацніть на значку програми в панелі чи доці.</p>
+            <p class="text-slate-700 mt-1"><strong>Клавіатурою:</strong> утримуйте <kbd>Alt</kbd> та натискайте <kbd>Tab</kbd> для вибору вікна.</p>
+          </div>
+          <div class="step-card rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <p class="font-bold text-amber-700 mb-1">3. Вибрати команду з меню</p>
+            <p class="text-slate-700"><strong>Мишею:</strong> клацніть на назві пункту меню (або ПКМ для контекстного меню) і виберіть потрібну дію.</p>
+            <p class="text-slate-700 mt-1"><strong>Клавіатурою:</strong> стрілки <kbd>↑</kbd><kbd>↓</kbd> та <kbd>Enter</kbd>.</p>
+          </div>
+          <div class="step-card rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <p class="font-bold text-red-700 mb-1">4. Закрити вікно програми</p>
+            <p class="text-slate-700"><strong>Мишею:</strong> клацніть на хрестику (<code class="font-mono font-bold text-red-600">×</code>) у правому верхньому куті вікна.</p>
+            <p class="text-slate-700 mt-1"><strong>Клавіатурою:</strong> комбінація <kbd>Alt</kbd> + <kbd>F4</kbd> (або <kbd>Ctrl</kbd> + <kbd>Q</kbd>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 4. АДАПТАЦІЯ ПІСЛЯ WINDOWS -->
+    <section id="sec-4" class="space-y-5">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-base font-extrabold text-white">4</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Адаптація після Windows: візуальна схема та таблиця відповідностей</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Як швидко перенести навички роботи з Windows у середовище Linux</p>
+        </div>
+      </div>
+
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <p class="text-slate-700">
+          Студенти та вчителі, які звикли до Windows, швидко адаптуються до Linux, якщо зіставити знайомі елементи з їхніми функціональними аналогами. Головне — зрозуміти логіку: усі звичні інструменти в Linux є, але вони мають інші назви та інколи інше розташування на екрані.
+        </p>
+
+        <!-- ДІАГРАМА №4: Візуальний місток адаптації Windows -> Linux -->
+        <figure class="diagram-card rounded-xl border border-violet-200 bg-violet-50/30 p-4">
+          <figcaption class="mb-2 text-xs sm:text-sm font-bold text-violet-950">
+            Діаграма 4. Візуальний місток адаптації: звичні елементи Windows → аналоги в Linux
+          </figcaption>
+
+          <svg viewBox="0 0 820 235" class="w-full h-auto" role="img" aria-label="Схема відповідності елементів Windows та Linux">
+            <defs>
+              <marker id="bridgeArrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+                <path d="M0,0 L9,3.5 L0,7 Z" fill="#7c3aed"></path>
+              </marker>
+            </defs>
+
+            <!-- Заголовки стовпців -->
+            <rect x="20" y="10" width="320" height="32" rx="8" fill="#0284c7"></rect>
+            <text x="180" y="30" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">Windows (звичний інтерфейс)</text>
+
+            <rect x="480" y="10" width="320" height="32" rx="8" fill="#059669"></rect>
+            <text x="640" y="30" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">Linux (GNOME / KDE Plasma)</text>
+
+            <!-- Рядок 1: Пуск -> Оглядач -->
+            <rect x="20" y="54" width="320" height="36" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"></rect>
+            <text x="180" y="76" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Меню «Пуск» (Start)</text>
+            <line x1="348" y1="72" x2="468" y2="72" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#bridgeArrow)"></line>
+            <rect x="480" y="54" width="320" height="36" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"></rect>
+            <text x="640" y="76" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">«Оглядач» (Activities) / Меню KDE</text>
+
+            <!-- Рядок 2: Провідник -> Nautilus / Dolphin -->
+            <rect x="20" y="100" width="320" height="36" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"></rect>
+            <text x="180" y="122" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Провідник (File Explorer)</text>
+            <line x1="348" y1="118" x2="468" y2="118" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#bridgeArrow)"></line>
+            <rect x="480" y="100" width="320" height="36" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"></rect>
+            <text x="640" y="122" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Файли (Nautilus) / Dolphin / Thunar</text>
+
+            <!-- Рядок 3: Панель завдань -> Панель GNOME Shell -->
+            <rect x="20" y="146" width="320" height="36" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"></rect>
+            <text x="180" y="168" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Панель завдань (Taskbar)</text>
+            <line x1="348" y1="164" x2="468" y2="164" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#bridgeArrow)"></line>
+            <rect x="480" y="146" width="320" height="36" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"></rect>
+            <text x="640" y="168" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Панель GNOME Shell (+ Dock)</text>
+
+            <!-- Рядок 4: Параметри та Диспетчер -> Налаштування та Монітор -->
+            <rect x="20" y="192" width="320" height="36" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"></rect>
+            <text x="180" y="214" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Параметри / Диспетчер завдань</text>
+            <line x1="348" y1="210" x2="468" y2="210" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#bridgeArrow)"></line>
+            <rect x="480" y="192" width="320" height="36" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"></rect>
+            <text x="640" y="214" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Налаштування (Settings) / Системний монітор</text>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- Розширена таблиця відповідностей -->
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+        <div class="border-b border-slate-200 bg-violet-50/70 px-5 py-3">
+          <h3 class="text-sm font-bold text-violet-950">Таблиця 2. Розширена таблиця відповідностей елементів та утиліт (Windows → Linux)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-100/80 text-slate-800">
+                <th class="py-3 px-4 font-bold">Елемент у Windows</th>
+                <th class="py-3 px-4 font-bold">Аналог у Linux (GNOME / KDE)</th>
+                <th class="py-3 px-4 font-bold">Призначення та практична особливість</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Пуск (Start)</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Оглядач (Activities) / Меню програм</td>
+                <td class="py-3 px-4">Запуск програм і миттєвий пошук за першими літерами назви.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Провідник (Explorer)</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Файловий менеджер Nautilus / Dolphin</td>
+                <td class="py-3 px-4">Перегляд файлів і тек. <em>Важливо:</em> замість дисків <code class="font-mono text-xs bg-slate-100 px-1 rounded">C:\</code>, <code class="font-mono text-xs bg-slate-100 px-1 rounded">D:\</code> використовується єдине дерево каталогів від кореня <code class="font-mono text-xs bg-slate-100 px-1 rounded">/</code> та домашня тека користувача <code class="font-mono text-xs bg-slate-100 px-1 rounded">/home/teacher</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Панель завдань</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Панель GNOME Shell / Панель Plasma</td>
+                <td class="py-3 px-4">Відображення відкритих програм, годинника, мережі Wi-Fi, гучності та індикатора мови.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Параметри (Settings)</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Налаштування / Системні параметри</td>
+                <td class="py-3 px-4">Підключення шкільного мультимедійного проектора, налаштування принтера, звуку й клавіатури.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Диспетчер завдань</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Системний монітор (System Monitor)</td>
+                <td class="py-3 px-4">Перевірка завантаження процесора й пам'яті, примусове завершення «завислої» програми.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-sky-800">Microsoft Store / .exe</td>
+                <td class="py-3 px-4 font-semibold text-emerald-800">Центр програм (GNOME Software / Discover)</td>
+                <td class="py-3 px-4">Безпечне встановлення освітніх програм із перевірених репозиторіїв в один клік без ризику вірусів.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 5. КЛЮЧОВІ КОМБІНАЦІЇ КЛАВІШ -->
+    <section id="sec-5" class="space-y-4">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-base font-extrabold text-white">5</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Ключові комбінації клавіш (Гарячі клавіші Linux)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Швидке керування вікнами, робочими областями та системними інструментами</p>
+        </div>
+      </div>
+
+      <div class="card print-block rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <p class="text-sm text-slate-700 mb-4">
+          Швидка та впевнена робота з графічним інтерфейсом під час проведення уроку неможлива без гарячих клавіш (клавіша <kbd>Super</kbd> відповідає клавіші з логотипом Windows на стандартній клавіатурі):
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-3">
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Відкрити огляд програм («Оглядач»)</span>
+            <kbd>Super (Win)</kbd>
+          </div>
+
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Перемкнути робочу область</span>
+            <div class="flex items-center gap-1 shrink-0"><kbd>Super</kbd>+<kbd>Page Up/Down</kbd></div>
+          </div>
+
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Перемкнути між відкритими вікнами</span>
+            <div class="flex items-center gap-1 shrink-0"><kbd>Alt</kbd>+<kbd>Tab</kbd></div>
+          </div>
+
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Згорнути вікна та показати робочий стіл</span>
+            <div class="flex items-center gap-1 shrink-0"><kbd>Super</kbd>+<kbd>D</kbd></div>
+          </div>
+
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Закрити активне вікно програми</span>
+            <div class="flex items-center gap-1 shrink-0"><kbd>Alt</kbd>+<kbd>F4</kbd></div>
+          </div>
+
+          <div class="shortcut-item flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Відкрити термінал командного рядка</span>
+            <div class="flex items-center gap-1 shrink-0"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></div>
+          </div>
+
+          <div class="shortcut-item md:col-span-2 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-3">
+            <span class="text-xs sm:text-sm font-medium text-blue-950">Зробити скріншот екрана (корисно вчителю для підготовки карток і презентацій)</span>
+            <kbd>Print Screen</kbd>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 6. ІНСТРУКЦІЙНА КАРТКА: ПРАКТИЧНІ ЗАВДАННЯ ТА КОНТРОЛЬНІ ЗАПИТАННЯ -->
+    <section id="sec-6" class="space-y-5">
+      <div class="section-heading flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-base font-extrabold text-white">6</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Інструкційна картка: Практичні завдання та Контрольні запитання</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Покроковий практикум на комп'ютері та питання для самоперевірки</p>
+        </div>
+      </div>
+
+      <!-- Практичний блок (3 завдання) -->
+      <div class="card print-block rounded-2xl border-2 border-emerald-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
+          <h3 class="text-base font-extrabold text-emerald-900">Практична частина (виконується на навчальному ПК)</h3>
+          <span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">3 завдання</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 print-grid-3 gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-1.5">
+            <span class="inline-block rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">Завдання 1</span>
+            <h4 class="font-bold text-slate-900">Дослідження інтерфейсу</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Визначте тип графічного середовища на навчальному ПК (GNOME, KDE, XFCE чи Cinnamon). Знайдіть верхню/нижню панель, головне меню, системні індикатори, перемикач розкладки клавіатури та файловий менеджер.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/60 border border-blue-200 p-4 space-y-1.5">
+            <span class="inline-block rounded-md bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">Завдання 2</span>
+            <h4 class="font-bold text-slate-900">Організація робочого простору вчителя</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Створіть дві робочі області (workspaces). На першій відкрийте текстовий процесор (LibreOffice Writer) із планом уроку, на другій — браузер або графічний редактор (Tux Paint / KolourPaint). Відпрацюйте перемикання через <kbd>Super</kbd>+<kbd>Page Up/Down</kbd> та <kbd>Alt</kbd>+<kbd>Tab</kbd>.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-violet-50/60 border border-violet-200 p-4 space-y-1.5">
+            <span class="inline-block rounded-md bg-violet-600 px-2 py-0.5 text-xs font-bold text-white">Завдання 3</span>
+            <h4 class="font-bold text-slate-900">Робота з елементами керування</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Запустіть програму за допомогою клавіатури (<kbd>Super</kbd> → пошук), викличте спливне (контекстне) меню правою кнопкою миші, зробіть скріншот робочого столу (<kbd>Print Screen</kbd>) і закрийте вікно комбінацією <kbd>Alt</kbd>+<kbd>F4</kbd>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Контрольні запитання (усі 8 запитань з інтерактивними еталонними відповідями) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Контрольні запитання для самоперевірки</h3>
+          <button type="button" onclick="toggleAllAnswers()" class="no-print rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            Розгорнути / згорнути всі підказки
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-3.5">
+          <!-- Питання 1 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">1.</span> Які основні елементи інтерфейсу Linux?
+              </p>
+              <div class="answer-box rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2 hidden">
+                <strong>Еталонна відповідь:</strong> робочий стіл, панель (верхня або нижня з індикаторами та годинником), головне меню («Оглядач» / Activities), робочі області (workspaces), вікна програм, кнопки, рядки меню, спливні (контекстні) меню та іконки ярликів і тек.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">▸ Показати еталонну відповідь</button>
+          </div>
+
+          <!-- Питання 2 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">2.</span> Як запустити програму за допомогою миші?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> клацнути на її значку (піктограмі) на робочому столі, у доці швидкого запуску або відкрити головне меню («Оглядач») і клацнути на значку потрібної програми.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 3 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">3.</span> Як відкрити вікно програми за допомогою клавіатури?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> натиснути клавішу <kbd>Super</kbd>, ввести назву програми та натиснути <kbd>Enter</kbd>, або скористатися комбінацією <kbd>Alt</kbd> + <kbd>Tab</kbd> для перемикання на вже запущене вікно.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 4 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">4.</span> Як вибрати команду з меню за допомогою миші?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> навести курсор миші на потрібний розділ меню (або натиснути праву кнопку миші для виклику контекстного меню), клацнути лівою кнопкою для розкриття списку та клацнути на потрібній команді.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 5 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">5.</span> Як закрити вікно програми за допомогою клавіатури?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> натиснути комбінацію клавіш <kbd>Alt</kbd> + <kbd>F4</kbd> (або <kbd>Ctrl</kbd> + <kbd>Q</kbd> для повного виходу з програми).
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 6 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">6.</span> Як називається стандартна графічна оболонка для багатьох дистрибутивів Linux?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> <strong>GNOME</strong> — сучасне мінімалістичне середовище, яке використовується за замовчуванням в Ubuntu, Fedora та багатьох інших дистрибутивах.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 7 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">7.</span> Які графічні оболонки Linux пропонують більш функціональний і налаштовний інтерфейс?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> насамперед <strong>KDE Plasma</strong> (надзвичайно гнучке середовище з величезною кількістю налаштувань і віджетів), а також <strong>Cinnamon</strong> (класичний інтерфейс у стилі Windows).
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+
+          <!-- Питання 8 -->
+          <div class="question-card rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 mb-2">
+                <span class="text-blue-600 font-extrabold mr-1">8.</span> Які графічні оболонки Linux добре підходять для старих або малопотужних комп'ютерів?
+              </p>
+              <div class="answer-box hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 mb-2">
+                <strong>Еталонна відповідь:</strong> <strong>XFCE</strong> (легке середовище, що споживає мінімум оперативної пам'яті та процесорного часу), а також LXQt / LXDE / MATE.
+              </div>
+            </div>
+            <button type="button" onclick="toggleAnswer(this)" class="answer-toggle-btn no-print self-start text-xs font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
+              ▸ Показати еталонну відповідь
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер методичної розробки -->
+    <footer class="print-block border-t border-slate-200 pt-4 pb-6 text-center text-xs text-slate-500">
+      <p>Навчально-методичний матеріал до практичного заняття з дисципліни «Основи операційних систем»</p>
+      <p class="mt-0.5">Педагогічний коледж • Спеціальність «Вчитель початкової школи, вчитель інформатики початкової школи»</p>
+    </footer>
+  </main>
+
+  <script>
+    // Показ акуратного повідомлення замість alert()
+    function showToast(message) {
+      const toast = document.getElementById('toast-message');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Функція збереження поточного документа у вигляді чистого HTML-файлу
+    function downloadHtmlFile() {
+      try {
+        // Клонуємо поточний документ, щоб приховати активний toast перед збереженням
+        const docClone = document.documentElement.cloneNode(true);
+        const clonedToast = docClone.querySelector('#toast-message');
+        if (clonedToast) {
+          clonedToast.classList.add('hidden');
+          clonedToast.classList.remove('flex');
+        }
+        const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Praktychne_GUI_Linux.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Файл Praktychne_GUI_Linux.html успішно завантажено!');
+      } catch (error) {
+        showToast('Не вдалося зберегти файл. Спробуйте через меню браузера (Ctrl + S).');
+      }
+    }
+
+    // Відкриття / приховування еталонної відповіді для конкретного контрольного запитання
+    function toggleAnswer(button) {
+      const card = button.closest('.question-card');
+      if (!card) return;
+      const answerBox = card.querySelector('.answer-box');
+      if (!answerBox) return;
+
+      const isHidden = answerBox.classList.contains('hidden');
+      if (isHidden) {
+        answerBox.classList.remove('hidden');
+        button.textContent = '▾ Приховати відповідь';
+      } else {
+        answerBox.classList.add('hidden');
+        button.textContent = '▸ Показати еталонну відповідь';
+      }
+    }
+
+    // Розгорнути або згорнути всі підказки до запитань одразу
+    let allAnswersExpanded = false;
+    function toggleAllAnswers() {
+      allAnswersExpanded = !allAnswersExpanded;
+      const cards = document.querySelectorAll('.question-card');
+      cards.forEach((card) => {
+        const box = card.querySelector('.answer-box');
+        const btn = card.querySelector('.answer-toggle-btn');
+        if (!box || !btn) return;
+        if (allAnswersExpanded) {
+          box.classList.remove('hidden');
+          btn.textContent = '▾ Приховати відповідь';
+        } else {
+          box.classList.add('hidden');
+          btn.textContent = '▸ Показати еталонну відповідь';
+        }
+      });
+    }
+  </script>
+
+</body></html>
