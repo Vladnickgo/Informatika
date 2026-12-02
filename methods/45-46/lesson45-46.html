@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Особливості використання ІТ на уроках інформатики в НУШ | Методика викладання</title>
+  <!-- Підключення Tailwind CSS для сучасної адаптивної сітки -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Підключення академічного шрифту Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       БАЗОВІ АКАДЕМІЧНО-МЕТОДИЧНІ СТИЛІ ТА ЗМІННІ НУШ
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #e2e8f0;
+      --nush-blue: #1e40af;
+      --nush-emerald: #047857;
+      --nush-amber: #b45309;
+      --nush-violet: #6d28d9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body {
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Поля для заповнення студентом */
+    .student-input, .student-textarea, .student-select {
+      width: 100%;
+      border: 1.5px dashed #94a3b8;
+      background-color: #f8fafc;
+      border-radius: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.9rem;
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+
+    .student-input:focus, .student-textarea:focus, .student-select:focus {
+      outline: none;
+      border-style: solid;
+      border-color: #1e40af;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    /* Лінований папір для письма від руки після друку */
+    .lined-paper {
+      background-image: linear-gradient(to bottom, transparent 94%, #cbd5e1 95%);
+      background-size: 100% 1.95rem;
+      line-height: 1.95rem;
+      padding-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       СУВОРІ ПРАВИЛА ДЛЯ ДРУКУ НА А4 БЕЗ РОЗРИВІВ БЛОКІВ (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+        line-height: 1.42 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Приховуємо панелі навігації та інтерактивні кнопки */
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* ЗАБОРОНА РОЗРИВУ КОЖНОГО ОКРЕМОГО БЛОКУ МІЖ СТОРІНКАМИ */
+      .avoid-break,
+      .passport-card,
+      .theory-card,
+      .resource-card,
+      .diagram-box,
+      .task-card,
+      .checklist-box,
+      .infographic-preview,
+      .criteria-card,
+      .control-card,
+      .quote-box,
+      .callout-box,
+      table,
+      tr,
+      thead,
+      tbody,
+      svg {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Заголовки не відриваються від свого контенту */
+      h1, h2, h3, h4, .section-heading {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      /* Прибираємо тіні, додаємо чіткі рамки для друку */
+      .passport-card,
+      .theory-card,
+      .resource-card,
+      .diagram-box,
+      .task-card,
+      .infographic-preview,
+      .criteria-card,
+      .control-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 10pt !important;
+        border-radius: 8pt !important;
+      }
+
+      /* Поля введення виглядають як чисті бланки без зайвих рамок браузера */
+      .student-input, .student-textarea, .student-select {
+        border: none !important;
+        border-bottom: 1px solid #64748b !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        padding-left: 2pt !important;
+        padding-right: 2pt !important;
+      }
+
+      .student-textarea {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 6pt !important;
+        padding: 6pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==========================================================================
+       ВЕРХНЯ ФІКСОВАНА ПАНЕЛЬ КЕРУВАННЯ (КЛАС .no-print)
+       ========================================================================== -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Ліва частина: логотип та дисципліна -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-800 text-white flex items-center justify-center font-extrabold shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Методика викладання інформатичної освітньої галузі</p>
+          <p class="text-sm font-bold text-slate-900 hidden md:block">Особливості використання ІТ на уроках інформатики в НУШ</p>
+        </div>
+      </div>
+
+      <!-- Швидка навігація по розділах -->
+      <nav class="hidden xl:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-800 transition">1. Паспорт</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-800 transition">2. Обговорення</a>
+        <a href="#sec3" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-800 transition">3. Теорія (3.1–3.5)</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-800 transition">4. Практикум</a>
+        <a href="#sec5" class="px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-blue-800 transition">5. Критерії й контроль</a>
+      </nav>
+
+      <!-- 3 обов'язкові кнопки керування -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleAllHints()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          <span>💡 Показати/сховати методичні підказки</span>
+        </button>
+        <button onclick="toggleWorkbookSample()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+          <span>✍️ Заповнити прикладом / Очистити робочий зошит</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-800 text-white hover:bg-blue-900 shadow-sm transition cursor-pointer">
+          <span>🖨️ Друкувати / Зберегти в PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Повідомлення-тост (замість alert) -->
+  <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-msg">Повідомлення</span>
+  </div>
+
+  <!-- ==========================================================================
+       ОСНОВНИЙ КОНТЕЙНЕР НАВЧАЛЬНО-МЕТОДИЧНОГО ПОСІБНИКА
+       ========================================================================== -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- ========================================================================
+         РОЗДІЛ 1. ШАПКА ТА ПАСПОРТ ЗАНЯТТЯ
+         ======================================================================== -->
+    <section id="sec1" class="passport-card bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Верхній акцентний блок -->
+      <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border-b border-slate-200 px-6 sm:px-8 py-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-800 text-white">
+              Розділ 1 • Матеріали для самостійної роботи
+            </span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">
+            Спеціальність «Початкова освіта / Вчитель інформатики в початковій школі»
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+          Тема: Особливості використання інформаційних технологій при проведенні навчальних занять з інформатики в Новій українській школі
+        </h1>
+        <p class="text-sm text-slate-600 font-medium">
+          Дисципліна: <strong class="text-slate-900">«Методика викладання інформатичної освітньої галузі»</strong> • Педагогічний коледж
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Триєдина мета у 3 візуальних картках -->
+        <div>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Триєдина мета заняття</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="avoid-break bg-blue-50/70 rounded-2xl p-4 border border-blue-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-800 text-white font-extrabold text-xs flex items-center justify-center">1</span>
+                <h3 class="font-extrabold text-blue-950 text-sm">Навчальна мета</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700">
+                Ознайомити з можливостями використання інформаційно-комунікаційних технологій (ІКТ) для підвищення ефективності навчальних занять з інформатики в НУШ.
+              </p>
+            </div>
+
+            <div class="avoid-break bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">2</span>
+                <h3 class="font-extrabold text-emerald-950 text-sm">Розвивальна мета</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700">
+                Розвивати вміння критично оцінювати, добирати та методично доцільно інтегрувати цифрові освітні ресурси в навчальний процес.
+              </p>
+            </div>
+
+            <div class="avoid-break bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-amber-700 text-white font-extrabold text-xs flex items-center justify-center">3</span>
+                <h3 class="font-extrabold text-amber-950 text-sm">Виховна мета</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700">
+                Виховувати цифрову культуру, академічну доброчесність, етичне та безпечне використання цифрових технологій.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Обладнання та рекомендована література -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <h3 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-violet-100 text-violet-700 flex items-center justify-center text-xs">🧰</span>
+              <span>Обладнання та засоби</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Інструкційні картки, персональні комп’ютери або планшети з доступом до мережі Інтернет, хмарні освітні сервіси (LearningApps, Wordwall, Canva).
+            </p>
+          </div>
+
+          <div class="avoid-break lg:col-span-2 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <h3 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-xs">📚</span>
+              <span>Рекомендована література</span>
+            </h3>
+            <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+              <li>Методика викладання інформатики в початковій школі: навчально-методичний посібник / О. В. Єрьоміна, Н. І. Єфремова, О. О. Бондаренко та ін. Київ : Генеза, 2015.</li>
+              <li>Методика викладання інформатики в початкових класах: теорія і практика / В. О. Токар, О. М. Дем'яненко, Ю. В. Кіреєва та ін. Київ : Атіка, 2017.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Бланк ідентифікації студента -->
+        <div class="avoid-break bg-blue-50/50 rounded-2xl p-4 border border-blue-200 grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">ПІБ студента / студентки</label>
+            <input type="text" id="st-name" class="student-input bg-white" placeholder="Впишіть прізвище, ім'я, по батькові...">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Група / Дата</label>
+            <input type="text" id="st-group" class="student-input bg-white" placeholder="ПО-31 • __.__.202_">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Набрані бали (макс. 10)</label>
+            <input type="text" id="st-score" class="student-input bg-white font-bold text-blue-800" placeholder="_____ / 10 балів">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 2. ПИТАННЯ ДЛЯ ОБГОВОРЕННЯ (ПЕРЕД ПОЧАТКОМ РОБОТИ)
+         ======================================================================== -->
+    <section id="sec2" class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="section-heading flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">2</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Проблемно-діалогічний вступ</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Питання для обговорення (перед початком роботи)</h2>
+          </div>
+        </div>
+        <button onclick="toggleGroupHints('disc-hint')" class="no-print px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100 transition cursor-pointer">
+          Розгорнути / згорнути орієнтири
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-600">
+        Перед початком опрацювання теоретичного блоку поміркуйте над наступними методичними питаннями. Натисніть кнопку підказки біля питання, щоб звірити власну думку з педагогічним орієнтиром:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Питання 1 -->
+        <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-blue-800 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <h3 class="font-bold text-slate-900 text-sm">Чим відрізняється роль учителя інформатики в НУШ від ролі «транслятора знань» у традиційній школі?</h3>
+            </div>
+            <button onclick="toggleSingleHint('dh-1')" class="no-print text-xs font-bold text-blue-700 hover:underline shrink-0 cursor-pointer">Орієнтир</button>
+          </div>
+          <p id="dh-1" class="disc-hint method-hint hidden text-xs text-slate-700 bg-white p-3 rounded-xl border border-blue-200">
+            <strong>Педагогічний орієнтир:</strong> У традиційній школі вчитель був головним джерелом інформації («транслятором»). У НУШ учитель інформатики виступає <strong>фасилітатором, ментором і дизайнером освітнього середовища</strong>: він організовує дослідницьку й проєктну діяльність, вчить дітей критично шукати інформацію, співпрацювати в команді та створювати власні цифрові продукти.
+          </p>
+        </div>
+
+        <!-- Питання 2 -->
+        <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <h3 class="font-bold text-slate-900 text-sm">Як дотриматися балансу між використанням гаджетів на уроці та збереженням фізичного здоров’я учнів?</h3>
+            </div>
+            <button onclick="toggleSingleHint('dh-2')" class="no-print text-xs font-bold text-emerald-700 hover:underline shrink-0 cursor-pointer">Орієнтир</button>
+          </div>
+          <p id="dh-2" class="disc-hint method-hint hidden text-xs text-slate-700 bg-white p-3 rounded-xl border border-emerald-200">
+            <strong>Педагогічний орієнтир:</strong> Через суворе дотримання Санітарного регламенту (до 10 хв за екраном у 1 кл., до 15 хв у 2–4 кл.), поєднання цифрових завдань із безкомп'ютерними вправами («unplugged»), обов'язкове проведення пальчикової гімнастики, фізкультхвилинок та офтальмотренажу після вимкнення екранів.
+          </p>
+        </div>
+
+        <!-- Питання 3 -->
+        <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <h3 class="font-bold text-slate-900 text-sm">Чи може штучний інтелект стати повноцінним асистентом учителя під час підготовки до занять?</h3>
+            </div>
+            <button onclick="toggleSingleHint('dh-3')" class="no-print text-xs font-bold text-amber-700 hover:underline shrink-0 cursor-pointer">Орієнтир</button>
+          </div>
+          <p id="dh-3" class="disc-hint method-hint hidden text-xs text-slate-700 bg-white p-3 rounded-xl border border-amber-200">
+            <strong>Педагогічний орієнтир:</strong> ШІ є потужним інструментом-асистентом для генерації ідей сюжетних фізкультхвилинок, диференційованих завдань, ілюстрацій та чек-листів, проте він <strong>не замінює педагогічну експертизу вчителя</strong>. Учитель обов'язково перевіряє фактичну точність, вікову відповідність і дотримується принципів академічної доброчесності.
+          </p>
+        </div>
+
+        <!-- Питання 4 -->
+        <div class="avoid-break bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <h3 class="font-bold text-slate-900 text-sm">Які цифрові інструменти є найбільш ефективними для формування м'яких навичок (soft skills) на уроках інформатики?</h3>
+            </div>
+            <button onclick="toggleSingleHint('dh-4')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Орієнтир</button>
+          </div>
+          <p id="dh-4" class="disc-hint method-hint hidden text-xs text-slate-700 bg-white p-3 rounded-xl border border-violet-200">
+            <strong>Педагогічний орієнтир:</strong> Інтерактивні онлайн-дошки (Padlet, Miro) розвивають комунікацію та командну роботу; середовища візуального програмування (Scratch, Blockly Games) — критичне мислення та вирішення проблем; Canva та Genially — креативність і навички презентації спільного проєкту.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 3. ТЕОРЕТИЧНІ ВІДОМОСТІ (РОЗДІЛИ 3.1 – 3.5 + 5 SVG-ДІАГРАМ)
+         ======================================================================== -->
+    <div id="sec3" class="space-y-8">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-blue-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">3</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Систематизована теорія та візуальні моделі</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Теоретичні відомості</h2>
+        </div>
+      </div>
+
+      <!-- ----------------------------------------------------------------------
+           РОЗДІЛ 3.1. КОНЦЕПТУАЛЬНІ ЗАСАДИ ВИКОРИСТАННЯ ІКТ У НУШ + SVG-ДІАГРАМА №1
+           ---------------------------------------------------------------------- -->
+      <article class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-blue-800 text-white font-extrabold text-xs">Розділ 3.1</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Концептуальні засади використання ІКТ у НУШ</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">Державний стандарт НУШ</span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          В умовах Нової української школи (НУШ) інформатика розглядається не просто як вузькотехнічний предмет про будову комп'ютера, а як наскрізний засіб формування <strong>інформаційно-комунікаційної (цифрової) компетентності</strong> — однієї з <strong>11 ключових компетентностей</strong>, необхідних кожній сучасній людині для успішної самореалізації. Використання ІКТ на уроках має бути <strong>педагогічно цілеспрямованим, дозованим, а не надлишковим</strong>.
+        </p>
+
+        <!-- Оформлена цитата з Державного стандарту початкової освіти (2018) -->
+        <blockquote class="quote-box bg-gradient-to-r from-blue-50 to-indigo-50/70 border-l-4 border-blue-800 rounded-r-2xl p-5 shadow-xs">
+          <p class="text-sm sm:text-base font-semibold italic text-slate-900 leading-relaxed">
+            «Цифрова грамотність є такою ж важливою, як і вміння читати, писати та рахувати. Це здатність безпечно та критично використовувати технології для навчання, роботи та участі в суспільному житті».
+          </p>
+          <footer class="mt-2 text-xs font-extrabold uppercase tracking-wider text-blue-800">
+            — Державний стандарт початкової освіти (2018)
+          </footer>
+        </blockquote>
+
+        <!-- ВЕКТОРНА SVG-ДІАГРАМА №1 -->
+        <div class="diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[11px] font-extrabold uppercase">Діаграма №1</span>
+            <span class="text-xs font-bold text-slate-500">Архітектура цифрової компетентності учня НУШ та трансформація ролі вчителя</span>
+          </div>
+          <svg viewBox="0 0 880 265" class="w-full h-auto" role="img" aria-label="Архітектура цифрової компетентності учня НУШ та трансформація ролі вчителя">
+            <!-- Ліва частина: 5 компонентів цифрової компетентності -->
+            <rect x="10" y="10" width="525" height="245" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+            <text x="272" y="34" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="800">5 КОМПОНЕНТІВ ЦИФРОВОЇ КОМПЕТЕНТНОСТІ УЧНЯ НУШ</text>
+
+            <!-- Центр лівого блоку -->
+            <circle cx="272" cy="145" r="46" fill="#1e40af"/>
+            <text x="272" y="140" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">ЦИФРОВА</text>
+            <text x="272" y="155" text-anchor="middle" fill="#dbeafe" font-size="10" font-weight="700">грамотність</text>
+
+            <!-- Сполучні лінії -->
+            <line x1="230" y1="125" x2="155" y2="85" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="314" y1="125" x2="390" y2="85" stroke="#6ee7b7" stroke-width="2"/>
+            <line x1="226" y1="155" x2="145" y2="195" stroke="#fcd34d" stroke-width="2"/>
+            <line x1="318" y1="155" x2="395" y2="195" stroke="#c4b5fd" stroke-width="2"/>
+            <line x1="272" y1="191" x2="272" y2="212" stroke="#fda4af" stroke-width="2"/>
+
+            <!-- 5 вузлів -->
+            <rect x="24" y="52" width="160" height="44" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="104" y="71" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">1. Інформаційна грамотність</text>
+            <text x="104" y="85" text-anchor="middle" fill="#475569" font-size="9">Пошук та перевірка даних</text>
+
+            <rect x="360" y="52" width="160" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="440" y="71" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800">2. Комунікація та співпраця</text>
+            <text x="440" y="85" text-anchor="middle" fill="#475569" font-size="9">Етикет та спільні проєкти</text>
+
+            <rect x="24" y="172" width="160" height="44" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="104" y="191" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">3. Створення контенту</text>
+            <text x="104" y="205" text-anchor="middle" fill="#475569" font-size="9">Графіка, тексти, алгоритми</text>
+
+            <rect x="360" y="172" width="160" height="44" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="440" y="191" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="800">4. Цифрова безпека</text>
+            <text x="440" y="205" text-anchor="middle" fill="#475569" font-size="9">Паролі, захист даних і здоров'я</text>
+
+            <rect x="192" y="208" width="160" height="38" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="272" y="225" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="800">5. Розв'язання проблем</text>
+            <text x="272" y="238" text-anchor="middle" fill="#475569" font-size="9">Логіка та технічна вправність</text>
+
+            <!-- Права частина: Трансформація ролі вчителя -->
+            <rect x="550" y="10" width="320" height="245" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <text x="710" y="34" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">ТРАНСФОРМАЦІЯ РОЛІ ВЧИТЕЛЯ</text>
+
+            <!-- Блок До -->
+            <rect x="572" y="50" width="276" height="66" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="710" y="70" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="800">ТРАДИЦІЙНА ШКОЛА: «Транслятор знань»</text>
+            <text x="710" y="88" text-anchor="middle" fill="#64748b" font-size="9.5">Монолог учителя, відтворення інструкцій за зразком,</text>
+            <text x="710" y="102" text-anchor="middle" fill="#64748b" font-size="9.5">фокус на запам'ятовуванні кнопок і команд.</text>
+
+            <!-- Стрілка вниз -->
+            <path d="M710 122 L710 148 M703 141 L710 150 L717 141" stroke="#047857" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- Блок Після -->
+            <rect x="572" y="156" width="276" height="84" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="710" y="177" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">НУШ: «Фасилітатор і дизайнер середовища»</text>
+            <text x="710" y="195" text-anchor="middle" fill="#1e293b" font-size="9.5">Організатор дослідження, наставник із кібербезпеки,</text>
+            <text x="710" y="210" text-anchor="middle" fill="#1e293b" font-size="9.5">координатор командних проєктів та адаптивного</text>
+            <text x="710" y="225" text-anchor="middle" fill="#1e293b" font-size="9.5">навчання із застосуванням ІКТ.</text>
+          </svg>
+        </div>
+
+        <!-- Методичний приклад інтеграції (2–3 класи) -->
+        <div class="callout-box bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+          <h4 class="font-extrabold text-emerald-950 text-sm sm:text-base mb-1.5">
+            🧩 Методичний кейс інтеграції (2–3 класи): поєднання цифрових інструментів і «unplugged» завдань
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Під час вивчення теми <strong>«Алгоритми та виконавці»</strong> у 2 класі вчитель дотримується принципу ненадлишковості ІКТ: спочатку діти без комп'ютерів («unplugged»-активність) викладають на партах стрілки-команди паперовому роботу (10 хв), далі проводять пальчикову гімнастику (1 хв), після чого закріплюють навичку в цифровому тренажері <strong>Blockly Games</strong> (10–12 хв) і завершують роботу гімнастикою для очей. Такий підхід поєднує діяльнісний метод НУШ із безпечним використанням гаджетів.
+          </p>
+        </div>
+      </article>
+
+      <!-- ----------------------------------------------------------------------
+           РОЗДІЛ 3.2. КЛАСИФІКАЦІЯ ЦИФРОВИХ ОСВІТНІХ РЕСУРСІВ (ЦОР) + SVG-ДІАГРАМА №2
+           ---------------------------------------------------------------------- -->
+      <article class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-700 text-white font-extrabold text-xs">Розділ 3.2</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Класифікація цифрових освітніх ресурсів (ЦОР)</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">4 кластери інструментів НУШ</span>
+        </div>
+
+        <!-- ВЕКТОРНА SVG-ДІАГРАМА №2 -->
+        <div class="diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold uppercase">Діаграма №2</span>
+            <span class="text-xs font-bold text-slate-500">Екосистема цифрових освітніх ресурсів на уроці інформатики в початковій школі</span>
+          </div>
+          <svg viewBox="0 0 880 235" class="w-full h-auto" role="img" aria-label="Екосистема цифрових освітніх ресурсів">
+            <!-- Центральний вузол -->
+            <rect x="330" y="88" width="220" height="60" rx="16" fill="#0f172a"/>
+            <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">ЕКОСИСТЕМА ЦОР</text>
+            <text x="440" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Урок інформатики в 1–4 кл.</text>
+
+            <!-- Лінії -->
+            <path d="M330 105 L265 65" stroke="#3b82f6" stroke-width="2.5"/>
+            <path d="M550 105 L615 65" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M330 130 L265 170" stroke="#059669" stroke-width="2.5"/>
+            <path d="M550 130 L615 170" stroke="#7c3aed" stroke-width="2.5"/>
+
+            <!-- Кластер 1 -->
+            <rect x="14" y="14" width="275" height="92" rx="14" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+            <text x="151" y="36" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="800">1. ІНСТРУМЕНТИ ВІЗУАЛІЗАЦІЇ</text>
+            <text x="151" y="55" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Canva • Genially • Padlet • Miro • Jamboard</text>
+            <text x="151" y="74" text-anchor="middle" fill="#475569" font-size="9.5">Інфографіка, ментальні карти, інтерактивні</text>
+            <text x="151" y="88" text-anchor="middle" fill="#475569" font-size="9.5">плакати та спільні дошки класу</text>
+
+            <!-- Кластер 2 -->
+            <rect x="591" y="14" width="275" height="92" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+            <text x="728" y="36" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">2. ГЕЙМІФІКАЦІЯ</text>
+            <text x="728" y="55" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Kahoot! • Quizizz • LearningApps • Wordwall</text>
+            <text x="728" y="74" text-anchor="middle" fill="#475569" font-size="9.5">Вікторини, інтерактивні тренажери,</text>
+            <text x="728" y="88" text-anchor="middle" fill="#475569" font-size="9.5">сортування та миттєвий зворотний зв'язок</text>
+
+            <!-- Кластер 3 -->
+            <rect x="14" y="128" width="275" height="92" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="151" y="150" text-anchor="middle" fill="#047857" font-size="11" font-weight="800">3. НАВЧАЛЬНІ ПЛАТФОРМИ</text>
+            <text x="151" y="169" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Google Classroom • Moodle • MS Teams</text>
+            <text x="151" y="188" text-anchor="middle" fill="#475569" font-size="9.5">Структуроване освітнє середовище,</text>
+            <text x="151" y="202" text-anchor="middle" fill="#475569" font-size="9.5">інструкційні картки та портфоліо учня</text>
+
+            <!-- Кластер 4 -->
+            <rect x="591" y="128" width="275" height="92" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+            <text x="728" y="150" text-anchor="middle" fill="#6d28d9" font-size="11" font-weight="800">4. СИМУЛЯТОРИ ТА ЛАБОРАТОРІЇ</text>
+            <text x="728" y="169" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">PhET Simulations • Blockly Games</text>
+            <text x="728" y="188" text-anchor="middle" fill="#475569" font-size="9.5">Візуальне блокове програмування,</text>
+            <text x="728" y="202" text-anchor="middle" fill="#475569" font-size="9.5">дослідницькі моделі та симуляції</text>
+          </svg>
+        </div>
+
+        <!-- 4 детальні картки з прикладами для 1–4 класів -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Картка 1 -->
+          <div class="resource-card bg-blue-50/40 rounded-2xl p-5 border border-blue-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-blue-950 text-base">1. Інструменти візуалізації</h4>
+              <span class="px-2.5 py-0.5 rounded bg-blue-800 text-white text-[11px] font-bold">Canva, Genially, Padlet, Miro, Jamboard</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Дозволяють перетворити абстрактні інформатичні поняття на наочні образи, схеми, інфографіку та забезпечують спільну командну роботу учнів на одному полотні.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-blue-200 text-xs text-slate-700">
+              <strong class="text-blue-900">📌 Приклад уроку (2–3 класи):</strong> На дошці <strong>Padlet</strong> учні в парах розміщують картки у дві колонки: «Пристрої введення» та «Пристрої виведення інформації», або створюють у <strong>Canva</strong> вітальну листівку до Дня безпечного Інтернету.
+            </div>
+          </div>
+
+          <!-- Картка 2 -->
+          <div class="resource-card bg-amber-50/40 rounded-2xl p-5 border border-amber-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-amber-950 text-base">2. Гейміфікація</h4>
+              <span class="px-2.5 py-0.5 rounded bg-amber-700 text-white text-[11px] font-bold">Kahoot!, Quizizz, LearningApps, Wordwall</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Використання ігрових механік (балів, рівнів, таймерів, інтерактивних карток) для підвищення пізнавальної мотивації та безоцінкового самоконтролю в НУШ.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 text-xs text-slate-700">
+              <strong class="text-amber-900">📌 Приклад уроку (3–4 класи):</strong> На етапі закріплення теми «Безпека в інтернеті» учні виконують інтерактивну вправу у <strong>Wordwall</strong> або <strong>LearningApps</strong> «Сортування безпечних і небезпечних дій в Інтернеті» (розподіл ситуацій на «Зелене світло» та «Червоний сигнал»).
+            </div>
+          </div>
+
+          <!-- Картка 3 -->
+          <div class="resource-card bg-emerald-50/40 rounded-2xl p-5 border border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-emerald-950 text-base">3. Навчальні платформи</h4>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-bold">Google Classroom, Moodle, MS Teams</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Забезпечують єдиний захищений освітній простір класу, зручне поширення покрокових інструкційних карток, збереження учнівських робіт та підтримку змішаного навчання.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-emerald-200 text-xs text-slate-700">
+              <strong class="text-emerald-900">📌 Приклад уроку (2–4 класи):</strong> У <strong>Google Classroom</strong> вчитель публікує структуровану картку-завдання із заготовкою графічного файлу; учень завантажує власний малюнок і отримує підтримуючий вербальний коментар від учителя.
+            </div>
+          </div>
+
+          <!-- Картка 4 -->
+          <div class="resource-card bg-violet-50/40 rounded-2xl p-5 border border-violet-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-violet-950 text-base">4. Симулятори та віртуальні лабораторії</h4>
+              <span class="px-2.5 py-0.5 rounded bg-violet-700 text-white text-[11px] font-bold">PhET Simulations, Blockly Games</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Дозволяють безпечно експериментувати, моделювати процеси та опановувати основи алгоритмізації і програмування через інтуїтивно зрозумілі візуальні блоки.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-violet-200 text-xs text-slate-700">
+              <strong class="text-violet-900">📌 Приклад уроку (3 клас):</strong> Проходження учнями рівнів гри <strong>«Лабіринт» у Blockly Games</strong> для наочного опанування базових алгоритмічних структур: слідування, циклів («повторювати до мети») та розгалужень («якщо шлях попереду»).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ----------------------------------------------------------------------
+           РОЗДІЛ 3.3. САНІТАРНО-ГІГІЄНІЧНІ НОРМИ РОБОТИ З ТЗН + SVG-ДІАГРАМА №3
+           ---------------------------------------------------------------------- -->
+      <article class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-amber-700 text-white font-extrabold text-xs">Розділ 3.3</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Санітарно-гігієнічні норми роботи з ТЗН</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Здоров'язбереження в НУШ</span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700">
+          Згідно з чинним <strong>Санітарним регламентом</strong> для закладів загальної середньої освіти, тривалість безперервної роботи учнів із технічними засобами навчання (ТЗН — комп'ютерами, ноутбуками, планшетами, інтерактивними панелями) суворо обмежена відповідно до вікових особливостей дітей:
+        </p>
+
+        <!-- ВЕКТОРНА SVG-ДІАГРАМА №3 -->
+        <div class="diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase">Діаграма №3</span>
+            <span class="text-xs font-bold text-slate-500">Санітарний регламент безперервної роботи з ТЗН та хронометраж 40-хвилинного уроку в НУШ</span>
+          </div>
+
+          <svg viewBox="0 0 880 285" class="w-full h-auto" role="img" aria-label="Санітарний регламент безперервної роботи з ТЗН та хронометраж уроку">
+            <!-- ВЕРХНЯ ЧАСТИНА: Стовпчикова діаграма лімітів ТЗН -->
+            <rect x="14" y="10" width="852" height="122" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="30" y="33" fill="#0f172a" font-size="11.5" font-weight="800">А. Ліміт часу безперервної роботи з екраном (Санітарний регламент):</text>
+
+            <!-- 1 клас -->
+            <text x="30" y="60" fill="#1e293b" font-size="11" font-weight="700">1 клас (6–7 років)</text>
+            <rect x="210" y="47" width="220" height="18" rx="6" fill="#047857"/>
+            <text x="440" y="60" fill="#047857" font-size="11" font-weight="800">не більше 10 хв</text>
+
+            <!-- 2-4 класи -->
+            <text x="30" y="88" fill="#1e293b" font-size="11" font-weight="700">2–4 класи (7–10 років)</text>
+            <rect x="210" y="75" width="330" height="18" rx="6" fill="#1e40af"/>
+            <text x="550" y="88" fill="#1e40af" font-size="11" font-weight="800">не більше 15 хв</text>
+
+            <!-- 5-7 класи -->
+            <text x="30" y="116" fill="#1e293b" font-size="11" font-weight="700">5–7 класи (10–13 років)</text>
+            <rect x="210" y="103" width="495" height="18" rx="6" fill="#6d28d9"/>
+            <text x="715" y="116" fill="#6d28d9" font-size="11" font-weight="800">20–25 хв</text>
+
+            <!-- НИЖНЯ ЧАСТИНА: Шкала чергування видів діяльності на 40-хв уроці -->
+            <rect x="14" y="144" width="852" height="130" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="30" y="167" fill="#0f172a" font-size="11.5" font-weight="800">Б. Зразковий хронометраж 40-хвилинного уроку інформатики у 2–4 класах НУШ:</text>
+
+            <!-- Сегменти таймлайну -->
+            <rect x="30" y="185" width="225" height="28" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="142" y="203" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="800">1. Безкомп'ютерна розминка (12 хв)</text>
+
+            <rect x="261" y="185" width="115" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="318" y="203" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">2. Пальчики (2 хв)</text>
+
+            <rect x="382" y="185" width="245" height="28" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+            <text x="504" y="203" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="800">3. Робота за ПК (до 15 хв)</text>
+
+            <rect x="633" y="185" width="125" height="28" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.5"/>
+            <text x="695" y="203" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">4. Очі + тіло (2 хв)</text>
+
+            <rect x="764" y="185" width="86" height="28" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"/>
+            <text x="807" y="203" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="800">5. Підсумок</text>
+
+            <!-- Підписи під сегментами -->
+            <text x="142" y="232" text-anchor="middle" fill="#475569" font-size="9">Оргмомент, гра «unplugged»,</text>
+            <text x="142" y="245" text-anchor="middle" fill="#475569" font-size="9">пояснення нового матеріалу</text>
+
+            <text x="318" y="232" text-anchor="middle" fill="#92400e" font-size="9">Підготовка кистей</text>
+            <text x="318" y="245" text-anchor="middle" fill="#92400e" font-size="9">до клавіатури/миші</text>
+
+            <text x="504" y="232" text-anchor="middle" fill="#1e40af" font-size="9">Виконання цифрового</text>
+            <text x="504" y="245" text-anchor="middle" fill="#1e40af" font-size="9">завдання за інструкцією</text>
+
+            <text x="695" y="232" text-anchor="middle" fill="#047857" font-size="9">Вимкнення екранів,</text>
+            <text x="695" y="245" text-anchor="middle" fill="#047857" font-size="9">релаксація очей і спини</text>
+
+            <text x="807" y="232" text-anchor="middle" fill="#5b21b6" font-size="9">Рефлексія</text>
+            <text x="807" y="245" text-anchor="middle" fill="#5b21b6" font-size="9">(5–9 хв)</text>
+          </svg>
+        </div>
+
+        <!-- Методичні рекомендації -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="avoid-break bg-amber-50/60 rounded-2xl p-4 border border-amber-200">
+            <h4 class="font-extrabold text-amber-950 mb-1">👁️ Профілактика зорової втоми</h4>
+            <p class="text-slate-700">Відстань від очей до монітора має становити 50–60 см (витягнута рука дитини), верхній край екрана — на рівні очей. Після завершення роботи монітори вимикають або переводять у режим очікування і проводять вправи для очей.</p>
+          </div>
+          <div class="avoid-break bg-blue-50/60 rounded-2xl p-4 border border-blue-200">
+            <h4 class="font-extrabold text-blue-950 mb-1">🪑 Ергономіка та постава</h4>
+            <p class="text-slate-700">Спина учня спирається на спинку стільця, стопи повністю стоять на підлозі або підставці, лікті лежать на поверхні столу. На 10–15 хвилині уроку обов'язкова динамічна фізкультхвилинка.</p>
+          </div>
+          <div class="avoid-break bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200">
+            <h4 class="font-extrabold text-emerald-950 mb-1">🔄 Чергування діяльності</h4>
+            <p class="text-slate-700">Заборонено заповнювати комп'ютерними вправами весь урок. У 1–4 класах 60–70% часу уроку відводиться на рухливу, парну, групову та практичну безкомп'ютерну діяльність.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ----------------------------------------------------------------------
+           РОЗДІЛ 3.4. ПОРІВНЯЛЬНА ХАРАКТЕРИСТИКА МЕТОДІВ НАВЧАННЯ + SVG-ДІАГРАМА №4
+           ---------------------------------------------------------------------- -->
+      <article class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-violet-700 text-white font-extrabold text-xs">Розділ 3.4</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Порівняльна характеристика методів навчання</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-xs font-bold">Традиційний підхід vs НУШ</span>
+        </div>
+
+        <!-- ВЕКТОРНА SVG-ДІАГРАМА №4 -->
+        <div class="diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-900 text-[11px] font-extrabold uppercase">Діаграма №4</span>
+            <span class="text-xs font-bold text-slate-500">Вектор змін освітньої парадигми: від репродукції до компетентнісного навчання</span>
+          </div>
+          <svg viewBox="0 0 880 135" class="w-full h-auto" role="img" aria-label="Вектор змін освітньої парадигми">
+            <!-- Ліва платформа -->
+            <rect x="14" y="16" width="295" height="102" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+            <text x="161" y="38" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">РЕПРОДУКТИВНА ПАРАДИГМА</text>
+            <text x="161" y="58" text-anchor="middle" fill="#475569" font-size="9.5">• Фронтальне пояснення однакове для всіх</text>
+            <text x="161" y="75" text-anchor="middle" fill="#475569" font-size="9.5">• Пасивне копіювання дій за інструкцією</text>
+            <text x="161" y="92" text-anchor="middle" fill="#475569" font-size="9.5">• Відтермінована оцінка за помилки</text>
+
+            <!-- Центральний вектор -->
+            <path d="M322 67 L552 67 M540 57 L556 67 L540 77" stroke="#1e40af" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="355" y="34" width="168" height="24" rx="6" fill="#dbeafe"/>
+            <text x="439" y="50" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="800">ІНТЕГРАЦІЯ ІКТ В НУШ</text>
+            <text x="439" y="92" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="700">Діяльнісний та STEM-підхід</text>
+
+            <!-- Права платформа -->
+            <rect x="571" y="16" width="295" height="102" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="718" y="38" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">КОМПЕТЕНТНІСНЕ НАВЧАННЯ</text>
+            <text x="718" y="58" text-anchor="middle" fill="#1e293b" font-size="9.5">• Персоналізований темп (Adaptive Learning)</text>
+            <text x="718" y="75" text-anchor="middle" fill="#1e293b" font-size="9.5">• Дослідження, творчі проєкти та STEM</text>
+            <text x="718" y="92" text-anchor="middle" fill="#1e293b" font-size="9.5">• Миттєвий підтримуючий фідбек</text>
+          </svg>
+        </div>
+
+        <!-- Структурована порівняльна таблиця з 4 парами + приклад реалізації в 1–4 класах -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold w-1/4">Традиційний підхід</th>
+                <th class="py-3 px-4 font-bold w-1/4 text-blue-900 bg-blue-50/70">Підхід НУШ (із застосуванням ІКТ)</th>
+                <th class="py-3 px-4 font-bold w-1/2">Методичний приклад реалізації в 1–4 класах</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 text-slate-700 font-medium">Фронтальна робота, пояснення вчителя</td>
+                <td class="py-3 px-4 font-bold text-blue-800 bg-blue-50/30">Персоналізоване навчання (Adaptive Learning)</td>
+                <td class="py-3 px-4 text-slate-700">У середовищі <strong>Blockly Games</strong> або клавіатурному тренажері кожен учень рухається власним темпом: швидші учні переходять до бонусних рівнів, а ті, хто потребує допомоги, отримують підказки системи.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 text-slate-700 font-medium">Паперові підручники та зошити</td>
+                <td class="py-3 px-4 font-bold text-emerald-800 bg-emerald-50/30">Мультимедійні інтерактивні підручники</td>
+                <td class="py-3 px-4 text-slate-700">Використання електронних додатків до підручників інформатики з вбудованими анімаціями, озвученими завданнями для першокласників, які ще вчаться читати, та інтерактивними схемами.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 text-slate-700 font-medium">Контрольні роботи на аркушах</td>
+                <td class="py-3 px-4 font-bold text-amber-800 bg-amber-50/30">Миттєвий фідбек через онлайн-тестування</td>
+                <td class="py-3 px-4 text-slate-700">Експрес-вікторина в <strong>Quizizz</strong> або <strong>LearningApps</strong> на 3–4 хв: дитина одразу бачить правильну відповідь без стресу від оцінки в журналі, а вчитель бачить загальну статистику засвоєння теми.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 text-slate-700 font-medium">Робота за зразком</td>
+                <td class="py-3 px-4 font-bold text-violet-800 bg-violet-50/30">Проєктна діяльність та STEM-підходи</td>
+                <td class="py-3 px-4 text-slate-700">Командний мініпроєкт у 4 класі: створення інтерактивної презентації або анімованої історії у <strong>Scratch</strong> на тему «Збережемо природу рідного краю» з розподілом ролей у групі.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ----------------------------------------------------------------------
+           РОЗДІЛ 3.5. ІННОВАЦІЙНІ ТЕХНОЛОГІЇ ТА БЕЗПЕКА ЦИФРОВОГО СЕРЕДОВИЩА + SVG-ДІАГРАМА №5
+           ---------------------------------------------------------------------- -->
+      <article class="theory-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-slate-800 text-white font-extrabold text-xs">Розділ 3.5</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Інноваційні технології та безпека цифрового середовища</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold">Методичний довідник</span>
+        </div>
+
+        <!-- ВЕКТОРНА SVG-ДІАГРАМА №5 -->
+        <div class="diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-900 text-[11px] font-extrabold uppercase">Діаграма №5</span>
+            <span class="text-xs font-bold text-slate-500">Модель «Перевернутий клас» (Flipped Classroom) та чек-лист безпеки веб-ресурсу</span>
+          </div>
+          <svg viewBox="0 0 880 215" class="w-full h-auto" role="img" aria-label="Модель Перевернутий клас та чек-лист безпеки веб-ресурсу">
+            <!-- Ліва половина: Перевернутий клас -->
+            <rect x="12" y="10" width="420" height="195" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+            <text x="222" y="33" text-anchor="middle" fill="#1e40af" font-size="11.5" font-weight="800">МОДЕЛЬ «ПЕРЕВЕРНУТИЙ КЛАС» (FLIPPED CLASSROOM)</text>
+
+            <rect x="28" y="48" width="180" height="86" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+            <text x="118" y="68" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">1. ДО УРОКУ (Вдома)</text>
+            <text x="118" y="86" text-anchor="middle" fill="#334155" font-size="9.5">Перегляд короткого</text>
+            <text x="118" y="100" text-anchor="middle" fill="#334155" font-size="9.5">відеопояснення (3–5 хв)</text>
+            <text x="118" y="114" text-anchor="middle" fill="#334155" font-size="9.5">або інтерактивної картки</text>
+
+            <path d="M214 91 L234 91 M228 86 L236 91 L228 96" stroke="#1e40af" stroke-width="2.2" fill="none"/>
+
+            <rect x="240" y="48" width="176" height="86" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+            <text x="328" y="68" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">2. НА УРОЦІ (В класі)</text>
+            <text x="328" y="86" text-anchor="middle" fill="#334155" font-size="9.5">Практика, групові проєкти,</text>
+            <text x="328" y="100" text-anchor="middle" fill="#334155" font-size="9.5">розбір складних питань</text>
+            <text x="328" y="114" text-anchor="middle" fill="#334155" font-size="9.5">разом із учителем</text>
+
+            <rect x="28" y="146" width="388" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="222" y="165" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">Головна мета: вивільнення часу уроку для живої взаємодії,</text>
+            <text x="222" y="179" text-anchor="middle" fill="#475569" font-size="9.5">творчості та індивідуальної підтримки кожного учня.</text>
+
+            <!-- Права половина: Чек-лист безпеки веб-ресурсу -->
+            <rect x="448" y="10" width="420" height="195" rx="14" fill="#ffffff" stroke="#fcd34d" stroke-width="1.8"/>
+            <text x="658" y="33" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">ЧЕК-ЛИСТ ПЕРЕВІРКИ ВЕБ-РЕСУРСУ ВЧИТЕЛЕМ</text>
+
+            <g font-size="10" fill="#1e293b">
+              <rect x="466" y="46" width="384" height="32" rx="8" fill="#fffbeb"/>
+              <text x="478" y="66" font-weight="700">✓ 1. Безпека протоколу (HTTPS) та відсутність нав'язливої реклами</text>
+
+              <rect x="466" y="84" width="384" height="32" rx="8" fill="#f0fdf4"/>
+              <text x="478" y="104" font-weight="700">✓ 2. Відповідність Державному стандарту НУШ та віку (6–10 р.)</text>
+
+              <rect x="466" y="122" width="384" height="32" rx="8" fill="#eff6ff"/>
+              <text x="478" y="142" font-weight="700">✓ 3. Доступ без обов'язкової реєстрації та збору персональних даних дітей</text>
+
+              <rect x="466" y="160" width="384" height="32" rx="8" fill="#f5f3ff"/>
+              <text x="478" y="180" font-weight="700">✓ 4. Достовірність автора/платформи та україномовний інтерфейс</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 5 стислих інструкційних блоків (відповідають на всі контрольні питання) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="avoid-break bg-blue-50/50 rounded-2xl p-4 border border-blue-200">
+            <h4 class="font-extrabold text-blue-950 mb-1.5">1. Модель «Перевернутий клас»</h4>
+            <p class="text-slate-700">
+              Технологія змішаного навчання, за якої ознайомлення з новим теоретичним матеріалом відбувається вдома за допомогою ІКТ (коротких відеоуроків, презентацій), а час на уроці присвячується практичній роботі, проєктам та індивідуальним консультаціям учителя.
+            </p>
+          </div>
+
+          <div class="avoid-break bg-amber-50/50 rounded-2xl p-4 border border-amber-200">
+            <h4 class="font-extrabold text-amber-950 mb-1.5">2. Перевірка надійності веб-ресурсу</h4>
+            <p class="text-slate-700">
+              Перед уроком учитель перевіряє: наявність захищеного з'єднання <strong>HTTPS</strong>, репутацію освітньої платформи, відсутність спливаючої реклами й зовнішніх банерів, наукову достовірність контенту та відсутність вимоги вводити особисті дані дитини.
+            </p>
+          </div>
+
+          <div class="avoid-break bg-emerald-50/50 rounded-2xl p-4 border border-emerald-200">
+            <h4 class="font-extrabold text-emerald-950 mb-1.5">3. Три способи використання QR-кодів</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-700">
+              <li>Швидкий перехід першокласників до інтерактивної вправи (LearningApps) без ручного введення довгої адреси;</li>
+              <li>Організація освітніх вебквестів і станцій у класі;</li>
+              <li>Доступ до мультимедійної підказки чи зразка на паперовій інструкційній картці.</li>
+            </ul>
+          </div>
+
+          <div class="avoid-break bg-rose-50/50 rounded-2xl p-4 border border-rose-200">
+            <h4 class="font-extrabold text-rose-950 mb-1.5">4. Поняття «цифровий слід»</h4>
+            <p class="text-slate-700">
+              <strong>Цифровий слід</strong> — це сукупність усіх даних, які залишає користувач в Інтернеті (коментарі, фото, вподобання, історія пошуку). Навчати дітей керувати ним важливо для захисту приватності, запобігання кібербулінгу та формування відповідальної поведінки в мережі.
+            </p>
+          </div>
+
+          <div class="avoid-break md:col-span-2 bg-violet-50/50 rounded-2xl p-4 border border-violet-200">
+            <h4 class="font-extrabold text-violet-950 mb-1.5">5. Інструменти ІКТ для інклюзивного навчання дітей з ООП</h4>
+            <p class="text-slate-700">
+              Для дітей з особливими освітніми потребами (ООП) на уроках інформатики використовують: екранні лупи та контрастні теми; програми синтезу мовлення (Text-to-Speech) для озвучення інструкцій; великі спеціалізовані клавіатури, трекболи чи сенсорні екрани; візуальні інтерактивні тренажери з покроковим алгоритмом і можливістю налаштування індивідуального темпу без обмеження часу.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ========================================================================
+         РОЗДІЛ 4. ПРАКТИЧНІ ЗАВДАННЯ (ІНТЕРАКТИВНИЙ РОБОЧИЙ ЗОШИТ СТУДЕНТА)
+         ======================================================================== -->
+    <section id="sec4" class="space-y-6">
+      <div class="section-heading flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">4</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Практичний практикум • Інтерактивний зошит</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Завдання для практичного виконання</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 1. ПРОЄКТУВАННЯ ФРАГМЕНТА УРОКУ З ВИКОРИСТАННЯМ ГЕЙМІФІКАЦІЇ -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-extrabold uppercase">Завдання 1</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Проєктування фрагмента уроку з використанням гейміфікації</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">LearningApps / Wordwall</span>
+        </div>
+
+        <p class="text-sm text-slate-600">
+          Оберіть тему з курсу інформатики (наприклад, «Алгоритми» або «Безпека в інтернеті»). Створіть інтерактивну вправу на платформі <strong>LearningApps</strong> або <strong>Wordwall</strong> та заповніть технологічну картку фрагмента уроку:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Клас (НУШ):</label>
+            <select id="t1-grade" class="student-select">
+              <option value="">— Оберіть клас —</option>
+              <option value="1 клас">1 клас</option>
+              <option value="2 клас">2 клас</option>
+              <option value="3 клас">3 клас</option>
+              <option value="4 клас">4 клас</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Тема уроку інформатики:</label>
+            <input type="text" id="t1-topic" class="student-input" placeholder="Наприклад: Безпека в інтернеті">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Обраний сервіс гейміфікації:</label>
+            <select id="t1-service" class="student-select">
+              <option value="">— Оберіть платформу —</option>
+              <option value="LearningApps.org">LearningApps.org</option>
+              <option value="Wordwall.net">Wordwall.net</option>
+              <option value="Quizizz / Kahoot!">Quizizz / Kahoot!</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Посилання (URL) на створену інтерактивну вправу (та назва шаблону):</label>
+          <input type="text" id="t1-link" class="student-input font-mono text-xs" placeholder="https://wordwall.net/uk/resource/... (Шаблон: Групове сортування)">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Короткий методичний опис: на якому етапі уроку, скільки хвилин і як саме буде використана вправа:</label>
+          <textarea rows="3" id="t1-desc" class="student-textarea lined-paper" placeholder="Опишіть етап уроку, тривалість виконання (до 5–7 хв), форму роботи (індивідуально / в парах) та очікуваний результат..."></textarea>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 2. КРИТИЧНИЙ АНАЛІЗ ЦИФРОВОГО РЕСУРСУ (ЧЕК-ЛИСТ) -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">Завдання 2</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Критичний аналіз цифрового ресурсу (Чек-лист експерта)</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Оцінка освітнього додатку</span>
+        </div>
+
+        <p class="text-sm text-slate-600">
+          Виберіть будь-який освітній мобільний додаток або веб-платформу для вивчення інформатики в початковій школі (наприклад, <em>ScratchJr, Lightbot, Blockly Games, Кодики</em>) та заповніть експертний чек-лист:
+        </p>
+
+        <div class="checklist-box bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. Назва освітнього додатку / ресурсу:</label>
+              <input type="text" id="t2-app" class="student-input bg-white" placeholder="Наприклад: ScratchJr (Скретч Джуніор)">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Цільова аудиторія (вік / клас):</label>
+              <input type="text" id="t2-audience" class="student-input bg-white" placeholder="Наприклад: Учні 1–2 класів (6–8 років)">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Пункт 2 чек-листа -->
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 space-y-2">
+              <label class="block text-xs font-extrabold text-slate-800">2. Чи відповідає контент типовій освітній програмі НУШ?</label>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="nush_match" value="full" id="t2-nush-yes" class="accent-emerald-700"> Повністю відповідає
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="nush_match" value="part" id="t2-nush-part" class="accent-amber-600"> Частково (потребує адаптації)
+                </label>
+              </div>
+              <input type="text" id="t2-nush-comment" class="student-input text-xs" placeholder="Уточніть, які саме очікувані результати формує...">
+            </div>
+
+            <!-- Пункт 3 чек-листа -->
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 space-y-2">
+              <label class="block text-xs font-extrabold text-slate-800">3. Наявність реклами або небезпечних зовнішніх посилань:</label>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="ads_check" value="safe" id="t2-ads-no" class="accent-emerald-700"> Реклама та переходи відсутні
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="ads_check" value="warn" id="t2-ads-yes" class="accent-rose-600"> Є реклама / платний контент
+                </label>
+              </div>
+              <input type="text" id="t2-ads-comment" class="student-input text-xs" placeholder="Коментар щодо кібербезпеки середовища...">
+            </div>
+          </div>
+
+          <!-- Пункт 4: Інтерактивна шкала 1-5 балів -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-slate-800">4. Оцінка зручності інтерфейсу (UI/UX) для молодших школярів (1–5 балів):</label>
+              <div class="flex items-center gap-1.5" id="rating-buttons">
+                <button type="button" onclick="setAppRating(1)" class="rate-btn w-8 h-8 rounded-lg border border-slate-300 font-extrabold text-xs hover:bg-blue-50 transition cursor-pointer">1</button>
+                <button type="button" onclick="setAppRating(2)" class="rate-btn w-8 h-8 rounded-lg border border-slate-300 font-extrabold text-xs hover:bg-blue-50 transition cursor-pointer">2</button>
+                <button type="button" onclick="setAppRating(3)" class="rate-btn w-8 h-8 rounded-lg border border-slate-300 font-extrabold text-xs hover:bg-blue-50 transition cursor-pointer">3</button>
+                <button type="button" onclick="setAppRating(4)" class="rate-btn w-8 h-8 rounded-lg border border-slate-300 font-extrabold text-xs hover:bg-blue-50 transition cursor-pointer">4</button>
+                <button type="button" onclick="setAppRating(5)" class="rate-btn w-8 h-8 rounded-lg border border-slate-300 font-extrabold text-xs hover:bg-blue-50 transition cursor-pointer">5</button>
+                <span id="rating-label" class="ml-2 text-xs font-extrabold text-blue-800">Оцінка: __ / 5</span>
+              </div>
+            </div>
+            <textarea rows="2" id="t2-ui-reason" class="student-textarea text-xs" placeholder="Обґрунтуйте поставлену оцінку (інтуїтивність іконок, відсутність складного тексту для 1–2 класів, яскравість, підтримка української мови)..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАВДАННЯ 3. СТВОРЕННЯ ІНФОГРАФІКИ «ПРАВИЛА БЕЗПЕЧНОГО ІНТЕРНЕТУ» (ЖИВИЙ КОНСТРУКТОР-МАКЕТ) -->
+      <div class="task-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-violet-100 text-violet-800 text-xs font-extrabold uppercase">Завдання 3</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Створення інфографіки «Правила безпечного інтернету»</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-xs font-bold">Canva / Живий конструктор пам'ятки</span>
+        </div>
+
+        <p class="text-sm text-slate-600">
+          Використовуючи сервіс <strong>Canva</strong> (або аналог), створіть візуальну пам’ятку для учнів початкової або середньої школи (не більше <strong>5 чітких правил</strong>). Заповніть конструктор ліворуч — і ваша інфографіка автоматично сформується у візуальній картці праворуч (готовій до друку):
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Ліва колонка: Поля конструктора -->
+          <div class="lg:col-span-6 space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Вікова група учнів:</label>
+                <select id="inf-target" oninput="updateInfographic()" class="student-select text-xs bg-white">
+                  <option value="Початкова школа (1–4 класи)">Початкова школа (1–4 класи)</option>
+                  <option value="Середня школа (5–7 класи)">Середня школа (5–7 класи)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Заголовок інфографіки:</label>
+                <input type="text" id="inf-title" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="5 золотих правил безпечного Інтернету">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-blue-800 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <input type="text" id="inf-r1" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="Правило 1 (наприклад: Бережи особисті дані та паролі)...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <input type="text" id="inf-r2" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="Правило 2 (наприклад: Не спілкуйся з незнайомцями в мережі)...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <input type="text" id="inf-r3" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="Правило 3 (наприклад: Не завантажуй підозрілі файли)...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <input type="text" id="inf-r4" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="Правило 4 (наприклад: Будь ввічливим — дотримуйся нетикету)...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                <input type="text" id="inf-r5" oninput="updateInfographic()" class="student-input text-xs bg-white" placeholder="Правило 5 (наприклад: Повідомляй дорослих, якщо щось налякало)...">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Посилання на макет у Canva (за наявності):</label>
+              <input type="text" id="inf-canva-url" class="student-input text-xs font-mono bg-white" placeholder="https://www.canva.com/design/...">
+            </div>
+          </div>
+
+          <!-- Права колонка: Візуальна картка-пам'ятка (живе прев'ю) -->
+          <div class="lg:col-span-6 infographic-preview bg-gradient-to-br from-blue-50 via-white to-emerald-50 rounded-2xl border-2 border-blue-300 p-5 shadow-sm">
+            <div class="flex items-center justify-between border-b border-blue-200 pb-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-800 text-white flex items-center justify-center font-extrabold text-lg shrink-0">🛡️</div>
+                <div>
+                  <span id="prev-target" class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Початкова школа (1–4 класи)</span>
+                  <h4 id="prev-title" class="font-extrabold text-slate-900 text-sm sm:text-base">5 золотих правил безпечного Інтернету</h4>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-white text-blue-800 border border-blue-200 text-[10px] font-extrabold">ПАМ'ЯТКА</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="bg-white rounded-xl p-2.5 border border-blue-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 font-extrabold flex items-center justify-center shrink-0">🔐</span>
+                <span id="prev-r1" class="font-semibold text-slate-800">1. Тримай у таємниці свій пароль, адресу та номер телефону.</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center shrink-0">🕵️</span>
+                <span id="prev-r2" class="font-semibold text-slate-800">2. Не додавай у друзі незнайомців і не зустрічайся з ними без батьків.</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-amber-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center shrink-0">⚠️</span>
+                <span id="prev-r3" class="font-semibold text-slate-800">3. Не натискай на яскраві банери та не завантажуй невідомі файли.</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-violet-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-violet-100 text-violet-800 font-extrabold flex items-center justify-center shrink-0">🤝</span>
+                <span id="prev-r4" class="font-semibold text-slate-800">4. Спілкуйся ввічливо та поважай інших користувачів мережі.</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-200 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-800 font-extrabold flex items-center justify-center shrink-0">🆘</span>
+                <span id="prev-r5" class="font-semibold text-slate-800">5. Якщо в мережі щось налякало або образило — одразу скажи дорослим!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         РОЗДІЛ 5. КРИТЕРІЇ ОЦІНЮВАННЯ ТА КОНТРОЛЬНІ ЗАПИТАННЯ
+         ======================================================================== -->
+    <section id="sec5" class="space-y-6">
+      <div class="section-heading flex items-center gap-3 px-1">
+        <span class="w-10 h-10 rounded-2xl bg-violet-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">5</span>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-700">Оцінювання та підсумковий самоконтроль</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Критерії оцінювання та контрольні запитання</h2>
+        </div>
+      </div>
+
+      <!-- Критерії оцінювання + ВЕКТОРНА SVG-ДІАГРАМА №6 -->
+      <div class="criteria-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Критерії оцінювання результатів самостійної роботи (максимум 10 балів)</h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Таблиця критеріїв (3 + 3 + 2 + 2 = 10 балів) -->
+          <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                  <th class="py-3 px-4 font-bold">Критерій оцінювання</th>
+                  <th class="py-3 px-3 font-bold text-center whitespace-nowrap">Макс. бали</th>
+                  <th class="py-3 px-3 font-bold text-center whitespace-nowrap">Оцінка</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2.5 px-4 text-slate-800">1. Коректне використання обраних ІТ-інструментів.</td>
+                  <td class="py-2.5 px-3 font-extrabold text-center text-blue-800">3</td>
+                  <td class="py-2 px-3"><input type="text" class="student-input text-center text-xs py-1" placeholder="___"></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-slate-800">2. Відповідність завдань віковим особливостям учнів.</td>
+                  <td class="py-2.5 px-3 font-extrabold text-center text-emerald-800">3</td>
+                  <td class="py-2 px-3"><input type="text" class="student-input text-center text-xs py-1" placeholder="___"></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-slate-800">3. Оформлення та підхід до подачі матеріалу.</td>
+                  <td class="py-2.5 px-3 font-extrabold text-center text-amber-800">2</td>
+                  <td class="py-2 px-3"><input type="text" class="student-input text-center text-xs py-1" placeholder="___"></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-slate-800">4. Врахування принципів академічної доброчесності.</td>
+                  <td class="py-2.5 px-3 font-extrabold text-center text-violet-800">2</td>
+                  <td class="py-2 px-3"><input type="text" class="student-input text-center text-xs py-1" placeholder="___"></td>
+                </tr>
+                <tr class="bg-blue-50 font-extrabold text-blue-950">
+                  <td class="py-3 px-4">РАЗОМ</td>
+                  <td class="py-3 px-3 text-center text-base">10</td>
+                  <td class="py-2 px-3"><input type="text" class="student-input text-center text-xs font-extrabold py-1 bg-white" placeholder="___ / 10"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ВЕКТОРНА SVG-ДІАГРАМА №6 -->
+          <div class="lg:col-span-5 diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10.5px] font-extrabold uppercase mb-1">Діаграма №6</span>
+            <p class="text-xs font-bold text-slate-700 mb-2">Розподіл балів за критеріями оцінювання (10 балів)</p>
+            <svg viewBox="0 0 360 190" class="w-full h-auto" role="img" aria-label="Діаграма розподілу 10 балів за критеріями">
+              <!-- Горизонтальна діаграма -->
+              <text x="10" y="28" fill="#1e293b" font-size="10.5" font-weight="700">1. ІТ-інструменти</text>
+              <rect x="155" y="15" width="150" height="18" rx="5" fill="#1e40af"/>
+              <text x="313" y="28" fill="#1e40af" font-size="11" font-weight="800">3 б. (30%)</text>
+
+              <text x="10" y="68" fill="#1e293b" font-size="10.5" font-weight="700">2. Вікова відповідність</text>
+              <rect x="155" y="55" width="150" height="18" rx="5" fill="#047857"/>
+              <text x="313" y="68" fill="#047857" font-size="11" font-weight="800">3 б. (30%)</text>
+
+              <text x="10" y="108" fill="#1e293b" font-size="10.5" font-weight="700">3. Оформлення і подача</text>
+              <rect x="155" y="95" width="100" height="18" rx="5" fill="#b45309"/>
+              <text x="263" y="108" fill="#b45309" font-size="11" font-weight="800">2 б. (20%)</text>
+
+              <text x="10" y="148" fill="#1e293b" font-size="10.5" font-weight="700">4. Доброчесність</text>
+              <rect x="155" y="135" width="100" height="18" rx="5" fill="#6d28d9"/>
+              <text x="263" y="148" fill="#6d28d9" font-size="11" font-weight="800">2 б. (20%)</text>
+
+              <line x1="155" y1="8" x2="155" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="180" y="182" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Сумарний бал за самостійну роботу: 10 балів</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Контрольні запитання (5 запитань із кнопками опорних тез) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Контрольні запитання для самоперевірки</h3>
+          <button onclick="toggleGroupHints('ctrl-hint')" class="no-print px-3 py-1.5 rounded-xl bg-violet-50 text-violet-800 border border-violet-200 text-xs font-bold hover:bg-violet-100 transition cursor-pointer">
+            Показати / сховати опорні тези
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <!-- Контрольне питання 1 -->
+          <div class="control-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Яка основна мета впровадження моделі «Перевернутий клас» за допомогою ІКТ?</h4>
+              </div>
+              <button onclick="toggleSingleHint('ch-1')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Опорні тези</button>
+            </div>
+            <p id="ch-1" class="ctrl-hint method-hint hidden text-xs sm:text-sm text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+              <strong>Опорні тези:</strong> Перенесення етапу первинного ознайомлення з новим теоретичним матеріалом на самостійне опрацювання вдома (через короткі відеопояснення, інтерактивні картки) з метою вивільнення аудиторного часу уроку для активної практики, проєктної роботи та індивідуальної допомоги вчителя учням.
+            </p>
+          </div>
+
+          <!-- Контрольне питання 2 -->
+          <div class="control-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Як вчителю перевірити надійність веб-ресурсу перед використанням його на уроці?</h4>
+              </div>
+              <button onclick="toggleSingleHint('ch-2')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Опорні тези</button>
+            </div>
+            <p id="ch-2" class="ctrl-hint method-hint hidden text-xs sm:text-sm text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+              <strong>Опорні тези:</strong> Перевірити захищений протокол з'єднання (HTTPS), авторитетність освітньої платформи, відповідність контенту програмі НУШ та віковим особливостям, відсутність агресивної реклами, вірусних банерів та вимоги збору персональних даних учнів.
+            </p>
+          </div>
+
+          <!-- Контрольне питання 3 -->
+          <div class="control-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Назвіть 3 способи використання QR-кодів у навчальному процесі.</h4>
+              </div>
+              <button onclick="toggleSingleHint('ch-3')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Опорні тези</button>
+            </div>
+            <p id="ch-3" class="ctrl-hint method-hint hidden text-xs sm:text-sm text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+              <strong>Опорні тези:</strong> 1) Миттєвий перехід молодших школярів до інтерактивної вправи (Wordwall, LearningApps) без помилок у наборі URL-адреси; 2) Організація дидактичних квестів і рухливих станцій у класі; 3) Розміщення на друкованих інструкційних картках посилань на відеопідказки чи додаткові матеріали.
+            </p>
+          </div>
+
+          <!-- Контрольне питання 4 -->
+          <div class="control-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Що таке «цифровий слід» і чому важливо навчати дітей керувати ним?</h4>
+              </div>
+              <button onclick="toggleSingleHint('ch-4')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Опорні тези</button>
+            </div>
+            <p id="ch-4" class="ctrl-hint method-hint hidden text-xs sm:text-sm text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+              <strong>Опорні тези:</strong> «Цифровий слід» — це вся інформація про дії користувача, що зберігається в мережі (опубліковані фото, коментарі, пошукові запити, реєстрації). Навчати дітей свідомо керувати ним необхідно для захисту конфіденційності, збереження цифрової репутації та запобігання онлайн-ризикам.
+            </p>
+          </div>
+
+          <!-- Контрольне питання 5 -->
+          <div class="control-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Які інструменти ІКТ найкраще сприяють інклюзивному навчанню дітей з особливими освітніми потребами на уроках інформатики?</h4>
+              </div>
+              <button onclick="toggleSingleHint('ch-5')" class="no-print text-xs font-bold text-violet-700 hover:underline shrink-0 cursor-pointer">Опорні тези</button>
+            </div>
+            <p id="ch-5" class="ctrl-hint method-hint hidden text-xs sm:text-sm text-slate-700 bg-violet-50/70 p-3 rounded-xl border border-violet-200">
+              <strong>Опорні тези:</strong> Засоби спеціальних можливостей ОС (екранна лупа, висока контрастність, екранний диктор / Text-to-Speech для озвучення інструкцій), адаптивні пристрої введення (сенсорні екрани, трекболи, клавіатури зі збільшеними клавішами), а також інтерактивні тренажери з візуальними підказками та індивідуальним темпом виконання без часових обмежень.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер сторінки -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200">
+    Навчально-методичні матеріали для самостійної роботи • Дисципліна «Методика викладання інформатичної освітньої галузі» • Педагогічний коледж
+  </footer>
+
+  <!-- ==========================================================================
+       ІНТЕРАКТИВНІ СКРИПТИ (ПІДКАЗКИ, ЖИВИЙ КОНСТРУКТОР ІНФОГРАФІКИ, ЗАПОВНЕННЯ)
+       ========================================================================== -->
+  <script>
+    let allHintsOpen = false;
+    let workbookFilled = false;
+    let currentAppRating = 0;
+
+    /**
+     * Відображення ненав'язливого повідомлення (замість alert)
+     */
+    function showToast(text) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      if (!box || !msg) return;
+      msg.textContent = text;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    /**
+     * Показати/сховати всі методичні підказки на сторінці
+     */
+    function toggleAllHints() {
+      allHintsOpen = !allHintsOpen;
+      document.querySelectorAll('.method-hint').forEach(el => {
+        if (allHintsOpen) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      showToast(allHintsOpen ? 'Усі методичні підказки відкрито' : 'Усі методичні підказки приховано');
+    }
+
+    /**
+     * Показати/сховати окрему групу підказок
+     */
+    function toggleGroupHints(cls) {
+      const items = document.querySelectorAll('.' + cls);
+      if (!items.length) return;
+      const isCurrentlyHidden = items[0].classList.contains('hidden');
+      items.forEach(el => {
+        if (isCurrentlyHidden) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    /**
+     * Перемикання окремої підказки за ID
+     */
+    function toggleSingleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    /**
+     * Інтерактивний вибір оцінки (1-5) у чек-листі Завдання 2
+     */
+    function setAppRating(score) {
+      currentAppRating = score;
+      const buttons = document.querySelectorAll('.rate-btn');
+      buttons.forEach((btn, idx) => {
+        const val = idx + 1;
+        if (val <= score) {
+          btn.style.backgroundColor = '#1e40af';
+          btn.style.color = '#ffffff';
+          btn.style.borderColor = '#1e40af';
+        } else {
+          btn.style.backgroundColor = '#ffffff';
+          btn.style.color = '#0f172a';
+          btn.style.borderColor = '#cbd5e1';
+        }
+      });
+      const label = document.getElementById('rating-label');
+      if (label) {
+        label.textContent = score > 0 ? `Оцінка: ${score} / 5` : 'Оцінка: __ / 5';
+      }
+    }
+
+    /**
+     * Живе оновлення візуальної інфографіки у Завданні 3
+     */
+    function updateInfographic() {
+      const target = document.getElementById('inf-target').value;
+      const title = document.getElementById('inf-title').value.trim();
+      const r1 = document.getElementById('inf-r1').value.trim();
+      const r2 = document.getElementById('inf-r2').value.trim();
+      const r3 = document.getElementById('inf-r3').value.trim();
+      const r4 = document.getElementById('inf-r4').value.trim();
+      const r5 = document.getElementById('inf-r5').value.trim();
+
+      document.getElementById('prev-target').textContent = target;
+      document.getElementById('prev-title').textContent = title || '5 золотих правил безпечного Інтернету';
+      document.getElementById('prev-r1').textContent = r1 ? `1. ${r1}` : '1. Тримай у таємниці свій пароль, адресу та номер телефону.';
+      document.getElementById('prev-r2').textContent = r2 ? `2. ${r2}` : '2. Не додавай у друзі незнайомців і не зустрічайся з ними без батьків.';
+      document.getElementById('prev-r3').textContent = r3 ? `3. ${r3}` : '3. Не натискай на яскраві банери та не завантажуй невідомі файли.';
+      document.getElementById('prev-r4').textContent = r4 ? `4. ${r4}` : '4. Спілкуйся ввічливо та поважай інших користувачів мережі.';
+      document.getElementById('prev-r5').textContent = r5 ? `5. ${r5}` : '5. Якщо в мережі щось налякало або образило — одразу скажи дорослим!';
+    }
+
+    /**
+     * Заповнити прикладом або очистити всі поля робочого зошита
+     */
+    function toggleWorkbookSample() {
+      workbookFilled = !workbookFilled;
+
+      if (workbookFilled) {
+        // Паспорт
+        document.getElementById('st-name').value = 'Мельник Софія Андріївна (зразок)';
+        document.getElementById('st-group').value = 'ПО-31 • 01.12.2026';
+
+        // Завдання 1
+        document.getElementById('t1-grade').value = '3 клас';
+        document.getElementById('t1-topic').value = 'Безпека в інтернеті. Захист особистих даних';
+        document.getElementById('t1-service').value = 'Wordwall.net';
+        document.getElementById('t1-link').value = 'https://wordwall.net/uk/resource/cyber-safety-3klas (Шаблон: Групове сортування)';
+        document.getElementById('t1-desc').value = 'Вправа використовується на етапі закріплення нових знань (5 хвилин). Учні працюють у парах за комп’ютерами: розподіляють картки з онлайн-ситуаціями на дві групи — «Безпечна поведінка» та «Небезпека в мережі», після чого отримують миттєвий автоматичний зворотний зв’язок.';
+
+        // Завдання 2
+        document.getElementById('t2-app').value = 'Blockly Games (Лабіринт)';
+        document.getElementById('t2-audience').value = 'Учні 3–4 класів (8–10 років)';
+        document.getElementById('t2-nush-yes').checked = true;
+        document.getElementById('t2-nush-comment').value = 'Повністю відповідає змістовій лінії «Алгоритми та програми» типової програми НУШ.';
+        document.getElementById('t2-ads-no').checked = true;
+        document.getElementById('t2-ads-comment').value = 'Безкоштовний освітній проєкт без реклами та збору особистих даних учнів.';
+        setAppRating(5);
+        document.getElementById('t2-ui-reason').value = 'Інтуїтивний візуальний інтерфейс українською мовою, плавне ускладнення рівнів, миттєва анімація виконання алгоритму та текстові підказки при помилках.';
+
+        // Завдання 3
+        document.getElementById('inf-target').value = 'Початкова школа (1–4 класи)';
+        document.getElementById('inf-title').value = '5 золотих правил кібербезпеки для школяра';
+        document.getElementById('inf-r1').value = 'Тримай у таємниці свій пароль, домашню адресу та номер телефону.';
+        document.getElementById('inf-r2').value = 'Не додавай у друзі незнайомців і не зустрічайся з ними без батьків.';
+        document.getElementById('inf-r3').value = 'Не натискай на підозрілі посилання та не завантажуй невідомі файли.';
+        document.getElementById('inf-r4').value = 'Спілкуйся ввічливо та поважай інших користувачів у мережі.';
+        document.getElementById('inf-r5').value = 'Якщо в Інтернеті щось налякало чи образило — одразу розкажи дорослим!';
+        document.getElementById('inf-canva-url').value = 'https://www.canva.com/design/DAF-nush-cyber-safety/view';
+        updateInfographic();
+
+        showToast('Робочий зошит заповнено еталонним прикладом!');
+      } else {
+        // Очищення всіх полів
+        document.querySelectorAll('.student-input, .student-textarea').forEach(el => el.value = '');
+        document.querySelectorAll('.student-select').forEach(el => el.selectedIndex = 0);
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        setAppRating(0);
+        updateInfographic();
+        showToast('Робочий зошит очищено');
+      }
+    }
+  </script>
+</body>
+</html>

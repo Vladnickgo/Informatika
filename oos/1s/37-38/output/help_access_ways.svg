@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="232.272pt" viewBox="0 0 691.2 232.272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T10:08:40.142622</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.272 
+L 691.2 232.272 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 29.214 167.1408 
+L 159.786 167.1408 
+Q 170.946 167.1408 170.946 156.0528 
+L 170.946 87.3072 
+Q 170.946 76.2192 159.786 76.2192 
+L 29.214 76.2192 
+Q 18.054 76.2192 18.054 87.3072 
+L 18.054 156.0528 
+Q 18.054 167.1408 29.214 167.1408 
+z
+" clip-path="url(#pe0d16645b4)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 196.614 167.1408 
+L 327.186 167.1408 
+Q 338.346 167.1408 338.346 156.0528 
+L 338.346 87.3072 
+Q 338.346 76.2192 327.186 76.2192 
+L 196.614 76.2192 
+Q 185.454 76.2192 185.454 87.3072 
+L 185.454 156.0528 
+Q 185.454 167.1408 196.614 167.1408 
+z
+" clip-path="url(#pe0d16645b4)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 364.014 167.1408 
+L 494.586 167.1408 
+Q 505.746 167.1408 505.746 156.0528 
+L 505.746 87.3072 
+Q 505.746 76.2192 494.586 76.2192 
+L 364.014 76.2192 
+Q 352.854 76.2192 352.854 87.3072 
+L 352.854 156.0528 
+Q 352.854 167.1408 364.014 167.1408 
+z
+" clip-path="url(#pe0d16645b4)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 531.414 167.1408 
+L 661.986 167.1408 
+Q 673.146 167.1408 673.146 156.0528 
+L 673.146 87.3072 
+Q 673.146 76.2192 661.986 76.2192 
+L 531.414 76.2192 
+Q 520.254 76.2192 520.254 87.3072 
+L 520.254 156.0528 
+Q 520.254 167.1408 531.414 167.1408 
+z
+" clip-path="url(#pe0d16645b4)" style="fill: #f5f5f7; stroke: #6e30a8; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="31.757391" transform="rotate(-0 345.6 31.757391)">Способи виклику довідки</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="94.5" y="125.819062" transform="rotate(-0 94.5 125.819062)">Клавіша F1</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="261.9" y="125.819062" transform="rotate(-0 261.9 125.819062)">Кнопка «?»</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="429.3" y="125.819062" transform="rotate(-0 429.3 125.819062)">Меню «Довідка»</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="596.7" y="125.819062" transform="rotate(-0 596.7 125.819062)">Пошук у провіднику</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe0d16645b4">
+   <rect x="10.8" y="10.8" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

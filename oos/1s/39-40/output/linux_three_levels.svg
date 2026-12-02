@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="232.272pt" viewBox="0 0 691.2 232.272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T11:33:41.252156</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.272 
+L 691.2 232.272 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.889143 167.1408 
+L 212.636571 167.1408 
+Q 222.202286 167.1408 222.202286 156.0528 
+L 222.202286 81.7632 
+Q 222.202286 70.6752 212.636571 70.6752 
+L 52.889143 70.6752 
+Q 43.323429 70.6752 43.323429 81.7632 
+L 43.323429 156.0528 
+Q 43.323429 167.1408 52.889143 167.1408 
+z
+" clip-path="url(#p33d1f45fb5)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 263.334857 167.1408 
+L 423.082286 167.1408 
+Q 432.648 167.1408 432.648 156.0528 
+L 432.648 81.7632 
+Q 432.648 70.6752 423.082286 70.6752 
+L 263.334857 70.6752 
+Q 253.769143 70.6752 253.769143 81.7632 
+L 253.769143 156.0528 
+Q 253.769143 167.1408 263.334857 167.1408 
+z
+" clip-path="url(#p33d1f45fb5)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 473.780571 167.1408 
+L 633.528 167.1408 
+Q 643.093714 167.1408 643.093714 156.0528 
+L 643.093714 81.7632 
+Q 643.093714 70.6752 633.528 70.6752 
+L 473.780571 70.6752 
+Q 464.214857 70.6752 464.214857 81.7632 
+L 464.214857 156.0528 
+Q 464.214857 167.1408 473.780571 167.1408 
+z
+" clip-path="url(#p33d1f45fb5)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="31.571062" transform="rotate(-0 345.6 31.571062)">Три рівні практичних завдань</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(104.925592 107.938031)">Рівень 1</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(75.684732 122.495187)">Репродуктивний</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(111.370748 137.052344)">≈ 7 хв</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(315.371306 107.938031)">Рівень 2</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(293.410446 122.495187)">Продуктивний</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(317.680837 137.052344)">≈ 10 хв</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(525.81702 107.938031)">Рівень 3</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(525.461551 122.495187)">Творчий</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(528.126551 137.052344)">≈ 10 хв</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p33d1f45fb5">
+   <rect x="10.8" y="10.8" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="100%" height="auto">
+    <defs>
+      
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b" />
+      </marker>
+  
+      <style>
+        .title { font: 600 15px system-ui, -apple-system, sans-serif; fill: #334155; text-anchor: middle; }
+        .label { font: 500 14px system-ui, -apple-system, sans-serif; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+        .box   { rx: 10; stroke-width: 2; }
+        .blue  { fill: #eff6ff; stroke: #2563eb; }
+        .green { fill: #f0fdf4; stroke: #16a34a; }
+        .red   { fill: #fef2f2; stroke: #dc2626; }
+        .line  { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      </style>
+    </defs>
+  
+    
+    <text x="175" y="30" class="title">Linux</text>
+    <text x="625" y="30" class="title">Windows</text>
+  
+    
+    <rect x="40" y="50" width="270" height="72" class="box blue" />
+    <line x1="310" y1="86" x2="486" y2="86" class="line" />
+    <rect x="490" y="50" width="270" height="72" class="box blue" />
+  
+    
+    <rect x="40" y="142" width="270" height="72" class="box green" />
+    <line x1="310" y1="178" x2="486" y2="178" class="line" />
+    <rect x="490" y="142" width="270" height="72" class="box green" />
+  
+    
+    <rect x="40" y="234" width="270" height="72" class="box red" />
+    <line x1="310" y1="270" x2="486" y2="270" class="line" />
+    <rect x="490" y="234" width="270" height="72" class="box red" />
+  
+    
+  </svg>
