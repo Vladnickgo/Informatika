@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Текущее время</title>
+</head>
+<body>
+
+  <!-- Элемент, куда будет выводиться время -->
+  <h1 id="clock">00:00:00</h1>
+  <h1 id="date-now"></h1>
+  <script>
+    function updateTime() {
+      const now = new Date();
+      // Форматируем время в ЧЧ:ММ:СС
+      document.getElementById('clock').textContent = now.toLocaleTimeString('ru-RU');
+      document.getElementById('date-now').textContent = now.toLocaleDateString('ru-RU');
+    }
+
+    // 1. Запускаем сразу при загрузке, чтобы не ждать первую секунду
+    updateTime();
+
+    // 2. Обновляем каждую секунду (1000 миллисекунд)
+    setInterval(updateTime, 1000);
+  </script>
+
+</body>
+</html>

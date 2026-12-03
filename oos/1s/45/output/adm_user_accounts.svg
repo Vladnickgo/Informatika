@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="232.272pt" viewBox="0 0 691.2 232.272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T19:54:52.432633</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.272 
+L 691.2 232.272 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.540571 167.1408 
+L 150.459429 167.1408 
+Q 160.025143 167.1408 160.025143 156.0528 
+L 160.025143 87.3072 
+Q 160.025143 76.2192 150.459429 76.2192 
+L 38.540571 76.2192 
+Q 28.974857 76.2192 28.974857 87.3072 
+L 28.974857 156.0528 
+Q 28.974857 167.1408 38.540571 167.1408 
+z
+" clip-path="url(#pc4777cf12e)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 191.592 167.1408 
+L 303.510857 167.1408 
+Q 313.076571 167.1408 313.076571 156.0528 
+L 313.076571 87.3072 
+Q 313.076571 76.2192 303.510857 76.2192 
+L 191.592 76.2192 
+Q 182.026286 76.2192 182.026286 87.3072 
+L 182.026286 156.0528 
+Q 182.026286 167.1408 191.592 167.1408 
+z
+" clip-path="url(#pc4777cf12e)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 344.643429 167.1408 
+L 456.562286 167.1408 
+Q 466.128 167.1408 466.128 156.0528 
+L 466.128 87.3072 
+Q 466.128 76.2192 456.562286 76.2192 
+L 344.643429 76.2192 
+Q 335.077714 76.2192 335.077714 87.3072 
+L 335.077714 156.0528 
+Q 335.077714 167.1408 344.643429 167.1408 
+z
+" clip-path="url(#pc4777cf12e)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 497.694857 167.1408 
+L 609.613714 167.1408 
+Q 619.179429 167.1408 619.179429 156.0528 
+L 619.179429 87.3072 
+Q 619.179429 76.2192 609.613714 76.2192 
+L 497.694857 76.2192 
+Q 488.129143 76.2192 488.129143 87.3072 
+L 488.129143 156.0528 
+Q 488.129143 167.1408 497.694857 167.1408 
+z
+" clip-path="url(#pc4777cf12e)" style="fill: #f5f5f7; stroke: #6e30a8; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="31.757391" transform="rotate(-0 345.6 31.757391)">Керування обліковими записами</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="94.5" y="125.543125" transform="rotate(-0 94.5 125.543125)">Створення</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="247.551429" y="125.543125" transform="rotate(-0 247.551429 125.543125)">Тип запису</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="400.602857" y="125.543125" transform="rotate(-0 400.602857 125.543125)">Пароль</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="553.654286" y="125.543125" transform="rotate(-0 553.654286 125.543125)">Видалення</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc4777cf12e">
+   <rect x="10.8" y="10.8" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

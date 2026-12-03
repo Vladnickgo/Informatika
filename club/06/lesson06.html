@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гурток інформатики · Заняття 6 · Введення в мову JavaScript</title>
+  <style>
+    :root {
+      --ink: #0d233a;
+      --ink-soft: #34526f;
+      --blue: #2563eb;
+      --blue-deep: #1e40af;
+      --sky: #dbeafe;
+      --mint: #dcfce7;
+      --amber: #fef3c7;
+      --amber-deep: #b45309;
+      --gold: #f59e0b;
+      --rose: #ffe4e6;
+      --violet: #ede9fe;
+      --violet2: #7c3aed;
+      --green: #16a34a;
+      --line: #d3e3f3;
+      --card: #ffffff;
+      --bg1: #f2f7fd;
+      --bg2: #e6eefb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(1200px 600px at 5% -10%, #fef3c7 0%, transparent 60%),
+        radial-gradient(1000px 500px at 100% 5%, #dbeafe 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 2rem 1.2rem 4rem;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+      border-radius: 36px;
+      padding: 2.6rem 2.4rem;
+      box-shadow: 0 30px 60px -30px rgba(13, 52, 110, .35), 0 2px 0 #ffffff inset;
+      border: 1px solid rgba(255, 255, 255, .9);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, transparent 70%);
+      z-index: 0;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--amber);
+      color: #92400e;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .45rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .kicker .lvl {
+      background: var(--gold);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: .7rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #d97706, var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--ink-soft);
+      font-size: 1.08rem;
+      max-width: 52ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.2rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: .35rem .85rem;
+      border-radius: 12px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .meta-chip svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero-svg {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-svg svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      filter: drop-shadow(0 20px 30px rgba(245, 158, 11, .24));
+    }
+
+    /* SECTION */
+    section {
+      margin-top: 3rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .6rem;
+    }
+
+    .section-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fef3c7, #eff6ff);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 18px -10px rgba(245, 158, 11, .35);
+    }
+
+    .section-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      margin-bottom: 1.4rem;
+      max-width: 75ch;
+    }
+
+    /* AGENDA */
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .agenda-item {
+      position: relative;
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.2rem 1.1rem 1.1rem;
+      border: 1px solid #eaf1fa;
+      box-shadow: 0 12px 26px -22px rgba(13, 52, 110, .4);
+    }
+
+    .agenda-item .time {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--amber-deep);
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .agenda-item .time .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .agenda-item b {
+      color: var(--ink);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: .2rem;
+    }
+
+    .agenda-item p {
+      color: var(--ink-soft);
+      font-size: .88rem;
+    }
+
+    /* ІНТЕРАКТИВНА АКТУАЛІЗАЦІЯ (Клікабельна анатомія трилогії) */
+    .trilogy-box {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 2px solid #93c5fd;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px -25px rgba(37, 99, 235, .3);
+    }
+
+    .trilogy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin: 1.2rem 0;
+    }
+
+    .tri-btn {
+      background: #fff;
+      border: 2px solid #93c5fd;
+      color: var(--blue-deep);
+      padding: .75rem 1.2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: all .18s ease;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .tri-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+
+    .tri-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue-deep);
+      box-shadow: 0 10px 20px -10px rgba(37, 99, 235, .7);
+    }
+
+    .tri-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.4rem;
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid #bfdbfe;
+      align-items: center;
+    }
+
+    @media (max-width:780px) {
+      .tri-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tri-badge {
+      display: inline-block;
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .6rem;
+    }
+
+    .tri-demo-card {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+      transition: all .3s ease;
+    }
+
+    .tri-demo-card.styled {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 12px 24px -14px rgba(245, 158, 11, .6);
+    }
+
+    .tri-demo-btn {
+      margin-top: .8rem;
+      padding: .6rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid #94a3b8;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .tri-demo-card.styled .tri-demo-btn {
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+    }
+
+    .tri-demo-card.styled .tri-demo-btn:hover {
+      background: #1e40af;
+      transform: scale(1.05);
+    }
+
+    /* GRIDS + TILES */
+    .grid-3 {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width:820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tile {
+      background: #fff;
+      border-radius: 22px;
+      padding: 1.4rem 1.3rem;
+      border: 1px solid #eaf1fa;
+      box-shadow: 0 12px 26px -22px rgba(13, 52, 110, .4);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px);
+      border-color: #fde68a;
+      box-shadow: 0 22px 40px -22px rgba(245, 158, 11, .3);
+    }
+
+    .tile .ico {
+      width: 44px;
+      height: 44px;
+      margin-bottom: .7rem;
+    }
+
+    .tile h4 {
+      font-size: 1.1rem;
+      margin-bottom: .35rem;
+      color: var(--ink);
+    }
+
+    .tile p {
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .tile code,
+    p code,
+    li code {
+      background: #eef3f8;
+      padding: .12rem .5rem;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: .88em;
+      color: #1e40af;
+    }
+
+    /* CALLOUTS */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #fffbeb, #fff7e0);
+      border: 1px solid #fde68a;
+      border-left: 6px solid #f59e0b;
+      border-radius: 20px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0;
+    }
+
+    .callout svg {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      margin-top: 2px;
+    }
+
+    .callout p {
+      color: #5c4212;
+      font-size: 1rem;
+    }
+
+    .callout.info {
+      background: linear-gradient(135deg, #eff6ff, #e0edff);
+      border-color: #bfdbfe;
+      border-left-color: var(--blue);
+    }
+
+    .callout.info p {
+      color: #1e3a8a;
+    }
+
+    .callout.good {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-color: #86efac;
+      border-left-color: var(--green);
+    }
+
+    .callout.good p {
+      color: #14532d;
+    }
+
+    /* CODE */
+    .code {
+      background: #0b1a2b;
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 1.2rem 0;
+      box-shadow: 0 22px 44px -30px #0a1a2e, 0 0 0 1px #1c3a56 inset;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.1rem;
+      background: #0e2238;
+      border-bottom: 1px solid #16324c;
+    }
+
+    .code-bar .d {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .code-bar .d1 {
+      background: #ff5f57;
+    }
+
+    .code-bar .d2 {
+      background: #febc2e;
+    }
+
+    .code-bar .d3 {
+      background: #28c840;
+    }
+
+    .code-bar .fname {
+      margin-left: .6rem;
+      color: #7fa8c9;
+      font-family: "JetBrains Mono", monospace;
+      font-size: .82rem;
+    }
+
+    pre {
+      padding: 1.3rem 1.5rem;
+      color: #d4e6ff;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: .9rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .k {
+      color: #7dd3fc;
+    }
+
+    .a {
+      color: #fbbf24;
+    }
+
+    .v {
+      color: #86efac;
+    }
+
+    .cm {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .p {
+      color: #e2e8f0;
+    }
+
+    .fn {
+      color: #c4b5fd;
+    }
+
+    /* SIMPLE EXAMPLE SHOWCASE */
+    .simple-split {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1.4rem;
+      align-items: stretch;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width:850px) {
+      .simple-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .simple-result {
+      background: #fff;
+      border-radius: 22px;
+      padding: 1.6rem;
+      border: 2px dashed #f59e0b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .simple-result-label {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 800;
+      color: #b45309;
+      margin-bottom: 1rem;
+    }
+
+    .magic-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      padding: .6rem 1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      width: 100%;
+      transition: all .25s ease;
+    }
+
+    .magic-btn {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #fff;
+      border: 0;
+      padding: .75rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .98rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -8px rgba(245, 158, 11, .7);
+      transition: transform .15s ease;
+    }
+
+    .magic-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* TAG / CONCEPT LIST */
+    .tag-list {
+      display: grid;
+      gap: .7rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      margin-top: 1.2rem;
+    }
+
+    .tag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      background: #fff;
+      border-radius: 16px;
+      padding: .95rem 1rem;
+      border: 1px solid #eaf1fa;
+      box-shadow: 0 8px 18px -18px rgba(13, 52, 110, .5);
+    }
+
+    .tag-item .code-tag {
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: .8rem;
+      font-weight: 700;
+      background: #0b1a2b;
+      color: #fbbf24;
+      padding: .35rem .65rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .tag-item p {
+      font-size: .9rem;
+      color: var(--ink-soft);
+    }
+
+    /* LIVE EDITOR */
+    .editor-grid {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width:900px) {
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-label {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: .5rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .editor-label .pin {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    #liveCode {
+      width: 100%;
+      min-height: 460px;
+      padding: 1.3rem 1.4rem;
+      background: #0b1a2b;
+      color: #d4e6ff;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: .85rem;
+      line-height: 1.7;
+      border: 0;
+      border-radius: 22px;
+      resize: vertical;
+      box-shadow: 0 22px 44px -30px #0a1a2e, 0 0 0 1px #1c3a56 inset;
+      outline: none;
+      tab-size: 2;
+    }
+
+    #liveCode:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .preview {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 18px 40px -30px rgba(13, 52, 110, .4);
+      height: 100%;
+      min-height: 460px;
+    }
+
+    .preview iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    /* KEYBOARD */
+    .kb {
+      display: inline-block;
+      background: #0e2238;
+      color: #d4e6ff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .18rem .55rem;
+      border-radius: 8px;
+      border-bottom: 2px solid #06121f;
+      margin: 0 .1rem;
+    }
+
+    /* QUIZ */
+    .quiz-grid {
+      display: grid;
+      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-top: 1.4rem;
+    }
+
+    .quiz {
+      background: #fff;
+      border-radius: 22px;
+      padding: 1.4rem 1.4rem 1.2rem;
+      border: 1px solid #eaf1fa;
+      box-shadow: 0 14px 30px -24px rgba(13, 52, 110, .5);
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--gold), var(--blue));
+      opacity: .9;
+    }
+
+    .quiz:hover {
+      transform: translateY(-3px);
+      border-color: #fde68a;
+      box-shadow: 0 22px 36px -24px rgba(245, 158, 11, .35);
+    }
+
+    .quiz .q {
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: .6rem;
+    }
+
+    .quiz .q .badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .quiz .hint {
+      font-size: .88rem;
+      color: #94a3b8;
+      transition: opacity .2s;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .quiz .answer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, opacity .3s ease, margin-top .3s ease, padding .3s ease;
+      color: #14532d;
+      background: var(--mint);
+      border-radius: 12px;
+      padding: 0 1rem;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .quiz.open .answer {
+      max-height: 180px;
+      opacity: 1;
+      padding: .7rem 1rem;
+      margin-top: .7rem;
+    }
+
+    .quiz.open .hint {
+      opacity: 0;
+      height: 0;
+      margin: 0;
+    }
+
+    /* REFLECTION */
+    .refl-box {
+      background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+      border: 2px solid #ddd6fe;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px -28px rgba(124, 58, 237, .35);
+    }
+
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .mood-card {
+      background: #fff;
+      border: 2px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 1.1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .mood-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--violet2);
+    }
+
+    .mood-card.active {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #5b21b6;
+      box-shadow: 0 12px 24px -12px rgba(124, 58, 237, .7);
+    }
+
+    .mood-card .emo {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: .35rem;
+    }
+
+    .mood-card b {
+      display: block;
+      font-size: .96rem;
+    }
+
+    .mood-card small {
+      font-size: .82rem;
+      opacity: .85;
+    }
+
+    .refl-form {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid #e9d5ff;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .refl-field label {
+      display: block;
+      font-weight: 700;
+      color: #4c1d95;
+      margin-bottom: .35rem;
+      font-size: .95rem;
+    }
+
+    .refl-field input,
+    .refl-field select {
+      width: 100%;
+      padding: .7rem .95rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: .95rem;
+      color: var(--ink);
+    }
+
+    .refl-field input:focus,
+    .refl-field select:focus {
+      outline: none;
+      border-color: var(--violet2);
+    }
+
+    .btn-refl {
+      background: linear-gradient(90deg, var(--violet2), var(--blue));
+      color: #fff;
+      border: 0;
+      padding: .85rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      justify-self: start;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-refl:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(124, 58, 237, .7);
+    }
+
+    .refl-summary {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.2rem 1.4rem;
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      color: #14532d;
+    }
+
+    /* HOMEWORK */
+    .hw {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+      border-radius: 26px;
+      padding: 1.8rem 1.9rem;
+      margin-top: 1.4rem;
+    }
+
+    .hw h3 {
+      color: #92400e;
+      font-size: 1.25rem;
+      margin-bottom: .8rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .hw h3 svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .hw ol {
+      padding-left: 1.4rem;
+      color: #78350f;
+    }
+
+    .hw ol li {
+      margin-bottom: .5rem;
+      font-size: .98rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: .92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+    }
+
+    footer svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    @media (max-width:820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.6rem;
+      }
+
+      .hero-svg {
+        order: -1;
+      }
+
+      .hero-svg svg {
+        max-width: 220px;
+      }
+
+      body {
+        padding: 1.2rem .8rem 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="hero-text">
+        <span class="kicker"><span class="lvl">6</span> Гурток інформатики · Заняття 6</span>
+        <h1>Введення в <span>JavaScript</span>: оживляємо сторінку</h1>
+        <p>Ми вже побудували «кістяк» (HTML) і підібрали гарний «одяг» (CSS). Сьогодні додамо «м'язи» — мову
+          <strong>JavaScript</strong>, щоб кнопки реагували на кліки, а сторінка спілкувалась із користувачем!</p>
+        <div class="hero-meta">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            60 хвилин
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            </svg>
+            1 курс · Вчитель початкових класів
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Жива магія коду
+          </span>
+        </div>
+      </div>
+      <div class="hero-svg">
+        <!-- Велика SVG-ілюстрація JS + DOM -->
+        <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="jg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f59e0b" />
+              <stop offset="1" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="jg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#fffbeb" />
+            </linearGradient>
+            <filter id="jsh" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#f59e0b" flood-opacity="0.24" />
+            </filter>
+          </defs>
+          <!-- Вікно -->
+          <rect x="48" y="36" width="304" height="264" rx="22" fill="url(#jg2)" stroke="#fde68a" stroke-width="2"
+            filter="url(#jsh)" />
+          <!-- Топ-бар -->
+          <circle cx="72" cy="60" r="5" fill="#ff5f57" />
+          <circle cx="90" cy="60" r="5" fill="#febc2e" />
+          <circle cx="108" cy="60" r="5" fill="#28c840" />
+          <rect x="130" y="53" width="196" height="14" rx="7" fill="#fef3c7" />
+          <!-- Картка всередині -->
+          <rect x="74" y="88" width="252" height="110" rx="16" fill="#ffffff" stroke="#dbeafe" stroke-width="2" />
+          <rect x="96" y="110" width="160" height="14" rx="7" fill="#1e40af" />
+          <rect x="96" y="134" width="204" height="8" rx="4" fill="#cbd5e1" />
+          <rect x="96" y="150" width="140" height="8" rx="4" fill="#cbd5e1" />
+          <!-- Інтерактивна кнопка -->
+          <rect x="120" y="218" width="160" height="46" rx="14" fill="url(#jg1)" />
+          <text x="200" y="246" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14"
+            font-weight="800">Натисни мене! ⚡</text>
+          <!-- Бейджі JS -->
+          <g transform="translate(22,16)">
+            <rect width="74" height="28" rx="9" fill="#0b1a2b" />
+            <text x="37" y="18" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="11"
+              font-weight="700">&lt;script&gt;</text>
+          </g>
+          <g transform="translate(302,282)">
+            <rect width="76" height="28" rx="9" fill="#0b1a2b" />
+            <text x="38" y="18" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11"
+              font-weight="700">onclick</text>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ============ 1. ІНТЕРАКТИВНА АКТУАЛІЗАЦІЯ ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M9 3v18M15 3v18" />
+          </svg>
+        </div>
+        <h2>Актуалізація: три кити веб-розробки</h2>
+      </div>
+      <p class="section-sub">Натискайте по черзі на кнопки <strong>HTML</strong>, <strong>CSS</strong> та
+        <strong>JavaScript</strong>, щоб наочно побачити, як три технології разом оживляють звичайну картку!</p>
+
+      <div class="trilogy-box">
+        <div class="trilogy-controls">
+          <button class="tri-btn active" onclick="setTrilogyStep(1, this)">1️⃣ Лише HTML (Кістяк)</button>
+          <button class="tri-btn" onclick="setTrilogyStep(2, this)">2️⃣ + CSS (Одяг і стиль)</button>
+          <button class="tri-btn" onclick="setTrilogyStep(3, this)">3️⃣ + JavaScript (Дія і розум!)</button>
+        </div>
+
+        <div class="tri-stage">
+          <div id="triExplain">
+            <span class="tri-badge" style="background:#dbeafe;color:#1e40af;">Крок 1 · Структура</span>
+            <h3 style="margin-bottom:.5rem;color:var(--ink);">HTML створює елементи</h3>
+            <p style="color:var(--ink-soft);">Зараз на екрані є заголовок, текст і кнопка. Але картка виглядає сіро, а
+              кнопка при натисканні <strong>нічого не робить</strong> — вона просто намальована.</p>
+          </div>
+
+          <div id="triCard" class="tri-demo-card">
+            <h4 id="triTitle" style="font-size:1.2rem;margin-bottom:.4rem;">Картка учня 3-А класу</h4>
+            <p id="triDesc" style="font-size:.92rem;color:#475569;">Зірок за активність: <strong
+                id="triStars">0</strong> ⭐</p>
+            <button id="triActionBtn" class="tri-demo-btn" onclick="handleTrilogyClick()">Додати зірочку</button>
+            <div id="triHint" style="font-size:.82rem;color:#64748b;margin-top:.6rem;">Спробуйте натиснути кнопку ↑
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПЛАН ЗАНЯТТЯ ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01" />
+          </svg>
+        </div>
+        <h2>План заняття (60 хвилин)</h2>
+      </div>
+      <p class="section-sub">Сьогодні ми переходимо від верстки до справжнього програмування — просто, без складних
+        формул і з миттєвим результатом на екрані.</p>
+
+      <div class="agenda">
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>0–7 хв</div>
+          <b>Актуалізація</b>
+          <p>Інтерактивна демонстрація: як HTML, CSS і JS працюють разом.</p>
+        </div>
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>7–18 хв</div>
+          <b>Найпростіший JS</b>
+          <p>Тег <code>&lt;script&gt;</code>, подія <code>onclick</code> і перша зміна тексту.</p>
+        </div>
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>18–30 хв</div>
+          <b>4 цеглинки JS</b>
+          <p>Змінні (<code>let</code>), функції, пошук тегів та реакція на клік.</p>
+        </div>
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>30–48 хв</div>
+          <b>Практика</b>
+          <p>Створюємо інтерактивну картку «Тренажер похвали та лічильник».</p>
+        </div>
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>48–55 хв</div>
+          <b>Console в DevTools</b>
+          <p>Вчимося читати підказки браузера, якщо в коді є помилка.</p>
+        </div>
+        <div class="agenda-item">
+          <div class="time"><span class="dot"></span>55–60 хв</div>
+          <b>Квіз + рефлексія</b>
+          <p>Закріплюємо знання та формуємо підсумкову картку уроку.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. ПОЯСНЕННЯ НА НАЙПРОСТІШОМУ ПРИКЛАДІ ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <h2>Пояснення на найпростішому прикладі</h2>
+      </div>
+      <p class="section-sub">
+        Як змусити кнопку змінити текст на сторінці? Потрібні всього <strong>три кроки</strong>: дати елементу ім'я
+        (<code>id</code>), написати короткий сценарій у тезі <code>&lt;script&gt;</code> і прив'язати його до кнопки
+        через <code>onclick</code>.
+      </p>
+
+      <div class="simple-split">
+        <div>
+          <div class="code" style="margin:0;height:100%;">
+            <div class="code-bar">
+              <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+              <span class="fname">найпростіший JavaScript (лише 8 рядків!)</span>
+            </div>
+            <pre><span class="cm">&lt;!-- 1. Даємо заголовку унікальне ім'я id="msg" --&gt;</span>
+<span class="p">&lt;</span><span class="k">h2</span> <span class="a">id</span>=<span class="v">"msg"</span><span class="p">&gt;</span>Натисни на кнопку нижче 👇<span class="p">&lt;/</span><span class="k">h2</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- 2. Кажемо кнопці: при кліку запусти changeText() --&gt;</span>
+<span class="p">&lt;</span><span class="k">button</span> <span class="a">onclick</span>=<span class="v">"changeText()"</span><span class="p">&gt;</span>Зробити магію!<span class="p">&lt;/</span><span class="k">button</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- 3. Пишемо саму команду мовою JavaScript --&gt;</span>
+<span class="p">&lt;</span><span class="k">script</span><span class="p">&gt;</span>
+  <span class="k">function</span> <span class="fn">changeText</span>() {
+    document.<span class="fn">getElementById</span>(<span class="v">"msg"</span>).textContent = <span class="v">"Ура! JavaScript працює! 🎉"</span>;
+  }
+<span class="p">&lt;/</span><span class="k">script</span><span class="p">&gt;</span></pre>
+          </div>
+        </div>
+
+        <div class="simple-result">
+          <div class="simple-result-label">👀 Перевірте, як це працює наживо:</div>
+          <div id="magicBox" class="magic-text">Натисни на кнопку нижче 👇</div>
+          <button class="magic-btn" onclick="runSimpleMagic()">Зробити магію!</button>
+        </div>
+      </div>
+
+      <!-- Розбір 4 понять -->
+      <div class="grid-2" style="margin-top:1.5rem;">
+        <div class="tile">
+          <h4>1. <code>&lt;script&gt;…&lt;/script&gt;</code> — зона коду JS</h4>
+          <p>Як <code>&lt;style&gt;</code> для CSS, тільки для JavaScript. Зазвичай його ставлять у самому кінці перед
+            закриваючим тегом <code>&lt;/body&gt;</code>, щоб усі кнопки вже встигли завантажитись.</p>
+        </div>
+        <div class="tile">
+          <h4>2. <code>function назва() { … }</code> — рецепт дії</h4>
+          <p>Функція — це збережена команда. Поки кнопку не натиснули, браузер просто пам'ятає цей «рецепт» і чекає
+            сигналу.</p>
+        </div>
+        <div class="tile">
+          <h4>3. <code>onclick="назва()"</code> — пусковий гачок</h4>
+          <p>Атрибут-подія у тезі кнопки. Каже браузеру: «Щойно користувач клікне сюди — виконай вказану функцію».</p>
+        </div>
+        <div class="tile">
+          <h4>4. <code>document.getElementById("msg")</code></h4>
+          <p>Перекладається буквально: «Документе, знайди елемент з <code>id="msg"</code>!». А <code>.textContent</code>
+            замінює текст усередині нього.</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v.01M11 12h1v4h1" />
+        </svg>
+        <p><strong>Пам'ятаєте Заняття 3?</strong> Там ми вчили селектор <code>#header</code> і казали, що
+          <code>id</code> на сторінці має бути унікальним. Ось головна причина: JavaScript шукає потрібний елемент саме
+          за його унікальним <code>id</code>!</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. ЧОТИРИ СУПЕРСИЛИ ПОЧАТКІВЦЯ В JS ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M8 9h8M8 13h6M8 17h4" />
+          </svg>
+        </div>
+        <h2>Базовий словничок JavaScript</h2>
+      </div>
+      <p class="section-sub">Щоб створювати інтерактивні вправи, лічильники та вікторини для учнів, вам вистачить цих 6
+        конструкцій.</p>
+
+      <div class="tag-list">
+        <div class="tag-item">
+          <span class="code-tag">let score = 0;</span>
+          <p><strong>Змінна</strong> — «коробочка» в пам'яті, де зберігається число або текст (наприклад, кількість
+            балів).</p>
+        </div>
+        <div class="tag-item">
+          <span class="code-tag">score = score + 1;</span>
+          <p>Збільшує значення в коробочці на одиницю при кожному натисканні кнопки.</p>
+        </div>
+        <div class="tag-item">
+          <span class="code-tag">.textContent = "..."</span>
+          <p>Змінює текст усередині знайденого HTML-елемента прямо на очах користувача.</p>
+        </div>
+        <div class="tag-item">
+          <span class="code-tag">.value</span>
+          <p>Зчитує те, що користувач надрукував у полі <code>&lt;input&gt;</code> із Заняття 5!</p>
+        </div>
+        <div class="tag-item">
+          <span class="code-tag">.style.background</span>
+          <p>Дозволяє змінювати CSS-властивості елемента прямо з JavaScript (наприклад, перефарбувати фон).</p>
+        </div>
+        <div class="tag-item">
+          <span class="code-tag">if (умова) { … }</span>
+          <p>Перевірка: «Якщо балів уже 5 — показати привітання з перемогою!».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. ПРАКТИКА ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M8 17l-5-5 5-5M16 7l5 5-5 5" />
+          </svg>
+        </div>
+        <h2>Практика: інтерактивна картка похвали для класу</h2>
+      </div>
+      <p class="section-sub">Об'єднаємо все: форму (<code>&lt;input&gt;</code>), стилізовану картку (<code>.card</code>)
+        та <strong>JavaScript</strong>. Введіть ім'я учня, натискайте на кнопку нагороди — і дивіться, як рахуються
+        зірочки!</p>
+
+      <div class="editor-grid">
+        <div>
+          <div class="editor-label"><span class="pin"></span>interactive.html — редагуйте код</div>
+          <textarea id="liveCode" spellcheck="false"><!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Картка похвали</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #eff6ff;
+      padding: 24px;
+      color: #0d233a;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 26px;
+      border-radius: 22px;
+      border: 2px solid #dbeafe;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+      text-align: center;
+    }
+
+    h1 { color: #2563eb; font-size: 22px; margin-bottom: 14px; }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .stars-box {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-add { background: #16a34a; color: white; }
+    .btn-add:hover { background: #15803d; }
+
+    .btn-reset { background: #e2e8f0; color: #334155; }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <h1>🌟 Дошка похвали</h1>
+
+    <input id="studentName" type="text" placeholder="Введіть ім'я учня...">
+
+    <div class="stars-box" id="resultText">
+      Оберіть учня та натисніть «Додати зірку»
+    </div>
+
+    <button class="btn-add" onclick="addStar()">⭐ Додати зірку</button>
+    <button class="btn-reset" onclick="resetStars()">Скинути</button>
+  </div>
+
+  <script>
+    let stars = 0;
+
+    function addStar() {
+      let name = document.getElementById("studentName").value;
+      if (name === "") {
+        name = "Учень";
+      }
+
+      stars = stars + 1;
+      document.getElementById("resultText").textContent =
+        name + " має вже " + stars + " ⭐!";
+
+      if (stars >= 5) {
+        document.getElementById("mainCard").style.background = "#dcfce7";
+      }
+    }
+
+    function resetStars() {
+      stars = 0;
+      document.getElementById("resultText").textContent = "Рахунок скинуто (0 ⭐)";
+      document.getElementById("mainCard").style.background = "#ffffff";
+    }
+  </script>
+
+</body>
+</html></textarea>
+        </div>
+        <div>
+          <div class="editor-label"><span class="pin"></span>Живий результат</div>
+          <div class="preview"><iframe id="previewFrame"></iframe></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path
+            d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
+        </svg>
+        <p><strong>Експеримент у редакторі:</strong> спробуйте змінити число <code>5</code> в умові
+          <code>if (stars >= 5)</code> на <code>3</code> — картка стане зеленою вже після третьої зірочки! А якщо
+          натиснути <span class="kb">F12</span> → <strong>Console</strong>, браузер завжди підкаже червоним рядком, якщо
+          ви випадково пропустили дужку чи лапки.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="playground">
+        <div class="editors">
+          <textarea id="html-code" placeholder="HTML"><h1>Hello World!</h1></textarea>
+          <textarea id="css-code" placeholder="CSS">h1 { color: #2563eb; font-family: sans-serif; }</textarea>
+          <textarea id="js-code" placeholder="JS">console.log('Code are working');</textarea>
+        </div>
+        <!-- sandbox="allow-scripts" не дает коду внутри фрейма получить доступ к вашей основной странице -->
+        <iframe id="preview" sandbox="allow-scripts"></iframe>
+      </div>
+
+      <style>
+        .playground {
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          overflow: hidden;
+          font-family: sans-serif;
+        }
+
+        .editors {
+          display: flex;
+          gap: 4px;
+          background: #1e1e1e;
+          padding: 8px;
+        }
+
+        .editors textarea {
+          width: 33.3%;
+          height: 150px;
+          background: #2d2d2d;
+          color: #f8f8f2;
+          border: none;
+          padding: 8px;
+          font-family: monospace;
+          resize: vertical;
+        }
+
+        #preview {
+          width: 100%;
+          height: 250px;
+          border: none;
+          background: #fff;
+          display: block;
+        }
+      </style>
+
+      <script>
+        const htmlInput = document.getElementById('html-code');
+        const cssInput = document.getElementById('css-code');
+        const jsInput = document.getElementById('js-code');
+        const preview = document.getElementById('preview');
+
+        function updatePreview() {
+          const source = `
+          <!DOCTYPE html>
+          <html>
+            <head><style>${cssInput.value}</style></head>
+            <body>
+              ${htmlInput.value}
+              <script>${jsInput.value}<\/script>
+            </body>
+          </html>
+        `;
+          preview.srcdoc = source;
+        }
+
+        // Обновляем результат при каждом вводе текста
+        [htmlInput, cssInput, jsInput].forEach(el => el.addEventListener('input', updatePreview));
+
+        // Первый запуск при загрузке страницы
+        updatePreview();
+      </script>
+    </section>
+
+    
+    <!-- ============ 5. ПЕРЕВІРТЕ СЕБЕ (КВІЗ) ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4" />
+            <circle cx="12" cy="17.5" r=".8" fill="#d97706" stroke="none" />
+          </svg>
+        </div>
+        <h2>Перевірте себе</h2>
+      </div>
+      <p class="section-sub">Натисніть на картку, щоб відкрити відповідь.</p>
+
+      <div class="quiz-grid">
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">1</span>У якому тезі пишуть код JavaScript всередині HTML-сторінки?</div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">У парному тезі &lt;script&gt;…&lt;/script&gt; (зазвичай перед закриваючим &lt;/body&gt;).
+          </div>
+        </div>
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">2</span>Який атрибут кнопки запускає функцію при натисканні?</div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">Атрибут onclick="назваФункції()".</div>
+        </div>
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">3</span>Що робить команда document.getElementById("box")?</div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">Знаходить на сторінці елемент, у якого вказано атрибут id="box".</div>
+        </div>
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">4</span>Для чого потрібне ключове слово let?</div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">Щоб створити змінну — комірку пам'яті для збереження числа чи тексту (наприклад, let score
+            = 0;).</div>
+        </div>
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">5</span>Як прочитати текст, який користувач ввів у &lt;input id="name"&gt;?
+          </div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">Через властивість .value: document.getElementById("name").value.</div>
+        </div>
+        <div class="quiz" tabindex="0">
+          <div class="q"><span class="badge">6</span>Де в браузері шукати помилки JavaScript?</div>
+          <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+          <div class="answer">У меню розробника (F12) на вкладці Console.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. ПІДСУМКОВА РЕФЛЕКСІЯ ============ -->
+    <section>
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z" />
+          </svg>
+        </div>
+        <h2>Підсумкова рефлексія: ти став розробником інтерактиву!</h2>
+      </div>
+      <p class="section-sub">Оцініть свої враження від першого знайомства з JavaScript — ця картка нижче працює на тому
+        самому коді, який ми щойно вивчили.</p>
+
+      <div class="refl-box">
+        <strong style="font-size:1.1rem;color:#4c1d95;">1. Як пройшло знайомство з JavaScript?</strong>
+        <div class="mood-row" id="moodRow">
+          <div class="mood-card" data-mood="⚡ Вау! Кнопки ожили, усе зрозуміло!">
+            <span class="emo">⚡</span>
+            <b>Магія вдалася!</b>
+            <small>Зрозуміло, як працює код</small>
+          </div>
+          <div class="mood-card" data-mood="🙂 Цікаво, хочу ще попрактикуватись">
+            <span class="emo">🙂</span>
+            <b>Добре</b>
+            <small>База ясна, потрібна практика</small>
+          </div>
+          <div class="mood-card" data-mood="🧩 Трохи незвично, але розберусь">
+            <span class="emo">🧩</span>
+            <b>Незвично</b>
+            <small>Потрібно ще раз переглянути приклад</small>
+          </div>
+        </div>
+
+        <form class="refl-form" onsubmit="event.preventDefault(); submitReflection();">
+          <div class="refl-field">
+            <label for="rName">2. Ваше ім'я:</label>
+            <input id="rName" type="text" placeholder="Наприклад: Олена" required>
+          </div>
+
+          <div class="refl-field">
+            <label for="rSkill">3. Яка можливість JS вразила найбільше?</label>
+            <select id="rSkill">
+              <option value="Зміна тексту на сторінці по кліку (.textContent)">Зміна тексту на сторінці по кліку
+                (.textContent)</option>
+              <option value="Лічильник балів у змінній (let stars = 0)">Лічильник балів у змінній (let stars = 0)
+              </option>
+              <option value="Зчитування даних із поля форми (.value)">Зчитування даних із поля форми (.value)</option>
+              <option value="Автоматична зміна кольору картки за умовою (if)">Автоматична зміна кольору картки за умовою
+                (if)</option>
+            </select>
+          </div>
+
+          <div class="refl-field">
+            <label for="rIdea">4. Який інтерактивний тренажер чи гру ви хочете створити для учнів?</label>
+            <input id="rIdea" type="text" placeholder="Наприклад: тренажер таблиці множення або загадки з підказками"
+              required>
+          </div>
+
+          <button type="submit" class="btn-refl">⚡ Згенерувати картку підсумків</button>
+
+          <div id="reflSummary" class="refl-summary"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ДОМАШНЄ ЗАВДАННЯ ============ -->
+    <section>
+      <div class="hw">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4z" />
+          </svg>
+          Домашнє завдання
+        </h3>
+        <ol>
+          <li>Створіть файл <code>game.html</code> на основі прикладу з практики.</li>
+          <li>Зробіть міні-вікторину з <strong>одного питання для учнів 2 класу</strong> (наприклад: «Скільки буде 7 +
+            8?» або загадку про пори року).</li>
+          <li>Додайте поле <code>&lt;input id="answer"&gt;</code> та кнопку «Перевірити».</li>
+          <li>У функції JavaScript перевірте відповідь через <code>if</code>: якщо правильно — виведіть зелене
+            повідомлення «Молодець!», якщо ні — «Спробуй ще раз!».</li>
+          <li>Перевірте сторінку в браузері та переконайтеся, що у вкладці <strong>Console</strong> (<span
+              class="kb">F12</span>) немає помилок.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4b6f91" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      Гурток інформатики · Педагогічний коледж · Заняття 6 · Введення в мову JavaScript
+    </footer>
+
+  </div>
+
+  <script>
+    /* ---- 1. Інтерактивна актуалізація: Три кити ---- */
+    let trilogyMode = 1;
+    let triStarCount = 0;
+
+    function setTrilogyStep(step, btnEl) {
+      trilogyMode = step;
+      document.querySelectorAll('.tri-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const explain = document.getElementById('triExplain');
+      const card = document.getElementById('triCard');
+      const hint = document.getElementById('triHint');
+
+      if (step === 1) {
+        card.classList.remove('styled');
+        explain.innerHTML =
+          '<span class="tri-badge" style="background:#dbeafe;color:#1e40af;">Крок 1 · Структура</span>' +
+          '<h3 style="margin-bottom:.5rem;color:var(--ink);">HTML створює елементи</h3>' +
+          '<p style="color:var(--ink-soft);">Зараз на екрані є заголовок, текст і кнопка. Але картка виглядає сіро, а кнопка при натисканні <strong>нічого не робить</strong> — вона просто намальована.</p>';
+        hint.textContent = 'Спробуйте натиснути кнопку ↑ (поки що JS вимкнено)';
+      } else if (step === 2) {
+        card.classList.add('styled');
+        explain.innerHTML =
+          '<span class="tri-badge" style="background:#fef3c7;color:#92400e;">Крок 2 · Оформлення</span>' +
+          '<h3 style="margin-bottom:.5rem;color:var(--ink);">CSS додає красу та стиль</h3>' +
+          '<p style="color:var(--ink-soft);">Зʼявився приємний градієнт, рамка, тінь і гарна синя кнопка. Але спробуйте натиснути на неї: лічильник зірок досі стоїть на місці!</p>';
+        hint.textContent = 'Гарно, правда? Але кнопка ще не «ожила» ↑';
+      } else {
+        card.classList.add('styled');
+        explain.innerHTML =
+          '<span class="tri-badge" style="background:#dcfce7;color:#14532d;">Крок 3 · Інтерактив</span>' +
+          '<h3 style="margin-bottom:.5rem;color:var(--ink);">JavaScript вмикає логіку!</h3>' +
+          '<p style="color:var(--ink-soft);">Тепер натискайте кнопку «Додати зірочку»! JavaScript рахує кліки у змінній та миттєво оновлює текст на сторінці.</p>';
+        hint.textContent = '⚡ Клікайте на кнопку — тепер працює JavaScript!';
+      }
+    }
+
+    function handleTrilogyClick() {
+      const hint = document.getElementById('triHint');
+      if (trilogyMode < 3) {
+        hint.innerHTML = '😴 Кнопка мовчить, бо <strong>JavaScript ще не підключено</strong>! Оберіть Крок 3.';
+        return;
+      }
+      triStarCount++;
+      document.getElementById('triStars').textContent = triStarCount;
+      hint.innerHTML = '🎉 Працює! JS оновив число на сторінці (' + triStarCount + ').';
+    }
+
+    /* ---- 2. Найпростіший приклад JS ---- */
+    let magicDone = false;
+    function runSimpleMagic() {
+      const box = document.getElementById('magicBox');
+      if (!magicDone) {
+        box.textContent = 'Ура! JavaScript працює! 🎉';
+        box.style.background = '#dcfce7';
+        box.style.color = '#14532d';
+        magicDone = true;
+      } else {
+        box.textContent = 'Натисни на кнопку нижче 👇';
+        box.style.background = '#f8fafc';
+        box.style.color = '#0d233a';
+        magicDone = false;
+      }
+    }
+
+    /* ---- 3. Живий редактор ---- */
+    const codeEl = document.getElementById('liveCode');
+    const frame = document.getElementById('previewFrame');
+
+    function render() {
+      const html = codeEl.value;
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write(html);
+      doc.close();
+    }
+
+    render();
+
+    let debounce;
+    codeEl.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(render, 250);
+    });
+
+    codeEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = codeEl.selectionStart;
+        const end = codeEl.selectionEnd;
+        codeEl.value = codeEl.value.substring(0, start) + '  ' + codeEl.value.substring(end);
+        codeEl.selectionStart = codeEl.selectionEnd = start + 2;
+      }
+    });
+
+    /* ---- 4. Квіз ---- */
+    document.querySelectorAll('.quiz').forEach(card => {
+      const toggle = () => card.classList.toggle('open');
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    /* ---- 5. Інтерактивна рефлексія ---- */
+    let chosenMood = '⚡ Вау! Кнопки ожили, усе зрозуміло!';
+    const moodCards = document.querySelectorAll('.mood-card');
+    moodCards[0].classList.add('active');
+
+    moodCards.forEach(card => {
+      card.addEventListener('click', () => {
+        moodCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenMood = card.dataset.mood;
+      });
+    });
+
+    function submitReflection() {
+      const name = document.getElementById('rName').value.trim();
+      const skill = document.getElementById('rSkill').value;
+      const idea = document.getElementById('rIdea').value.trim();
+      const box = document.getElementById('reflSummary');
+
+      box.style.display = 'block';
+      box.innerHTML =
+        '<strong>⚡ Картка рефлексії сформована!</strong><br>' +
+        '• <b>Учасник:</b> ' + name + '<br>' +
+        '• <b>Враження:</b> ' + chosenMood + '<br>' +
+        '• <b>Головне відкриття:</b> ' + skill + '<br>' +
+        '• <b>Майбутній проєкт для учнів:</b> «' + idea + '»';
+    }
+  </script>
+</body>
+
+</html>

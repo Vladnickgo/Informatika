@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Енергетика та машинобудування України: сучасні тенденції та регіональні відмінності</title>
+    <style>
+        :root {
+            --bg-page: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-soft-blue: #eff6ff;
+            --bg-soft-amber: #fffbeb;
+            --bg-soft-green: #ecfdf5;
+            --bg-soft-indigo: #eef2ff;
+            --bg-soft-rose: #fff1f2;
+            --bg-soft-slate: #f8fafc;
+
+            --text-main: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --accent-gold: #d97706;
+            --accent-green: #059669;
+            --accent-indigo: #4338ca;
+            --accent-red: #dc2626;
+            --accent-teal: #0d9488;
+
+            --border: #dbe3ee;
+            --border-strong: #cbd5e1;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.6;
+            font-size: 15.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Верхня навігаційна панель (приховується при друку) */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .toolbar-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .toolbar-nav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-soft-slate);
+            border: 1px solid var(--border);
+            transition: all 0.15s ease;
+        }
+
+        .toolbar-nav a:hover {
+            background: var(--bg-soft-blue);
+            color: var(--primary);
+            border-color: #93c5fd;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+            transition: background 0.15s ease;
+        }
+
+        .btn-print:hover {
+            background: #1e40af;
+        }
+
+        /* Основний контейнер */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 26px 20px 60px;
+        }
+
+        /* Шапка заняття */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #fefce8 100%);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 30px 34px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            line-height: 1.28;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-body);
+            max-width: 920px;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-pill {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 6px 12px;
+            font-size: 13px;
+            color: var(--text-body);
+            font-weight: 600;
+        }
+
+        .meta-pill span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Секції та заголовки */
+        .lecture-section {
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: var(--text-main);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        /* Універсальні картки (не розриваються під час друку!) */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .card h3 {
+            font-size: 17.5px;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card h4 {
+            font-size: 15.5px;
+            color: var(--text-main);
+            margin: 14px 0 8px;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin-bottom: 10px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Сітки */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* KPI-картки */
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 15px 18px;
+            box-shadow: var(--shadow-sm);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .kpi-card.gold {
+            border-left-color: var(--accent-gold);
+        }
+
+        .kpi-card.green {
+            border-left-color: var(--accent-green);
+        }
+
+        .kpi-card.indigo {
+            border-left-color: var(--accent-indigo);
+        }
+
+        .kpi-card.red {
+            border-left-color: var(--accent-red);
+        }
+
+        .kpi-label {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .kpi-desc {
+            font-size: 12.8px;
+            color: var(--text-body);
+        }
+
+        /* Спеціальні блоки (Визначення, Приклади, Акценти) */
+        .callout {
+            border-radius: var(--radius-md);
+            padding: 15px 18px;
+            margin: 14px 0;
+            border: 1px solid;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .callout-definition {
+            background: var(--bg-soft-blue);
+            border-color: #bfdbfe;
+            border-left: 4px solid var(--primary);
+        }
+
+        .callout-example {
+            background: var(--bg-soft-green);
+            border-color: #a7f3d0;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .callout-warning {
+            background: var(--bg-soft-amber);
+            border-color: #fde68a;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .callout-indigo {
+            background: var(--bg-soft-indigo);
+            border-color: #c7d2fe;
+            border-left: 4px solid var(--accent-indigo);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 13.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .callout-definition .callout-title {
+            color: #1e40af;
+        }
+
+        .callout-example .callout-title {
+            color: #065f46;
+        }
+
+        .callout-warning .callout-title {
+            color: #92400e;
+        }
+
+        .callout-indigo .callout-title {
+            color: #3730a3;
+        }
+
+        /* Списки */
+        ul.styled-list,
+        ol.styled-list {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        ul.styled-list li,
+        ol.styled-list li {
+            margin-bottom: 7px;
+        }
+
+        ul.styled-list li:last-child,
+        ol.styled-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border-radius: 4px;
+            background: var(--bg-soft-blue);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+        }
+
+        .tag.gold {
+            background: var(--bg-soft-amber);
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .tag.green {
+            background: var(--bg-soft-green);
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        .tag.indigo {
+            background: var(--bg-soft-indigo);
+            color: #3730a3;
+            border-color: #c7d2fe;
+        }
+
+        .tag.red {
+            background: var(--bg-soft-rose);
+            color: #9f1239;
+            border-color: #fecdd3;
+        }
+
+        /* Таблиці */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.8px;
+            background: #ffffff;
+        }
+
+        thead th {
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 13px;
+            border-bottom: 2px solid var(--border-strong);
+        }
+
+        tbody td {
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafcff;
+        }
+
+        /* Контейнери для діаграм та рисунків */
+        .figure-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .figure-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border-strong);
+            padding-bottom: 8px;
+        }
+
+        .figure-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .figure-caption {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .svg-responsive {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Картки підрозділів */
+        .sector-card {
+            background: var(--bg-soft-slate);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .sector-card h4 {
+            font-size: 15px;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 880px) {
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 22px 20px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+        }
+
+        /* ============================================================
+       ПРАВИЛА ДЛЯ ПРОФЕСІЙНОГО ДРУКУ (БЕЗ РОЗРИВУ БЛОКІВ НА А4)
+       ============================================================ */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 12mm 14mm 12mm;
+            }
+
+            html,
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9.8pt;
+                line-height: 1.4;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print,
+            .toolbar {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .hero {
+                box-shadow: none !important;
+                border: 1.5px solid #94a3b8 !important;
+                border-top: 5px solid #1d4ed8 !important;
+                padding: 16px 20px !important;
+                margin-bottom: 14px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .hero h1 {
+                font-size: 18pt !important;
+            }
+
+            .hero-subtitle {
+                font-size: 10pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .section-header {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+                margin-top: 12px !important;
+                margin-bottom: 9px !important;
+            }
+
+            .section-header h2 {
+                font-size: 13.5pt !important;
+            }
+
+            h3,
+            h4 {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            /* Сувора заборона розриву будь-яких змістових блоків, діаграм, таблиць і карток */
+            .card,
+            .figure-box,
+            .kpi-card,
+            .callout,
+            .sector-card,
+            .table-wrap,
+            table,
+            tr,
+            svg {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .card,
+            .figure-box,
+            .kpi-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 13px 15px !important;
+                margin-bottom: 11px !important;
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+                margin-bottom: 11px !important;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 9px !important;
+                margin-bottom: 11px !important;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 9px !important;
+                margin-bottom: 11px !important;
+            }
+
+            table {
+                font-size: 8.8pt !important;
+            }
+
+            thead th,
+            tbody td {
+                padding: 5.5px 7px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Навігаційна панель для роботи на екрані -->
+    <header class="toolbar no-print">
+        <nav class="toolbar-nav" aria-label="Навігація по темах">
+            <a href="#intro">Актуалізація</a>
+            <a href="#sec-1">1. Енергетика</a>
+            <a href="#sec-2">2. Авіаракетний комплекс</a>
+            <a href="#sec-3">3. Автомобілебудування</a>
+            <a href="#sec-4">4. Агромашинобудування</a>
+            <a href="#sec-5">5. Практикум (таблиці)</a>
+        </nav>
+        <button class="btn-print" onclick="window.print()"
+            title="Роздрукувати конспект на аркушах А4 без розриву блоків">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Друкувати конспект (A4)
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- ШАПКА ЗАНЯТТЯ -->
+        <section class="hero">
+            <div class="hero-badge">Опорний конспект заняття • Економічна географія України</div>
+            <h1>Енергетика, авіаракетний комплекс та машинобудування України: сучасні тенденції і міжнародна кооперація
+            </h1>
+            <p class="hero-subtitle">
+                Повний аналіз структурної трансформації електроенергетики та її регіональних відмінностей, замкнутого
+                технологічного циклу авіабудування й ракетно-космічної індустрії, а також сучасних моделей розвитку
+                автомобілебудування та виробництва сільськогосподарської техніки.
+            </p>
+            <div class="hero-meta">
+                <div class="meta-pill"><span>Основа енергосистеми:</span> АЕС (53–62% генерації)</div>
+                <div class="meta-pill"><span>Високі технології:</span> ДП «Антонов», «Мотор Січ», «Південмаш»</div>
+                <div class="meta-pill"><span>Ключовий тренд автопрому:</span> SKD-складання та кластери автокомпонентів
+                    для ЄС</div>
+            </div>
+        </section>
+
+        <!-- БЛОК АКТУАЛІЗАЦІЇ ОПОРНИХ ЗНАНЬ -->
+        <section id="intro" class="lecture-section">
+            <div class="card"
+                style="background: linear-gradient(to right, #f8fafc, #eff6ff); border-left: 5px solid #2563eb;">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.3">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    Пригадайте: зв'язок енергетики, металургії та машинобудування
+                </h3>
+                <div class="grid-2" style="margin-bottom: 0; margin-top: 8px;">
+                    <div class="sector-card" style="background: #ffffff;">
+                        <h4>1. Рудно-металургійна база машинобудування</h4>
+                        <p style="font-size: 13.8px;">Україна посідає <strong>1-ше місце в Європі</strong> за видобутком
+                            залізних руд (Криворізький, Кременчуцький, Білозерський басейни), володіє <strong>42%
+                                світових запасів марганцю</strong> (Нікопольський басейн) та значними покладами
+                            <strong>титану</strong> (Іршанське, Самотканське родовища — «крилатий метал» для
+                            авіабудування).</p>
+                    </div>
+                    <div class="sector-card" style="background: #ffffff;">
+                        <h4>2. Склад та роль енергетичної промисловості</h4>
+                        <p style="font-size: 13.8px;">Енергетика охоплює видобуток палива та електроенергетику (АЕС,
+                            ТЕС/ТЕЦ, ГЕС/ГАЕС, ВДЕ). Вона є базовою інфраструктурною галуззю, яка забезпечує роботу
+                            енергоємної металургії («Запоріжсталь», «АрселорМіттал Кривий Ріг», «Інтерпайп») і
+                            машинобудівних гігантів.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         РОЗДІЛ 1. ЕНЕРГЕТИКА УКРАЇНИ
+         ============================================================ -->
+        <section id="sec-1" class="lecture-section">
+            <div class="section-header">
+                <span class="section-num">1</span>
+                <h2>Сучасні тенденції та регіональні відмінності розвитку енергетики в Україні</h2>
+            </div>
+
+            <!-- KPI-показники енергетики -->
+            <div class="grid-4">
+                <div class="kpi-card">
+                    <div class="kpi-label">Виробництво е/е (2018 р.)</div>
+                    <div class="kpi-value">163,7 млрд кВт·год</div>
+                    <div class="kpi-desc">0,7% світового обсягу (<strong>27-ме місце</strong> у світі,
+                        <strong>8-ме</strong> в Європі)</div>
+                </div>
+                <div class="kpi-card indigo">
+                    <div class="kpi-label">Потужність 4 діючих АЕС</div>
+                    <div class="kpi-value">13,84 млн кВт</div>
+                    <div class="kpi-desc"><strong>15 енергоблоків</strong> — <strong>7-ме місце</strong> у світі за
+                        потужністю</div>
+                </div>
+                <div class="kpi-card gold">
+                    <div class="kpi-label">Частка АЕС у балансі</div>
+                    <div class="kpi-value">53% → 62,7%</div>
+                    <div class="kpi-desc">Зростання з 26% (1990) до понад 60% у 2025–2026 рр.</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-label">Частка ВДЕ (СЕС, ВЕС)</div>
+                    <div class="kpi-value">1,7% → ~11%</div>
+                    <div class="kpi-desc">Стрімкий ріст від 1,7% (2018) до ~11% генерації у 2025 р.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>1.1. Структурні зрушення в паливно-енергетичному балансі (1990–2026 рр.)</h3>
+                <p>За останні три десятиліття структура виробництва електроенергії в Україні докорінно змінилася. Якщо
+                    на початку 1990-х років понад <strong>70% електроенергії виробляли теплові електростанції
+                        (ТЕС)</strong>, то нині основою енергосистеми стала <strong>атомна генерація</strong>, а частка
+                    відновлюваних джерел енергії (ВДЕ) неухильно зростає.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип електростанцій</th>
+                                <th>1990 р.</th>
+                                <th>1995 р.</th>
+                                <th>2000 р.</th>
+                                <th>2010 р.</th>
+                                <th>2015 р.</th>
+                                <th>2018 р.</th>
+                                <th>2020 р. (Укренерго)</th>
+                                <th>2025–2026 рр. (НКРЕКП)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Атомні (АЕС)</strong></td>
+                                <td>26,0%</td>
+                                <td>36,5%</td>
+                                <td>45,0%</td>
+                                <td>46,0%</td>
+                                <td>53,7%</td>
+                                <td><strong>53,0%</strong></td>
+                                <td>51,2%</td>
+                                <td><strong>~58–62,7%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Теплові (ТЕС, ТЕЦ)</strong></td>
+                                <td><strong>70,3%</strong></td>
+                                <td>58,2%</td>
+                                <td>48,0%</td>
+                                <td>47,1%</td>
+                                <td>41,2%</td>
+                                <td><strong>37,8%</strong></td>
+                                <td>35,2%</td>
+                                <td>~25,0%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Гідравлічні (ГЕС, ГАЕС)</strong></td>
+                                <td>3,7%</td>
+                                <td>5,3%</td>
+                                <td>7,0%</td>
+                                <td>6,9%</td>
+                                <td>4,2%</td>
+                                <td><strong>7,5%</strong></td>
+                                <td>5,1%</td>
+                                <td>~5–7%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Відновлювані (ВЕС, СЕС та ін.)</strong></td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>незначне</td>
+                                <td>0,9%</td>
+                                <td><strong>1,7%</strong></td>
+                                <td>7,3% (+1,2% блок-ст.)</td>
+                                <td><strong>~11,0%</strong> (78% — СЕС)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="figure-box"><img src="img01.jpg" width="100%"></div>
+
+                <div class="callout callout-warning" style="margin-bottom: 0;">
+                    <div class="callout-title">Головні чинники зміни енергетичного балансу України</div>
+                    <ul class="styled-list" style="font-size: 14px;">
+                        <li><strong>Економічний чинник:</strong> стрімке зростання світових цін на імпортний природний
+                            газ і мазут зробило спалювання газу на ТЕС економічно нерентабельним.</li>
+                        <li><strong>Геополітичний та воєнний чинники:</strong> російська агресія з 2014 року та втрата
+                            контролю над антрацитовими шахтами Донбасу змусили переводити блоки ТЕС на газове вугілля та
+                            посилювати роль базової атомної генерації. Після масштабних атак на енергосистему в
+                            2022–2026 рр. стратегічним пріоритетом також став розвиток <strong>розподіленої
+                                генерації</strong> (газопоршневі та когенераційні установки, промислові й домашні СЕС із
+                            системами накопичення енергії).</li>
+                        <li><strong>Екологічний чинник та євроінтеграція:</strong> виконання зобов'язань щодо
+                            декарбонізації, синхронізація енергосистеми України з європейською мережею
+                            <strong>ENTSO-E</strong> та стимулювання «зеленої» енергетики.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ДІАГРАМА 1: ДИНАМІКА СТРУКТУРИ ГЕНЕРАЦІЇ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 1. Трансформація структури виробництва електроенергії в Україні
+                        (1990–2025 рр., %)</span>
+                    <span class="figure-caption">Перехід від домінування теплової генерації до атомної та відновлюваної
+                        енергетики</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Діаграма динаміки електроенергетики України">
+                    <rect x="0" y="0" width="920" height="265" rx="10" fill="#f8fafc" />
+
+                    <!-- Легенда зверху -->
+                    <rect x="135" y="14" width="14" height="14" rx="3" fill="#1d4ed8" />
+                    <text x="155" y="26" fill="#0f172a" font-size="12.5" font-weight="700">АЕС (атомні)</text>
+
+                    <rect x="295" y="14" width="14" height="14" rx="3" fill="#f97316" />
+                    <text x="315" y="26" fill="#0f172a" font-size="12.5" font-weight="700">ТЕС та ТЕЦ</text>
+
+                    <rect x="445" y="14" width="14" height="14" rx="3" fill="#0284c7" />
+                    <text x="465" y="26" fill="#0f172a" font-size="12.5" font-weight="700">ГЕС та ГАЕС</text>
+
+                    <rect x="595" y="14" width="14" height="14" rx="3" fill="#10b981" />
+                    <text x="615" y="26" fill="#0f172a" font-size="12.5" font-weight="700">ВДЕ (СЕС, ВЕС та ін.)</text>
+
+                    <!-- Сітка Y -->
+                    <line x1="75" y1="50" x2="880" y2="50" stroke="#e2e8f0" stroke-dasharray="4,4" />
+                    <text x="65" y="54" text-anchor="end" fill="#64748b" font-size="11">100%</text>
+                    <line x1="75" y1="92" x2="880" y2="92" stroke="#e2e8f0" stroke-dasharray="4,4" />
+                    <text x="65" y="96" text-anchor="end" fill="#64748b" font-size="11">75%</text>
+                    <line x1="75" y1="135" x2="880" y2="135" stroke="#e2e8f0" stroke-dasharray="4,4" />
+                    <text x="65" y="139" text-anchor="end" fill="#64748b" font-size="11">50%</text>
+                    <line x1="75" y1="178" x2="880" y2="178" stroke="#e2e8f0" stroke-dasharray="4,4" />
+                    <text x="65" y="182" text-anchor="end" fill="#64748b" font-size="11">25%</text>
+                    <line x1="75" y1="220" x2="880" y2="220" stroke="#94a3b8" stroke-width="1.5" />
+                    <text x="65" y="224" text-anchor="end" fill="#64748b" font-size="11">0%</text>
+
+                    <!-- Висота 100% = 170px (від y=50 до y=220). 1% = 1.7px -->
+                    <!-- 1990: АЕС 26% (44.2px), ТЕС 70.3% (119.5px), ГЕС 3.7% (6.3px) -->
+                    <g transform="translate(120, 0)">
+                        <rect x="0" y="50" width="76" height="6.3" fill="#0284c7" />
+                        <rect x="0" y="56.3" width="76" height="119.5" fill="#f97316" />
+                        <text x="38" y="120" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">70,3%</text>
+                        <rect x="0" y="175.8" width="76" height="44.2" fill="#1d4ed8" />
+                        <text x="38" y="202" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">26,0%</text>
+                        <text x="38" y="242" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="13">1990
+                            р.</text>
+                    </g>
+
+                    <!-- 2000: АЕС 45% (76.5px), ТЕС 48% (81.6px), ГЕС 7% (11.9px) -->
+                    <g transform="translate(275, 0)">
+                        <rect x="0" y="50" width="76" height="11.9" fill="#0284c7" />
+                        <rect x="0" y="61.9" width="76" height="81.6" fill="#f97316" />
+                        <text x="38" y="107" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">48,0%</text>
+                        <rect x="0" y="143.5" width="76" height="76.5" fill="#1d4ed8" />
+                        <text x="38" y="186" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">45,0%</text>
+                        <text x="38" y="242" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="13">2000
+                            р.</text>
+                    </g>
+
+                    <!-- 2010: АЕС 46% (78.2px), ТЕС 47.1% (80.1px), ГЕС 6.9% (11.7px) -->
+                    <g transform="translate(430, 0)">
+                        <rect x="0" y="50" width="76" height="11.7" fill="#0284c7" />
+                        <rect x="0" y="61.7" width="76" height="80.1" fill="#f97316" />
+                        <text x="38" y="106" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">47,1%</text>
+                        <rect x="0" y="141.8" width="76" height="78.2" fill="#1d4ed8" />
+                        <text x="38" y="185" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">46,0%</text>
+                        <text x="38" y="242" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="13">2010
+                            р.</text>
+                    </g>
+
+                    <!-- 2018: АЕС 53% (90.1px), ТЕС 37.8% (64.3px), ГЕС 7.5% (12.7px), ВДЕ 1.7% (2.9px) -->
+                    <g transform="translate(585, 0)">
+                        <rect x="0" y="50" width="76" height="2.9" fill="#10b981" />
+                        <rect x="0" y="52.9" width="76" height="12.7" fill="#0284c7" />
+                        <rect x="0" y="65.6" width="76" height="64.3" fill="#f97316" />
+                        <text x="38" y="102" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">37,8%</text>
+                        <rect x="0" y="129.9" width="76" height="90.1" fill="#1d4ed8" />
+                        <text x="38" y="179" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">53,0%</text>
+                        <text x="38" y="242" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="13">2018
+                            р.</text>
+                    </g>
+
+                    <!-- 2025: АЕС 58% (98.6px), ТЕС 25% (42.5px), ГЕС 6% (10.2px), ВДЕ 11% (18.7px) -->
+                    <g transform="translate(740, 0)">
+                        <rect x="0" y="50" width="76" height="18.7" fill="#10b981" />
+                        <text x="38" y="63" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="10.5">11%</text>
+                        <rect x="0" y="68.7" width="76" height="10.2" fill="#0284c7" />
+                        <rect x="0" y="78.9" width="76" height="42.5" fill="#f97316" />
+                        <text x="38" y="104" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="11.5">25,0%</text>
+                        <rect x="0" y="121.4" width="76" height="98.6" fill="#1d4ed8" />
+                        <text x="38" y="175" text-anchor="middle" fill="#ffffff" font-weight="800"
+                            font-size="12">58–62%</text>
+                        <text x="38" y="242" text-anchor="middle" fill="#1d4ed8" font-weight="800"
+                            font-size="13">2025–26 рр.</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="card">
+                <h3>1.2. Регіональні відмінності та чинники розміщення електростанцій</h3>
+                <p>Розміщення генеруючих потужностей в Україні має виразну регіональну спеціалізацію, зумовлену дією
+                    <strong>паливного, водного, споживчого, природно-ресурсного та екологічного чинників</strong>:</p>
+
+                <div class="grid-2" style="margin-top: 10px;">
+                    <div class="sector-card" style="border-left: 4px solid #1d4ed8;">
+                        <h4>Атомна енергетика (АТ «НАЕК «Енергоатом») <span class="tag">Водний + споживчий
+                                чинники</span></h4>
+                        <p style="font-size: 13.8px;">АЕС не прив'язані до родовищ палива (урановий концентрат легко
+                            транспортувати), проте потребують величезних об'ємів води для охолодження реакторів і
+                            розміщуються в енергодефіцитних або промислових регіонах із дотриманням санітарних зон.
+                            <strong>Чорнобильська АЕС</strong> остаточно зупинена 15 грудня 2000 р.</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #f97316;">
+                        <h4>Теплова енергетика (ТЕС та ТЕЦ) <span class="tag gold">Споживчий + паливний +
+                                екологічний</span></h4>
+                        <p style="font-size: 13.8px;">Сконцентрована у двох найбільших промислових «кущах»:
+                            <strong>Донбас</strong> (Вуглегірська, Слов'янська, Курахівська, Старобешівська, Зуївська,
+                            Луганська) та <strong>Придніпров'я</strong> (Запорізька, Криворізька, Придніпровська).
+                            Потужні ТЕС також збудовані біля мегаполісів: <strong>Трипільська</strong> (Київщина),
+                            <strong>Зміївська</strong> (Харківщина), <strong>Ладижинська</strong> (Вінниччина),
+                            <strong>Бурштинська</strong> і <strong>Добротвірська</strong> (Захід). Обов'язкове
+                            врахування <em>рози вітрів</em>!</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #0284c7;">
+                        <h4>Гідроенергетика (ГЕС та ГАЕС) <span class="tag">Природний чинник</span></h4>
+                        <p style="font-size: 13.8px;">Жорстко прив'язана до гідропотенціалу великих річок. Виконує роль
+                            маневрового резерву для покриття ранкових і вечірніх піків споживання. Головні об'єкти:
+                            <strong>Дніпровський каскад із 6 ГЕС</strong> (Київська, Канівська, Кременчуцька,
+                            Середньодніпровська, ДніпроГЕС у Запоріжжі, Каховська), <strong>Дністровська ГЕС</strong> та
+                            гідроакумулюючі станції — <strong>Київська, Дністровська та Ташлицька ГАЕС</strong>.</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #059669;">
+                        <h4>Відновлювана та геотермальна енергетика <span class="tag green">Кліматичний та
+                                геотермальний</span></h4>
+                        <p style="font-size: 13.8px;"><strong>СЕС</strong> зосереджені на Півдні (Одеська, Миколаївська,
+                            Херсонська обл., АР Крим) на малопридатних для ріллі землях. <strong>ВЕС</strong> працюють у
+                            Приазов'ї (<em>Ботієвська ВЕС</em>), Причорномор'ї та активно розвиваються у західних
+                            областях (перспективний регіон — <strong>Українські Карпати</strong>). На Закарпатті діє
+                            перша дослідна <strong>геотермальна станція (ГеоЕС)</strong> біля Ужгорода для обігріву
+                            теплиць і ферм.</p>
+                    </div>
+                </div>
+
+                <h4>Характеристика чотирьох діючих атомних електростанцій України</h4>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Назва АЕС</th>
+                                <th>Кількість енергоблоків</th>
+                                <th>Роки будівництва</th>
+                                <th>Місце розташування та водний об'єкт</th>
+                                <th>Встановлена потужність</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Запорізька АЕС (ЗАЕС)</strong></td>
+                                <td>6 (ВВЕР-1000)</td>
+                                <td>1980–1986</td>
+                                <td>м. Енергодар (Запорізька обл.), р. Дніпро</td>
+                                <td><strong>6 000 МВт</strong> (№1 у Європі, №3 у світі)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Південноукраїнська АЕС (ПАЕС)</strong></td>
+                                <td>3 (ВВЕР-1000)</td>
+                                <td>1977–1987</td>
+                                <td>м. Південноукраїнськ (Миколаївська обл.), р. Південний Буг</td>
+                                <td><strong>3 000 МВт</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Рівненська АЕС (РАЕС)</strong></td>
+                                <td>4 (2×ВВЕР-440, 2×ВВЕР-1000)</td>
+                                <td>1973–1986</td>
+                                <td>м. Вараш (Рівненська обл.), р. Стир</td>
+                                <td><strong>2 835 МВт</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Хмельницька АЕС (ХАЕС)</strong></td>
+                                <td>2 (ВВЕР-1000)</td>
+                                <td>1981–1987</td>
+                                <td>м. Нетішин (Хмельницька обл.), р. Горинь</td>
+                                <td><strong>2 000 МВт</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ДІАГРАМА 2: ПОТУЖНОСТІ АЕС ТА СТРУКТУРА СПОЖИВАННЯ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 2. Встановлена потужність АЕС України (МВт) та порівняння структури
+                        споживання електроенергії</span>
+                    <span class="figure-caption">Енергетичний профіль України за даними ДП «Енергоатом» та НЕК
+                        «Укренерго»</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 230" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Потужність АЕС та структура споживання">
+                    <rect x="0" y="0" width="920" height="230" rx="10" fill="#f8fafc" />
+
+                    <!-- Лівий блок: Потужність АЕС -->
+                    <rect x="18" y="16" width="465" height="198" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="36" y="42" fill="#0f172a" font-weight="700" font-size="14">Встановлена потужність діючих
+                        АЕС (всього 13 835 МВт)</text>
+
+                    <!-- ЗАЕС -->
+                    <text x="36" y="76" fill="#334155" font-weight="700" font-size="12.5">Запорізька (6 блоків)</text>
+                    <rect x="195" y="60" width="210" height="20" rx="5" fill="#e2e8f0" />
+                    <rect x="195" y="60" width="210" height="20" rx="5" fill="#1d4ed8" />
+                    <text x="412" y="75" fill="#1e40af" font-weight="800" font-size="12.5">6 000 МВт</text>
+
+                    <!-- ПАЕС -->
+                    <text x="36" y="110" fill="#334155" font-weight="700" font-size="12.5">Південноукраїнська (3)</text>
+                    <rect x="195" y="94" width="210" height="20" rx="5" fill="#e2e8f0" />
+                    <rect x="195" y="94" width="105" height="20" rx="5" fill="#2563eb" />
+                    <text x="308" y="109" fill="#1d4ed8" font-weight="800" font-size="12.5">3 000 МВт</text>
+
+                    <!-- РАЕС -->
+                    <text x="36" y="144" fill="#334155" font-weight="700" font-size="12.5">Рівненська (4 блоки)</text>
+                    <rect x="195" y="128" width="210" height="20" rx="5" fill="#e2e8f0" />
+                    <rect x="195" y="128" width="99" height="20" rx="5" fill="#3b82f6" />
+                    <text x="302" y="143" fill="#2563eb" font-weight="800" font-size="12.5">2 835 МВт</text>
+
+                    <!-- ХАЕС -->
+                    <text x="36" y="178" fill="#334155" font-weight="700" font-size="12.5">Хмельницька (2 блоки)</text>
+                    <rect x="195" y="162" width="210" height="20" rx="5" fill="#e2e8f0" />
+                    <rect x="195" y="162" width="70" height="20" rx="5" fill="#60a5fa" />
+                    <text x="273" y="177" fill="#1d4ed8" font-weight="800" font-size="12.5">2 000 МВт</text>
+
+                    <!-- Правий блок: Структура споживання -->
+                    <rect x="500" y="16" width="402" height="198" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="518" y="42" fill="#0f172a" font-weight="700" font-size="14">Споживання електроенергії
+                        (Укренерго, 2020 р.)</text>
+
+                    <!-- Стек-бар споживання -->
+                    <rect x="518" y="60" width="366" height="30" rx="6" fill="#e2e8f0" />
+                    <rect x="518" y="60" width="121" height="30" rx="6" fill="#1e40af" />
+                    <text x="578" y="79" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11.5">Пром.
+                        33%</text>
+
+                    <rect x="639" y="60" width="121" height="30" fill="#d97706" />
+                    <text x="699" y="79" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11.5">Насел.
+                        33%</text>
+
+                    <rect x="760" y="60" width="15" height="30" fill="#059669" />
+                    <rect x="775" y="60" width="109" height="30" rx="6" fill="#64748b" />
+                    <text x="829" y="79" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11.5">Інше
+                        30%</text>
+
+                    <text x="518" y="114" fill="#334155" font-size="12">• <strong>Промисловість (33,0%):</strong> чорна
+                        та кольорова металургія, хімія</text>
+                    <text x="518" y="134" fill="#334155" font-size="12">• <strong>Населення та комунальні послуги
+                            (33,0%):</strong> ~160 кВт·год/міс на сім'ю</text>
+                    <text x="518" y="154" fill="#334155" font-size="12">• <strong>Транспорт (4,0%):</strong> із них 90%
+                        припадає на залізничний транспорт</text>
+                    <text x="518" y="174" fill="#334155" font-size="12">• <strong>Інше (30,0%):</strong> АПК,
+                        будівництво, 11% втрати в мережах, 8% власні</text>
+                    <text x="528" y="191" fill="#334155" font-size="12">потреби електростанцій</text>
+                </svg>
+            </div>
+
+            <!-- ДІАГРАМА 3: РЕГІОНАЛЬНА КАРТА ЕНЕРГЕТИКИ УКРАЇНИ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 3. Схематична карта регіональних відмінностей енергетики
+                        України</span>
+                    <span class="figure-caption">Просторове розміщення АЕС, вузлів ТЕС, каскадів ГЕС/ГАЕС, зон СЕС, ВЕС
+                        та ГеоЕС</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 315" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Карта енергетики України">
+                    <rect x="0" y="0" width="920" height="315" rx="10" fill="#f8fafc" />
+
+                    <!-- Контур України -->
+                    <path
+                        d="M125,75 L235,52 L360,45 L470,32 L580,55 L700,88 L770,135 L740,195 L640,235 L550,250 L500,282 L435,275 L405,235 L320,245 L275,210 L180,205 L100,165 L85,115 Z"
+                        fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5" />
+
+                    <!-- Річки Дніпро та Дністер -->
+                    <path d="M400,46 Q420,105 465,138 T540,195 T475,252" fill="none" stroke="#2563eb"
+                        stroke-width="3" />
+                    <path d="M165,145 Q235,172 305,218" fill="none" stroke="#0284c7" stroke-width="2.2"
+                        stroke-dasharray="4,2" />
+
+                    <!-- АЕС (сині трикутники) -->
+                    <polygon points="225,72 234,88 216,88" fill="#1d4ed8" />
+                    <text x="150" y="65" fill="#1e40af" font-weight="700" font-size="10.5">РАЕС (Вараш)</text>
+
+                    <polygon points="245,102 254,118 236,118" fill="#1d4ed8" />
+                    <text x="148" y="114" fill="#1e40af" font-weight="700" font-size="10.5">ХАЕС (Нетішин)</text>
+
+                    <polygon points="415,192 424,208 406,208" fill="#1d4ed8" />
+                    <text x="315" y="196" fill="#1e40af" font-weight="700" font-size="10.5">ПАЕС (Південноукр.)</text>
+
+                    <polygon points="535,205 544,221 526,221" fill="#1d4ed8" />
+                    <text x="550" y="218" fill="#1e40af" font-weight="800" font-size="11">ЗАЕС (6000 МВт)</text>
+
+                    <!-- Вузли ТЕС (помаранчеві кола) -->
+                    <circle cx="675" cy="148" r="11" fill="#f97316" opacity="0.85" />
+                    <rect x="692" y="112" width="210" height="44" rx="6" fill="#ffffff" stroke="#f97316"
+                        stroke-width="1.5" />
+                    <text x="700" y="129" fill="#c2410c" font-weight="700" font-size="11">Кущ ТЕС Донбасу</text>
+                    <text x="700" y="145" fill="#334155" font-size="10">Вуглегірська, Слов'янська, Курахівська</text>
+
+                    <circle cx="520" cy="168" r="10" fill="#f97316" opacity="0.85" />
+                    <text x="536" y="172" fill="#c2410c" font-weight="700" font-size="10.5">Кущ ТЕС Придніпров'я</text>
+
+                    <circle cx="395" cy="95" r="7" fill="#f97316" />
+                    <text x="408" y="92" fill="#c2410c" font-weight="700" font-size="10">Трипільська ТЕС</text>
+
+                    <circle cx="170" cy="148" r="7" fill="#f97316" />
+                    <text x="182" y="146" fill="#c2410c" font-weight="700" font-size="10">Бурштинська ТЕС</text>
+
+                    <!-- ГеоЕС Закарпаття -->
+                    <circle cx="108" cy="155" r="7" fill="#be185d" />
+                    <rect x="16" y="175" width="175" height="38" rx="6" fill="#ffffff" stroke="#be185d"
+                        stroke-width="1.3" />
+                    <text x="24" y="191" fill="#9d174d" font-weight="700" font-size="10.5">Закарпаття (Ужгород)</text>
+                    <text x="24" y="205" fill="#334155" font-size="9.8">Дослідна геотермальна ГеоЕС</text>
+
+                    <!-- Зони ВДЕ: СЕС та ВЕС -->
+                    <rect x="330" y="246" width="230" height="44" rx="6" fill="#ecfdf5" stroke="#059669"
+                        stroke-width="1.5" />
+                    <text x="340" y="263" fill="#065f46" font-weight="700" font-size="11">Південний пояс ВДЕ (Одещина,
+                        Крим)</text>
+                    <text x="340" y="279" fill="#334155" font-size="10">Найбільші СЕС та Ботієвська ВЕС</text>
+
+                    <!-- Легенда -->
+                    <rect x="615" y="242" width="285" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+                    <polygon points="632,253 638,263 626,263" fill="#1d4ed8" />
+                    <text x="646" y="262" fill="#334155" font-size="10.5">Діючі АЕС (4 станції)</text>
+                    <circle cx="632" cy="276" r="5" fill="#f97316" />
+                    <text x="646" y="280" fill="#334155" font-size="10.5">Найбільші ТЕС та теплові вузли</text>
+                    <line x1="624" y1="291" x2="640" y2="291" stroke="#2563eb" stroke-width="3" />
+                    <text x="646" y="294" fill="#334155" font-size="10.5">Каскади ГЕС та ГАЕС (Дніпро, Дністер)</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         РОЗДІЛ 2. АВІАРАКЕТНИЙ КОМПЛЕКС УКРАЇНИ
+         ============================================================ -->
+        <section id="sec-2" class="lecture-section">
+            <div class="section-header">
+                <span class="section-num">2</span>
+                <h2>Замкнутий технологічний цикл розроблення і виробництва літаків, експорт та імпорт авіаракетної
+                    техніки</h2>
+            </div>
+
+            <div class="card">
+                <h3>2.1. Унікальність замкнутого циклу авіабудування України</h3>
+                <p>За рівнем розвитку авіаційної та ракетно-космічної індустрії Україна входить до <strong>елітної групи
+                        з 7–8 держав світу</strong>, які володіють <strong>замкнутим технологічним циклом</strong>: від
+                    фундаментальних наукових досліджень, проєктування планера й двигунів до серійного складання, льотних
+                    випробувань та сервісного обслуговування літальних апаратів.</p>
+
+                <div class="grid-3" style="margin-top: 12px;">
+                    <div class="sector-card" style="border-top: 3px solid #1d4ed8;">
+                        <h4>ДП «Антонов» (Київ) <span class="tag">Центр авіабудування</span></h4>
+                        <p style="font-size: 13.8px;">Головний розробник і виробник вантажних, регіональних пасажирських
+                            та спеціальних літаків. Світову славу принесли важкі транспортні гіганти: серійний
+                            <strong>АН-124 «Руслан»</strong> (вантажопідйомність <strong>150 т</strong>) та унікальний
+                            найбільший у світі літак <strong>АН-225 «Мрія»</strong> (<strong>250 т</strong>), а також
+                            регіональні літаки <strong>Ан-140, Ан-148, Ан-158, Ан-178</strong>. Окрім Києва, потужним
+                            центром авіабудування є <strong>Харків</strong> (ХАЗ).</p>
+                    </div>
+                    <div class="sector-card" style="border-top: 3px solid #d97706;">
+                        <h4>АТ «Мотор Січ» (Запоріжжя) <span class="tag gold">Двигунобудування</span></h4>
+                        <p style="font-size: 13.8px;">Одне з провідних підприємств світу з виробництва, випробування,
+                            супроводу в експлуатації та ремонту авіаційних турбореактивних, турбогвинтових і вертолітних
+                            двигунів (у кооперації з запорізьким КБ <em>«Івченко-Прогрес»</em>). Саме наявність власного
+                            двигунобудування <strong>замикає технологічний цикл</strong> українського авіабудування.</p>
+                    </div>
+                    <div class="sector-card" style="border-top: 3px solid #4338ca;">
+                        <h4>«Південмаш» та КБ «Південне» (Дніпро) <span class="tag indigo">Космос + шасі літаків</span>
+                        </h4>
+                        <p style="font-size: 13.8px;"><strong>ДП «КБ «Південне» ім. М. Янгеля»</strong> та
+                            <strong>Південний машинобудівний завод («Південмаш»)</strong> у системі Державного
+                            космічного агентства України створюють ракети-носії (<strong>«Зеніт»</strong>,
+                            <strong>«Циклон»</strong>, <strong>«Дніпро»</strong>, <strong>«Маяк»</strong>,
+                            <strong>«Антарес»</strong>) та супутники. У межах внутрішньої кооперації «Південмаш» також
+                            виготовляв <strong>шасі для літаків Ан-140 та Ан-148</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-example" style="margin-bottom: 0;">
+                    <div class="callout-title">Приклади міжнародних космічних та конверсійних проєктів КБ «Південне» і
+                        «Південмашу»</div>
+                    <ul class="styled-list" style="font-size: 14px;">
+                        <li><strong>Міжнародна програма «Морський старт» (Sea Launch):</strong> здійснено десятки
+                            успішних запусків українсько-російської ракети-носія <strong>«Зеніт-3SL»</strong> (виведення
+                            на орбіту корисного вантажу масою до <strong>12 т</strong>) із плавучої морської платформи в
+                            Тихому океані із закордонними комерційними супутниками.</li>
+                        <li><strong>Співпраця зі США та ЄС:</strong> виготовлення основної конструкції першого ступеня
+                            американської ракети-носія <strong>«Антарес» (Antares)</strong> для доставки вантажів на МКС
+                            та маршових двигунів для європейської ракети легкого класу <strong>Vega</strong>.</li>
+                        <li><strong>Інноваційні космічні розробки:</strong> система антиастероїдного захисту Землі,
+                            космічна сонячна електростанція <em>«Сонячний ключ»</em>, проєкт туристичного космічного
+                            апарата, супутники дистанційного зондування Землі.</li>
+                        <li><strong>Диверсифікація виробництва (цивільна продукція):</strong> через скорочення
+                            держзамовлень у 1990–2000-х рр. «Південмаш» освоїв випуск тракторів <strong>«ЮМЗ»</strong>
+                            (експорт до 11 країн), великих сівалок, ґрунтообробних машин (за ліцензією німецької фірми
+                            <em>Dutzi</em>), тролейбусів розробки КБ «Південне», трамваїв (за документацією ТОВ
+                            <em>«Татра-Юг»</em>), вітрових турбін (за ліцензією <em>Windpower</em>) та ліній харчової
+                            промисловості.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ДІАГРАМА 4: ЗАМКНУТИЙ ТЕХНОЛОГІЧНИЙ ЦИКЛ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 4. Замкнутий технологічний цикл авіаракетної індустрії України та
+                        напрями зовнішньої торгівлі</span>
+                    <span class="figure-caption">Міжгалузева кооперація Києва, Запоріжжя, Дніпра та Харкова</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 250" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Схема замкнутого технологічного циклу літакобудування">
+                    <defs>
+                        <marker id="arrDark" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#1d4ed8" />
+                        </marker>
+                    </defs>
+                    <rect x="0" y="0" width="920" height="250" rx="10" fill="#f8fafc" />
+
+                    <!-- Етап 1 -->
+                    <rect x="18" y="24" width="195" height="122" rx="10" fill="#eef2ff" stroke="#4338ca"
+                        stroke-width="2" />
+                    <text x="115" y="46" text-anchor="middle" fill="#3730a3" font-weight="800" font-size="12.5">1. НАУКА
+                        ТА КБ</text>
+                    <text x="115" y="66" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="12">КБ
+                        «Антонов» (Київ)</text>
+                    <text x="115" y="83" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="12">КБ
+                        «Південне» (Дніпро)</text>
+                    <text x="115" y="102" text-anchor="middle" fill="#334155" font-size="11">Аеродинаміка,
+                        проєктування</text>
+                    <text x="115" y="117" text-anchor="middle" fill="#334155" font-size="11">літаків, ракет і
+                        супутників</text>
+                    <text x="115" y="134" text-anchor="middle" fill="#4338ca" font-weight="700"
+                        font-size="10.5">«Івченко-Прогрес», КБ «Луч»</text>
+
+                    <line x1="215" y1="85" x2="242" y2="85" stroke="#1d4ed8" stroke-width="2.5"
+                        marker-end="url(#arrDark)" />
+
+                    <!-- Етап 2 -->
+                    <rect x="246" y="24" width="205" height="122" rx="10" fill="#fffbeb" stroke="#d97706"
+                        stroke-width="2" />
+                    <text x="348" y="46" text-anchor="middle" fill="#92400e" font-weight="800" font-size="12.5">2.
+                        ДВИГУНИ ТА АГРЕГАТИ</text>
+                    <text x="348" y="66" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="12">АТ «Мотор
+                        Січ» (Запоріжжя)</text>
+                    <text x="348" y="83" text-anchor="middle" fill="#334155" font-size="11">Турбореактивні
+                        двигуни</text>
+                    <text x="348" y="102" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">«Південмаш» (Дніпро)</text>
+                    <text x="348" y="118" text-anchor="middle" fill="#334155" font-size="11">Шасі для Ан-140,
+                        Ан-148</text>
+                    <text x="348" y="134" text-anchor="middle" fill="#b45309" font-weight="700"
+                        font-size="10.5">Титанові сплави (Запоріжжя)</text>
+
+                    <line x1="453" y1="85" x2="480" y2="85" stroke="#1d4ed8" stroke-width="2.5"
+                        marker-end="url(#arrDark)" />
+
+                    <!-- Етап 3 -->
+                    <rect x="484" y="24" width="200" height="122" rx="10" fill="#eff6ff" stroke="#1d4ed8"
+                        stroke-width="2" />
+                    <text x="584" y="46" text-anchor="middle" fill="#1e40af" font-weight="800" font-size="12.5">3.
+                        ФІНАЛЬНЕ СКЛАДАННЯ</text>
+                    <text x="584" y="66" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="12">Київ,
+                        Харків, Дніпро</text>
+                    <text x="584" y="85" text-anchor="middle" fill="#334155" font-size="11">• АН-124 «Руслан» (150
+                        т)</text>
+                    <text x="584" y="101" text-anchor="middle" fill="#334155" font-size="11">• АН-225 «Мрія» (250
+                        т)</text>
+                    <text x="584" y="117" text-anchor="middle" fill="#334155" font-size="11">• Ракети «Зеніт»,
+                        «Циклон»</text>
+                    <text x="584" y="134" text-anchor="middle" fill="#1d4ed8" font-weight="700"
+                        font-size="10.5">Комплекси «Нептун», «Вільха»</text>
+
+                    <line x1="686" y1="85" x2="713" y2="85" stroke="#1d4ed8" stroke-width="2.5"
+                        marker-end="url(#arrDark)" />
+
+                    <!-- Етап 4 -->
+                    <rect x="717" y="24" width="185" height="122" rx="10" fill="#ecfdf5" stroke="#059669"
+                        stroke-width="2" />
+                    <text x="809" y="46" text-anchor="middle" fill="#065f46" font-weight="800" font-size="12.5">4.
+                        СВІТОВИЙ РИНОК</text>
+                    <text x="809" y="66" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">Експорт
+                        високотехнологічної</text>
+                    <text x="809" y="81" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="11.5">продукції та послуг:</text>
+                    <text x="809" y="100" text-anchor="middle" fill="#334155" font-size="10.8">• Надважкі
+                        авіаперевезення</text>
+                    <text x="809" y="116" text-anchor="middle" fill="#334155" font-size="10.8">• Авіадвигуни та
+                        ракетоносії</text>
+                    <text x="809" y="132" text-anchor="middle" fill="#047857" font-weight="700"
+                        font-size="10.5">Програми Sea Launch, Antares</text>
+
+                    <!-- Нижня панель: Експорт vs Імпорт -->
+                    <rect x="18" y="164" width="433" height="70" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+                    <text x="32" y="185" fill="#065f46" font-weight="800" font-size="12.5">ЕКСПОРТ УКРАЇНИ (авіаракетна
+                        галузь):</text>
+                    <text x="32" y="203" fill="#334155" font-size="11.5">Транспортні літаки та послуги перевезення
+                        негабаритних вантажів,</text>
+                    <text x="32" y="219" fill="#334155" font-size="11.5">авіадвигуни, ступені ракет-носіїв («Антарес»,
+                        «Вега»), високоточні ракети.</text>
+
+                    <rect x="469" y="164" width="433" height="70" rx="8" fill="#fff1f2" stroke="#fecdd3" />
+                    <text x="483" y="185" fill="#9f1239" font-weight="800" font-size="12.5">ІМПОРТ УКРАЇНИ (авіаракетна
+                        галузь):</text>
+                    <text x="483" y="203" fill="#334155" font-size="11.5">Цивільні магістральні літаки (Boeing, Airbus),
+                        сучасна західна авіоніка,</text>
+                    <text x="483" y="219" fill="#334155" font-size="11.5">бортова електроніка й навігаційні системи
+                        (заміщення деталей з РФ після 2014 р.).</text>
+                </svg>
+            </div>
+
+            <div class="card">
+                <h3>2.2. Оборонне ракетобудування та Ракетна програма України</h3>
+                <p>Історично КБ «Південне» та «Південмаш» створювали стратегічні бойові ракетні комплекси (<strong>Р-12,
+                        Р-14, Р-16, РТ-20П, Р-36</strong>). Після початку російської агресії в Україні було розгорнуто
+                    державну <strong>Ракетну програму України</strong>, спрямовану на відновлення та модернізацію
+                    ракетного щита держави:</p>
+                <div class="grid-2" style="margin-bottom: 0; margin-top: 8px;">
+                    <div class="sector-card">
+                        <h4>КБ «Південне» (м. Дніпро) <span class="tag indigo">Оперативно-тактичні та крилаті
+                                системи</span></h4>
+                        <p style="font-size: 13.8px;">Розробка нових ракетних комплексів із крилатими ракетами
+                            <strong>«Коршун»</strong>, оперативно-тактичних ракетних комплексів, а також перспективних
+                            гіперзвукових і протиповітряних систем.</p>
+                    </div>
+                    <div class="sector-card">
+                        <h4>ДП «ДержККБ «Луч» (м. Київ) <span class="tag red">Високоточне ракетне озброєння</span></h4>
+                        <p style="font-size: 13.8px;">Створення високоточної коригованої реактивної системи залпового
+                            вогню <strong>«Вільха»</strong>, протикорабельного крилатого ракетного комплексу
+                            <strong>«Нептун»</strong> та протитанкових комплексів («Стугна-П», «Корсар»).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         РОЗДІЛ 3. АВТОМОБІЛЕБУДУВАННЯ УКРАЇНИ
+         ============================================================ -->
+        <section id="sec-3" class="lecture-section">
+            <div class="section-header">
+                <span class="section-num">3</span>
+                <h2>Виробництво автомобілів: тенденції розвитку та міжнародне кооперування</h2>
+            </div>
+
+            <div class="card">
+                <h3>3.1. Структурна трансформація галузі та перехід до міжнародної кооперації</h3>
+                <p>За останні роки через економічні кризи та нездатність конкурувати з масовим імпортом нових і вживаних
+                    іномарок українське автомобілебудування докорінно змінило як характер своєї діяльності (від повного
+                    циклу до <strong>великовузлового складання — SKD</strong>), так і територіальне розміщення.</p>
+
+                <div class="grid-2" style="margin-top: 12px;">
+                    <div class="sector-card" style="border-left: 4px solid #64748b;">
+                        <h4>Запорізький (ЗАЗ) та Кременчуцький (КрАЗ) заводи <span class="tag">SKD-складання</span></h4>
+                        <p style="font-size: 13.8px;">Припинили випуск власних базових моделей легкових автомобілів. У
+                            межах міжнародного кооперування перейшли до <strong>великовузлового складання легкових
+                                автомобілів, кросоверів та позашляховиків</strong> провідних брендів <strong>Німеччини,
+                                Республіки Кореї та США</strong> (зокрема Renault, Kia, Lada/ін. моделей та
+                            спеціалізованих вантажівок).</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #1d4ed8;">
+                        <h4>Корпорація «Богдан» (Черкаси та Луцьк) <span class="tag">Лідер ринку автобусів</span></h4>
+                        <p style="font-size: 13.8px;">Найбільший автовиробник України (проектна потужність —
+                            <strong>120–150 тис. легкових і 15 тис. вантажних авто на рік</strong>) із розгалуженою
+                            сервісною мережею. У 2005 р. приєднала потужності <strong>Луцького автозаводу</strong>: нині
+                            там випускають автобуси, мікроавтобуси, тролейбуси, електробуси та здійснюють великовузлове
+                            складання корейських легкових авто.</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #059669;">
+                        <h4>Корпорація «Електрон» (м. Львів) <span class="tag green">Екологічний транспорт</span></h4>
+                        <p style="font-size: 13.8px;">Флагман екологічного міського транспорту нового покоління: серійно
+                            випускає <strong>електробус «Електрон»</strong> (запас ходу без підзарядки акумуляторів —
+                            <strong>до 300 км</strong>), низькопідлогові трамваї, тролейбуси, а також
+                            багатофункціональні спеціальні автомобілі для комунального господарства й екстреної медичної
+                            допомоги.</p>
+                    </div>
+                    <div class="sector-card" style="border-left: 4px solid #d97706;">
+                        <h4>Заводи в Києві та Дніпрі <span class="tag gold">Міський електротранспорт</span></h4>
+                        <p style="font-size: 13.8px;">Відродження вітчизняного виробництва сучасних <strong>тролейбусів
+                                та трамвайних вагонів</strong> (зокрема «Татра-Юг» у Дніпрі / Одесі, Київський завод
+                            електротранспорту), що забезпечують оновлення муніципального парку міст України та
+                            постачання на експорт.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-indigo" style="margin-bottom: 0;">
+                    <div class="callout-title">Приклад поглиблення міжнародної кооперації: західноукраїнський кластер
+                        автокомпонентів</div>
+                    <p style="font-size: 14px;">Попри скорочення фінального складання легкових автомобілів, Україна
+                        стала важливим постачальником комплектуючих для автозаводів ЄС. У <strong>Львівській,
+                            Закарпатській, Волинській та Івано-Франківській областях</strong> працюють десятки
+                        підприємств із іноземними інвестиціями (<em>Leoni, Fujikura, Kromberg &amp; Schubert, Bader,
+                            Yazaki</em>), які виготовляють кабельні мережі, бортову електроніку та шкіряні салони для
+                        <strong>Volkswagen, BMW, Audi, Porsche, Škoda та Mercedes-Benz</strong>.</p>
+                </div>
+            </div>
+
+            <!-- ДІАГРАМА 5: ДИНАМІКА АВТОПРОМУ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 5. Динаміка виробництва автомобілів в Україні (2007–2017 рр.,
+                        одиниць)</span>
+                    <span class="figure-caption">Ілюстрація структурного стиснення власного виробництва та переходу до
+                        SKD-кооперації</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 235" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Динаміка виробництва автомобілів в Україні">
+                    <rect x="0" y="0" width="920" height="235" rx="10" fill="#f8fafc" />
+
+                    <!-- Ліва частина: Графік стовпчиків -->
+                    <rect x="18" y="16" width="535" height="202" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="36" y="42" fill="#0f172a" font-weight="700" font-size="14">Випуск автотранспортних засобів
+                        в Україні (од.)</text>
+
+                    <line x1="45" y1="185" x2="525" y2="185" stroke="#94a3b8" stroke-width="1.5" />
+
+                    <!-- 2007: 400 000 (висота 120px) -->
+                    <rect x="65" y="65" width="56" height="120" rx="5" fill="#1d4ed8" />
+                    <text x="93" y="58" text-anchor="middle" fill="#1e40af" font-weight="800" font-size="12">400
+                        000</text>
+                    <text x="93" y="204" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">2007</text>
+
+                    <!-- 2011: 104 654 (висота 38px) -->
+                    <rect x="162" y="147" width="56" height="38" rx="5" fill="#3b82f6" />
+                    <text x="190" y="140" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="11.5">104
+                        654</text>
+                    <text x="190" y="204" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">2011</text>
+
+                    <!-- 2013: 50 449 (висота 22px) -->
+                    <rect x="259" y="163" width="56" height="22" rx="4" fill="#60a5fa" />
+                    <text x="287" y="156" text-anchor="middle" fill="#2563eb" font-weight="700" font-size="11.5">50
+                        449</text>
+                    <text x="287" y="204" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">2013</text>
+
+                    <!-- 2015: 5 264 (висота 8px) -->
+                    <rect x="356" y="177" width="56" height="8" rx="3" fill="#f59e0b" />
+                    <text x="384" y="170" text-anchor="middle" fill="#b45309" font-weight="700" font-size="11.5">5
+                        264</text>
+                    <text x="384" y="204" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">2015</text>
+
+                    <!-- 2017: 7 296 (висота 11px) -->
+                    <rect x="453" y="174" width="56" height="11" rx="3" fill="#10b981" />
+                    <text x="481" y="167" text-anchor="middle" fill="#047857" font-weight="700" font-size="11.5">7
+                        296</text>
+                    <text x="481" y="204" text-anchor="middle" fill="#0f172a" font-weight="700"
+                        font-size="12">2017</text>
+
+                    <!-- Права частина: Три вектори розвитку -->
+                    <rect x="570" y="16" width="332" height="202" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="588" y="42" fill="#0f172a" font-weight="700" font-size="14">Сучасна спеціалізація
+                        автопрому</text>
+
+                    <rect x="588" y="56" width="296" height="44" rx="6" fill="#eff6ff" />
+                    <text x="600" y="74" fill="#1e40af" font-weight="700" font-size="12">1. Великовузлове складання
+                        (SKD)</text>
+                    <text x="600" y="90" fill="#334155" font-size="11">ЗАЗ, КрАЗ, Єврокар — авто марок ЄС, Кореї,
+                        США</text>
+
+                    <rect x="588" y="108" width="296" height="44" rx="6" fill="#ecfdf5" />
+                    <text x="600" y="126" fill="#065f46" font-weight="700" font-size="12">2. Громадський та
+                        електротранспорт</text>
+                    <text x="600" y="142" fill="#334155" font-size="11">«Богдан» (автобуси), «Електрон» (електробуси до
+                        300 км)</text>
+
+                    <rect x="588" y="160" width="296" height="44" rx="6" fill="#fffbeb" />
+                    <text x="600" y="178" fill="#92400e" font-weight="700" font-size="12">3. Експорт автокомпонентів для
+                        ЄС</text>
+                    <text x="600" y="194" fill="#334155" font-size="11">Західна Україна — кабельні мережі та
+                        електроніка</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         РОЗДІЛ 4. ВИРОБНИЦТВО СІЛЬСЬКОГОСПОДАРСЬКОЇ ТЕХНІКИ
+         ============================================================ -->
+        <section id="sec-4" class="lecture-section">
+            <div class="section-header">
+                <span class="section-num">4</span>
+                <h2>Виробництво сільськогосподарської техніки: тенденції та міжнародне кооперування</h2>
+            </div>
+
+            <div class="card">
+                <h3>4.1. Провідні центри, інновації та експортна орієнтація агромашинобудування</h3>
+                <p>Потужний аграрний сектор України формує стабільний попит на ґрунтообробну, посівну, збиральну та
+                    транспортну техніку. Після різкого скорочення обсягів випуску порівняно з 1990 роком галузь
+                    модернізувала модельний ряд і знайшла ніші на європейському та світовому ринках.</p>
+
+                <div class="grid-2" style="margin-top: 10px;">
+                    <div class="sector-card" style="border-top: 3px solid #059669;">
+                        <h4>Харківський тракторний завод (ХТЗ) <span class="tag green">Тракторобудування</span></h4>
+                        <p style="font-size: 13.8px;">Найбільше в Україні підприємство з випуску <strong>гусеничних і
+                                колісних сільськогосподарських тракторів</strong> (понад 250 найменувань сільгоспмашин і
+                            знарядь, зокрема орно-просапних тракторів). Інноваційний крок: у 2015 р. ХТЗ випустив партію
+                            з <strong>10 електротракторів</strong> (здатні рухати причепи масою до 2 т зі швидкістю 40
+                            км/год). Значна частка техніки експортується.</p>
+                    </div>
+                    <div class="sector-card" style="border-top: 3px solid #d97706;">
+                        <h4>Херсонський машинобудівний завод (ХМЗ) <span class="tag gold">Комбайнобудування</span></h4>
+                        <p style="font-size: 13.8px;">Найбільший в Україні центр виробництва зернозбиральних комбайнів
+                            (<strong>«Славутич»</strong>, <strong>«Скіф»</strong>), а також спеціалізованих жаток для
+                            збирання кукурудзи й соняшнику, пристроїв для збирання ріпаку та гірчиці. Частина техніки
+                            експортується до країн Європейського Союзу.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-example">
+                    <div class="callout-title">Додаткові приклади сучасних підприємств та міжнародної кооперації в
+                        агромашинобудуванні</div>
+                    <ul class="styled-list" style="font-size: 14px;">
+                        <li><strong>ДП «Південмаш» (м. Дніпро):</strong> випуск тракторів марки «ЮМЗ» (експорт до 11
+                            країн), великих сівалок і ґрунтообробної техніки <strong>за ліцензією німецької фірми
+                                Dutzi</strong>.</li>
+                        <li><strong>АТ «Ельворті» (м. Кропивницький):</strong> один із лідерів Східної Європи з
+                            виробництва посівних комплексів, сівалок і культиваторів із використанням гідравліки та
+                            електроніки європейських партнерів.</li>
+                        <li><strong>«Лозівські машини» (Харківська обл.) та «Завод Кобзаренка» (м. Ромни, Сумська
+                                обл.):</strong> випуск дискових борін, культиваторів, тракторних причепів і
+                            бункерів-перевантажувачів зерна, що успішно експортуються у понад <strong>25–30 країн
+                                світу</strong> (Німеччину, Польщу, Румунію, Канаду).</li>
+                    </ul>
+                </div>
+
+                <h4>Динаміка виробництва основних видів сільськогосподарської техніки в Україні (одиниць)</h4>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Вид продукції</th>
+                                <th>1990 р.</th>
+                                <th>2000 р.</th>
+                                <th>2007 р.</th>
+                                <th>2017 р.</th>
+                                <th>Основна тенденція розвитку</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Трактори</strong></td>
+                                <td>106 210</td>
+                                <td>3 600</td>
+                                <td>5 282</td>
+                                <td><strong>3 300</strong></td>
+                                <td>Перехід до енергонасичених колісних моделей та експериментальних електротракторів
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Бурякозбиральні комбайни</strong></td>
+                                <td>8 600</td>
+                                <td>200</td>
+                                <td>18</td>
+                                <td><strong>0</strong></td>
+                                <td>Повне витіснення імпортними самохідними комплексами (Holmer, ROPA) через скорочення
+                                    площ буряку</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Зернозбиральні комбайни</strong></td>
+                                <td>5 400</td>
+                                <td>101</td>
+                                <td>97</td>
+                                <td><strong>70</strong></td>
+                                <td>Фокус на випуску жаток та причіпного обладнання для імпортних комбайнів</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Плуги тракторні</strong></td>
+                                <td>89 158</td>
+                                <td>3 500</td>
+                                <td>4 564</td>
+                                <td><strong>2 900</strong></td>
+                                <td>Висока конкурентоспроможність причіпної ґрунтообробної техніки на внутрішньому ринку
+                                    та в ЄС</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ДІАГРАМА 6: АГРОМАШИНОБУДУВАННЯ -->
+            <div class="figure-box">
+                <div class="figure-header">
+                    <span class="figure-title">Рис. 6. Порівняння випуску агротехніки (2000–2017 рр.) та географія
+                        центрів галузі</span>
+                    <span class="figure-caption">Тенденції структурної адаптації українського
+                        сільгоспмашинобудування</span>
+                </div>
+                <svg class="svg-responsive" viewBox="0 0 920 225" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Діаграма виробництва сільськогосподарської техніки">
+                    <rect x="0" y="0" width="920" height="225" rx="10" fill="#f8fafc" />
+
+                    <!-- Лівий блок: Трактори та плуги (2000, 2007, 2017) -->
+                    <rect x="18" y="16" width="445" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="36" y="40" fill="#0f172a" font-weight="700" font-size="13.5">Динаміка випуску тракторів та
+                        тракторних плугів (од.)</text>
+
+                    <rect x="36" y="50" width="12" height="12" rx="2" fill="#059669" />
+                    <text x="54" y="60" fill="#334155" font-size="11.5" font-weight="600">Трактори</text>
+                    <rect x="135" y="50" width="12" height="12" rx="2" fill="#d97706" />
+                    <text x="153" y="60" fill="#334155" font-size="11.5" font-weight="600">Плуги тракторні</text>
+
+                    <line x1="40" y1="175" x2="435" y2="175" stroke="#94a3b8" stroke-width="1.5" />
+
+                    <!-- 2000 -->
+                    <rect x="75" y="110" width="34" height="65" rx="3" fill="#059669" />
+                    <text x="92" y="104" text-anchor="middle" fill="#065f46" font-weight="700" font-size="10.5">3
+                        600</text>
+                    <rect x="113" y="112" width="34" height="63" rx="3" fill="#d97706" />
+                    <text x="130" y="104" text-anchor="middle" fill="#92400e" font-weight="700" font-size="10.5">3
+                        500</text>
+                    <text x="111" y="193" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">2000
+                        р.</text>
+
+                    <!-- 2007 -->
+                    <rect x="200" y="80" width="34" height="95" rx="3" fill="#059669" />
+                    <text x="217" y="74" text-anchor="middle" fill="#065f46" font-weight="700" font-size="10.5">5
+                        282</text>
+                    <rect x="238" y="93" width="34" height="82" rx="3" fill="#d97706" />
+                    <text x="255" y="87" text-anchor="middle" fill="#92400e" font-weight="700" font-size="10.5">4
+                        564</text>
+                    <text x="236" y="193" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">2007
+                        р.</text>
+
+                    <!-- 2017 -->
+                    <rect x="325" y="116" width="34" height="59" rx="3" fill="#059669" />
+                    <text x="342" y="110" text-anchor="middle" fill="#065f46" font-weight="700" font-size="10.5">3
+                        300</text>
+                    <rect x="363" y="123" width="34" height="52" rx="3" fill="#d97706" />
+                    <text x="380" y="117" text-anchor="middle" fill="#92400e" font-weight="700" font-size="10.5">2
+                        900</text>
+                    <text x="361" y="193" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">2017
+                        р.</text>
+
+                    <!-- Правий блок: Головні центри -->
+                    <rect x="480" y="16" width="422" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1"
+                        stroke-width="1.5" />
+                    <text x="498" y="40" fill="#0f172a" font-weight="700" font-size="13.5">Географічні центри
+                        агромашинобудування</text>
+
+                    <text x="498" y="68" fill="#0f172a" font-size="12">• <strong>Харків (ХТЗ) та Лозова:</strong>
+                        гусеничні, колісні й електротрактори, борони</text>
+                    <text x="498" y="92" fill="#0f172a" font-size="12">• <strong>Херсон (ХМЗ):</strong> зернозбиральні
+                        комбайни «Славутич», «Скіф», жатки</text>
+                    <text x="498" y="116" fill="#0f172a" font-size="12">• <strong>Дніпро («Південмаш»):</strong>
+                        трактори «ЮМЗ», сівалки за ліцензією Dutzi</text>
+                    <text x="498" y="140" fill="#0f172a" font-size="12">• <strong>Кропивницький («Ельворті»):</strong>
+                        посівні комплекси та культиватори</text>
+                    <text x="498" y="164" fill="#0f172a" font-size="12">• <strong>Ромни / Сумщина («Завод
+                            Кобзаренка»):</strong> причепи, бункери-перевантажувачі</text>
+                    <text x="498" y="188" fill="#047857" font-weight="700" font-size="11.5">Фактор розміщення:
+                        орієнтація на споживача (зони Степу та Лісостепу)</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         РОЗДІЛ 5. ПРАКТИКУМ: ВИКОНАНІ ЗАВДАННЯ ДО ТЕМИ
+         ============================================================ -->
+        <section id="sec-5" class="lecture-section">
+            <div class="section-header">
+                <span class="section-num">5</span>
+                <h2>Практикум: узагальнюючі таблиці для роботи на уроці та самоперевірки</h2>
+            </div>
+
+            <!-- Завдання 1 -->
+            <div class="card">
+                <h3>Завдання 1. Зміни структури енергетичного балансу України за останні 25–30 років та їхні чинники
+                </h3>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">Тип електростанції</th>
+                                <th style="width: 34%;">Основна тенденція (як змінилася частка)</th>
+                                <th style="width: 44%;">Чинники, що вплинули на зміну</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Атомні (АЕС)</strong></td>
+                                <td><strong>Різке зростання частки:</strong> із 26,0% (1990 р.) до 53,0% (2018 р.) та
+                                    ~58–62,7% у 2025–2026 рр. Стала базовою основою енергосистеми.</td>
+                                <td>Нижча собівартість електроенергії порівняно з газовою генерацією; подорожчання
+                                    імпортного газу; втрата вугільних шахт Донбасу з 2014 р.; вимога стабільної базової
+                                    генерації.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Теплові (ТЕС, ТЕЦ)</strong></td>
+                                <td><strong>Суттєве скорочення частки:</strong> із панівних 70,3% (1990 р.) до 37,8%
+                                    (2018 р.) та ~25% у 2025 р.</td>
+                                <td>Зростання світових цін на природний газ і мазут; дефіцит антрацитового вугілля після
+                                    2014 р.; зношеність обладнання; екологічні обмеження викидів парникових газів.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Гідроенергетика (ГЕС, ГАЕС)</strong></td>
+                                <td><strong>Стабільна допоміжна роль:</strong> коливається в межах 4,2–7,5% (3,7% у 1990
+                                    р. → 7,5% у 2018 р.).</td>
+                                <td>Вичерпаність більшості рівнинних гідроресурсів Дніпра та залежність від водності
+                                    року; незамінна роль ГЕС і ГАЕС у покритті пікових навантажень енергосистеми.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Відновлювані джерела (ВДЕ: СЕС, ВЕС)</strong></td>
+                                <td><strong>Стрімке зростання з нуля:</strong> від відсутності у 1990-х рр. до 1,7%
+                                    (2018 р.), 7,3% (2020 р.) та ~11% у 2025 р.</td>
+                                <td>Курс на декарбонізацію та євроінтеграцію (ENTSO-E); державне стимулювання («зелений»
+                                    тариф); здешевлення сонячних панелей та вітротурбін; потреба в розподіленій
+                                    генерації.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Завдання 2 -->
+            <div class="card">
+                <h3>Завдання 2. Особливості розміщення основних типів електростанцій в Україні та чинники їхнього
+                    розміщення</h3>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">Тип електростанції</th>
+                                <th style="width: 42%;">Приклади електростанцій та регіони розміщення</th>
+                                <th style="width: 36%;">Основні чинники розміщення</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Атомні (АЕС)</strong></td>
+                                <td><strong>Південь, Південний Захід і Захід:</strong> Запорізька (м. Енергодар),
+                                    Південноукраїнська (м. Південноукраїнськ), Рівненська (м. Вараш), Хмельницька (м.
+                                    Нетішин).</td>
+                                <td><strong>Водний чинник</strong> (великі запаси води для охолодження реакторів),
+                                    <strong>споживчий чинник</strong> (енергодефіцитні та промислові райони),
+                                    <strong>безпековий чинник</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Теплові (ТЕС)</strong></td>
+                                <td><strong>Два головні «кущі» — Донбас</strong> (Вуглегірська, Слов'янська,
+                                    Курахівська) та <strong>Придніпров'я</strong> (Запорізька, Криворізька,
+                                    Придніпровська); також біля мегаполісів — Трипільська (біля Києва), Зміївська (біля
+                                    Харкова), Бурштинська (Захід).</td>
+                                <td><strong>Споживчий</strong> (близькість до великих міст і промвузлів),
+                                    <strong>паливно-сировинний</strong> та <strong>екологічний</strong> (обов'язкове
+                                    врахування рози вітрів для захисту населення від викидів).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Гідроенергетика (ГЕС, ГАЕС)</strong></td>
+                                <td><strong>Каскад на р. Дніпро</strong> (Київська, Канівська, Кременчуцька,
+                                    Середньодніпровська, ДніпроГЕС, Каховська), <strong>р. Дністер</strong>
+                                    (Дністровська ГЕС та ГАЕС), <strong>р. Південний Буг</strong> (Ташлицька ГАЕС).</td>
+                                <td><strong>Природно-ресурсний чинник</strong> — жорстка прив'язка до річок із
+                                    достатньою водністю та перепадом висот (створення водосховищ і перепадів рівнів для
+                                    ГАЕС).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Відновлювані джерела (ВДЕ та ГеоЕС)</strong></td>
+                                <td><strong>СЕС:</strong> Південь (Одеська, Миколаївська, Херсонська обл., Крим).
+                                    <strong>ВЕС:</strong> Приазов'я (Ботієвська ВЕС), Причорномор'я та Українські
+                                    Карпати. <strong>ГеоЕС:</strong> Закарпаття (біля Ужгорода).</td>
+                                <td><strong>Природно-кліматичний потенціал:</strong> рівень сонячної інсоляції
+                                    (Південь), середня швидкість вітру (узбережжя морів і гірські хребти Карпат), вихід
+                                    геотермальних вод (Закарпаття).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Завдання 3 -->
+            <div class="card">
+                <h3>Завдання 3. Унікальність та світове значення українського авіаційно-космічного комплексу</h3>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 24%;">Підприємство / Організація</th>
+                                <th style="width: 40%;">Ключова продукція, проєкти та їхнє значення</th>
+                                <th style="width: 36%;">Роль у міжнародному співробітництві</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ДП «Антонов»</strong><br><span style="font-size:12px; color:#64748b;">(м.
+                                        Київ)</span></td>
+                                <td>Створення найбільших у світі вантажних літаків — серійного <strong>АН-124
+                                        «Руслан»</strong> (150 т) та унікального <strong>АН-225 «Мрія»</strong> (250 т),
+                                    а також регіональних літаків <em>Ан-140, Ан-148, Ан-158, Ан-178</em>.</td>
+                                <td>Унікальні глобальні авіаперевезення надважких і негабаритних вантажів («Авіалінії
+                                    Антонова»), участь у стратегічних програмах НАТО (SALIS) та гуманітарних місіях ООН.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>АТ «Мотор Січ»</strong><br><span style="font-size:12px; color:#64748b;">(м.
+                                        Запоріжжя)</span></td>
+                                <td>Розробка, виробництво та ремонт турбореактивних, турбогвинтових і вертолітних
+                                    двигунів; замикає повний технологічний цикл вітчизняного авіабудування.</td>
+                                <td>Один із провідних світових експортерів авіаційних двигунів та промислових
+                                    газотурбінних установок для авіакомпаній і виробників техніки десятків країн світу.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>КБ «Південне» / «Південмаш»</strong><br><span
+                                        style="font-size:12px; color:#64748b;">(м. Дніпро)</span></td>
+                                <td>Проєктування й серійне виробництво ракет-носіїв <strong>«Зеніт», «Циклон», «Дніпро»,
+                                        «Маяк»</strong>, супутників дистанційного зондування Землі, шасі для літаків
+                                    Ан-140/Ан-148, оборонних систем («Коршун»).</td>
+                                <td>Ключова участь у міжнародній програмі <strong>«Морський старт» (Sea
+                                        Launch)</strong>, виготовлення 1-го ступеня американської ракети
+                                    <strong>«Антарес»</strong> та двигунів для європейської ракети
+                                    <strong>Vega</strong>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Завдання 4 -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3>Завдання 4. Основні тенденції розвитку автомобілебудування в Україні на сучасному етапі</h3>
+                <div class="table-wrap" style="margin-bottom: 0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Назва підприємства / корпорації</th>
+                                <th style="width: 70%;">Основна діяльність, спеціалізація та продукція</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Запорізький (ЗАЗ) та Кременчуцький (КрАЗ) заводи</strong></td>
+                                <td>Припинили випуск власних масових моделей легкових автомобілів; у межах міжнародної
+                                    кооперації перейшли до <strong>великовузлового складання (SKD)</strong> легкових
+                                    авто, кросоверів і позашляховиків іноземних брендів Німеччини, Республіки Кореї та
+                                    США, а також спеціалізованої вантажної техніки.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Корпорація «Богдан»</strong><br><span
+                                        style="font-size:12px; color:#64748b;">(Черкаси, Луцьк)</span></td>
+                                <td>Найбільший автовиробник України (потужність 120–150 тис. легкових і 15 тис.
+                                    вантажних авто на рік), лідер внутрішнього ринку автобусів. Об'єднавши потужності у
+                                    Черкасах та Луцьку (з 2005 р.), випускає автобуси, мікроавтобуси, тролейбуси,
+                                    електробуси, вантажівки та складає легкові авто Республіки Кореї.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Корпорація «Електрон»</strong><br><span
+                                        style="font-size:12px; color:#64748b;">(м. Львів)</span></td>
+                                <td>Спеціалізується на екологічному міському транспорті нового покоління: серійно
+                                    виготовляє <strong>електробуси «Електрон»</strong> (запас ходу до 300 км без
+                                    підзарядки), сучасні низькопідлогові трамваї, тролейбуси, а також спецавтомобілі для
+                                    комунальних служб і швидкої медичної допомоги.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Заводи в Києві та Дніпрі</strong></td>
+                                <td>Відродження вітчизняного виробництва міського рейкового та електротранспорту —
+                                    сучасних <strong>тролейбусів і трамвайних вагонів</strong> для оновлення
+                                    муніципального транспорту міст України.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

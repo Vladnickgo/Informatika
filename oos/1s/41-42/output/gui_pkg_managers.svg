@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="243.36pt" viewBox="0 0 691.2 243.36" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T14:18:41.544132</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 243.36 
+L 691.2 243.36 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 48.106286 183.7728 
+L 212.636571 183.7728 
+Q 222.202286 183.7728 222.202286 172.6848 
+L 222.202286 81.7632 
+Q 222.202286 70.6752 212.636571 70.6752 
+L 48.106286 70.6752 
+Q 38.540571 70.6752 38.540571 81.7632 
+L 38.540571 172.6848 
+Q 38.540571 183.7728 48.106286 183.7728 
+z
+" clip-path="url(#p9f1b80ddca)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 263.334857 183.7728 
+L 427.865143 183.7728 
+Q 437.430857 183.7728 437.430857 172.6848 
+L 437.430857 81.7632 
+Q 437.430857 70.6752 427.865143 70.6752 
+L 263.334857 70.6752 
+Q 253.769143 70.6752 253.769143 81.7632 
+L 253.769143 172.6848 
+Q 253.769143 183.7728 263.334857 183.7728 
+z
+" clip-path="url(#p9f1b80ddca)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 478.563429 183.7728 
+L 643.093714 183.7728 
+Q 652.659429 183.7728 652.659429 172.6848 
+L 652.659429 81.7632 
+Q 652.659429 70.6752 643.093714 70.6752 
+L 478.563429 70.6752 
+Q 468.997714 70.6752 468.997714 81.7632 
+L 468.997714 172.6848 
+Q 468.997714 183.7728 478.563429 183.7728 
+z
+" clip-path="url(#p9f1b80ddca)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="31.571062" transform="rotate(-0 345.6 31.571062)">Графічні менеджери пакетів Linux</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(74.923382 123.532609)">GNOME Software</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(75.238225 138.089766)">(Ubuntu, Fedora)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(301.892578 123.532609)">KDE Discover</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(275.966719 138.089766)">(Kubuntu, openSUSE)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(532.69779 123.532609)">Synaptic</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(505.579587 138.089766)">(класичний GUI)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9f1b80ddca">
+   <rect x="10.8" y="10.8" width="669.6" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="747pt" height="232.272pt" viewBox="0 0 747 232.272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T20:36:29.488355</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.272 
+L 747 232.272 
+L 747 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.852286 167.1408 
+L 177.642 167.1408 
+Q 188.004857 167.1408 188.004857 156.0528 
+L 188.004857 81.7632 
+Q 188.004857 70.6752 177.642 70.6752 
+L 40.852286 70.6752 
+Q 30.489429 70.6752 30.489429 81.7632 
+L 30.489429 156.0528 
+Q 30.489429 167.1408 40.852286 167.1408 
+z
+" clip-path="url(#p851f91f82c)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 211.839429 167.1408 
+L 348.629143 167.1408 
+Q 358.992 167.1408 358.992 156.0528 
+L 358.992 81.7632 
+Q 358.992 70.6752 348.629143 70.6752 
+L 211.839429 70.6752 
+Q 201.476571 70.6752 201.476571 81.7632 
+L 201.476571 156.0528 
+Q 201.476571 167.1408 211.839429 167.1408 
+z
+" clip-path="url(#p851f91f82c)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 382.826571 167.1408 
+L 519.616286 167.1408 
+Q 529.979143 167.1408 529.979143 156.0528 
+L 529.979143 81.7632 
+Q 529.979143 70.6752 519.616286 70.6752 
+L 382.826571 70.6752 
+Q 372.463714 70.6752 372.463714 81.7632 
+L 372.463714 156.0528 
+Q 372.463714 167.1408 382.826571 167.1408 
+z
+" clip-path="url(#p851f91f82c)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 553.813714 167.1408 
+L 690.603429 167.1408 
+Q 700.966286 167.1408 700.966286 156.0528 
+L 700.966286 81.7632 
+Q 700.966286 70.6752 690.603429 70.6752 
+L 553.813714 70.6752 
+Q 543.450857 70.6752 543.450857 81.7632 
+L 543.450857 156.0528 
+Q 543.450857 167.1408 553.813714 167.1408 
+z
+" clip-path="url(#p851f91f82c)" style="fill: #f5f5f7; stroke: #c4001d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="373.5" y="31.815984" transform="rotate(-0 373.5 31.815984)">Шкала переведення балів</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(89.454643 115.216609)">36–40</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(79.302455 129.773766)">Відмінно</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(260.441786 115.083766)">28–35</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(259.044286 129.906609)">Добре</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(431.428929 115.216609)">20–27</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(412.750569 129.773766)">Задовільно</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(606.551696 115.216609)">0–19</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1d1d1f" transform="translate(575.560915 129.773766)">Незадовільно</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p851f91f82c">
+   <rect x="10.8" y="10.8" width="725.4" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

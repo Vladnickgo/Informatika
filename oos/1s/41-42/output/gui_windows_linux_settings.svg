@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="747pt" height="265.536pt" viewBox="0 0 747 265.536" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T14:18:41.780501</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 265.536 
+L 747 265.536 
+L 747 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.033714 89.5248 
+L 276.089143 89.5248 
+Q 286.452 89.5248 286.452 78.4368 
+L 286.452 37.4112 
+Q 286.452 26.3232 276.089143 26.3232 
+L 46.033714 26.3232 
+Q 35.670857 26.3232 35.670857 37.4112 
+L 35.670857 78.4368 
+Q 35.670857 89.5248 46.033714 89.5248 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 470.910857 89.5248 
+L 700.966286 89.5248 
+Q 711.329143 89.5248 711.329143 78.4368 
+L 711.329143 37.4112 
+Q 711.329143 26.3232 700.966286 26.3232 
+L 470.910857 26.3232 
+Q 460.548 26.3232 460.548 37.4112 
+L 460.548 78.4368 
+Q 460.548 89.5248 470.910857 89.5248 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #0071e3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 46.033714 161.5968 
+L 276.089143 161.5968 
+Q 286.452 161.5968 286.452 150.5088 
+L 286.452 109.4832 
+Q 286.452 98.3952 276.089143 98.3952 
+L 46.033714 98.3952 
+Q 35.670857 98.3952 35.670857 109.4832 
+L 35.670857 150.5088 
+Q 35.670857 161.5968 46.033714 161.5968 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 470.910857 161.5968 
+L 700.966286 161.5968 
+Q 711.329143 161.5968 711.329143 150.5088 
+L 711.329143 109.4832 
+Q 711.329143 98.3952 700.966286 98.3952 
+L 470.910857 98.3952 
+Q 460.548 98.3952 460.548 109.4832 
+L 460.548 150.5088 
+Q 460.548 161.5968 470.910857 161.5968 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #248a3d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.033714 233.6688 
+L 276.089143 233.6688 
+Q 286.452 233.6688 286.452 222.5808 
+L 286.452 181.5552 
+Q 286.452 170.4672 276.089143 170.4672 
+L 46.033714 170.4672 
+Q 35.670857 170.4672 35.670857 181.5552 
+L 35.670857 222.5808 
+Q 35.670857 233.6688 46.033714 233.6688 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 470.910857 233.6688 
+L 700.966286 233.6688 
+Q 711.329143 233.6688 711.329143 222.5808 
+L 711.329143 181.5552 
+Q 711.329143 170.4672 700.966286 170.4672 
+L 470.910857 170.4672 
+Q 460.548 170.4672 460.548 181.5552 
+L 460.548 222.5808 
+Q 460.548 233.6688 470.910857 233.6688 
+z
+" clip-path="url(#pe3aa580692)" style="fill: #f5f5f7; stroke: #c93400; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="373.5" y="31.571063" transform="rotate(-0 373.5 31.571063)">Аналогія Windows → Linux</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="161.061429" y="61.787125" transform="rotate(-0 161.061429 61.787125)">Параметри Windows</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="585.938571" y="61.787125" transform="rotate(-0 585.938571 61.787125)">Параметри системи</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 297.783434 57.924 
+Q 376.093545 57.924 452.614802 57.924 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 448.614802 55.924 
+L 452.614802 57.924 
+L 448.614802 59.924 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="161.061429" y="133.859125" transform="rotate(-0 161.061429 133.859125)">Центр оновлення</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="585.938571" y="133.859125" transform="rotate(-0 585.938571 133.859125)">Оновлення ПЗ</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 297.783434 129.996 
+Q 376.093545 129.996 452.614802 129.996 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 448.614802 127.996 
+L 452.614802 129.996 
+L 448.614802 131.996 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="161.061429" y="206.050344" transform="rotate(-0 161.061429 206.050344)">Програми й засоби</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="585.938571" y="205.931125" transform="rotate(-0 585.938571 205.931125)">Менеджер пакетів</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 297.783434 202.068 
+Q 376.093545 202.068 452.614802 202.068 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 448.614802 200.068 
+L 452.614802 202.068 
+L 448.614802 204.068 
+" style="fill: none; stroke: #86868b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe3aa580692">
+   <rect x="10.8" y="10.8" width="725.4" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>

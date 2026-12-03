@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="100%" height="100%">
+    <defs>
+      <!-- Стрілка для з'єднувачів -->
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#86868b" />
+      </marker>
+      
+      <!-- Стилі для чистоти коду -->
+      <style>
+        .bg { fill: #ffffff; }
+        .box { fill: #f5f5f7; stroke-width: 2; rx: 8; }
+        .box-blue { stroke: #0071e3; }
+        .box-green { stroke: #248a3d; }
+        .box-red { stroke: #c93400; }
+        .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 18px; font-weight: 700; fill: #1d1d1f; text-anchor: middle; }
+        .text-left { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #1d1d1f; dominant-baseline: middle; }
+        .text-right { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #424245; dominant-baseline: middle; }
+        .connector { fill: none; stroke: #86868b; stroke-width: 2; marker-end: url(#arrow); }
+        .icon { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      </style>
+    </defs>
+  
+    <!-- Фон -->
+    <rect width="100%" height="100%" class="bg" />
+  
+    <!-- Заголовок -->
+    <text x="360" y="30" class="title">Логіка оцінювання рівнів</text>
+  
+    <!-- РІВЕНЬ 1 (Синій) -->
+    <g id="level-1">
+      <!-- Ліва коробка -->
+      <rect x="20" y="50" width="280" height="50" class="box box-blue" />
+      <!-- Іконка: Книга -->
+      <svg x="35" y="65" width="20" height="20" viewBox="0 0 24 24" class="icon" stroke="#0071e3">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <text x="65" y="76" class="text-left">Знання фактів і понять</text>
+      
+      <!-- Стрілка -->
+      <line x1="310" y1="75" x2="380" y2="75" class="connector" />
+      
+      <!-- Права коробка -->
+      <rect x="400" y="50" width="280" height="50" class="box box-blue" />
+      <text x="425" y="76" class="text-right">Рівень 1 · тести й співставлення</text>
+    </g>
+  
+    <!-- РІВЕНЬ 2 (Зелений) -->
+    <g id="level-2">
+      <rect x="20" y="115" width="280" height="50" class="box box-green" />
+      <!-- Іконка: Інструмент/Налаштування -->
+      <svg x="35" y="130" width="20" height="20" viewBox="0 0 24 24" class="icon" stroke="#248a3d">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <text x="65" y="141" class="text-left">Уміння застосовувати</text>
+      
+      <line x1="310" y1="140" x2="380" y2="140" class="connector" />
+      
+      <rect x="400" y="115" width="280" height="50" class="box box-green" />
+      <text x="425" y="141" class="text-right">Рівень 2 · практичні задачі</text>
+    </g>
+  
+    <!-- РІВЕНЬ 3 (Червоний/Помаранчевий) -->
+    <g id="level-3">
+      <rect x="20" y="180" width="280" height="50" class="box box-red" />
+      <!-- Іконка: Лампочка (Творчість) -->
+      <svg x="35" y="195" width="20" height="20" viewBox="0 0 24 24" class="icon" stroke="#c93400">
+        <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+      </svg>
+      <text x="65" y="206" class="text-left">Творче мислення</text>
+      
+      <line x1="310" y1="205" x2="380" y2="205" class="connector" />
+      
+      <rect x="400" y="180" width="280" height="50" class="box box-red" />
+      <text x="425" y="206" class="text-right">Рівень 3 · комплексне завдання</text>
+    </g>
+  </svg>
