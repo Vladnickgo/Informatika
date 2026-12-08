@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практичне заняття № 5 — Варіаційний ряд, регресійний та дисперсійний аналіз | Основи науково-педагогічних досліджень</title>
+  <style>
+    /* ==========================================================================
+       1. БАЗОВІ ЗМІННІ ТА СВІТЛА АКАДЕМІЧНА ПАЛІТРА
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      --blue-main: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --amber-main: #d97706;
+      --amber-dark: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green-main: #059669;
+      --green-dark: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --violet-main: #7c3aed;
+      --violet-dark: #6d28d9;
+      --violet-bg: #f5f3ff;
+      --violet-border: #ddd6fe;
+
+      --red-main: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.62;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.9em;
+      background: var(--bg-muted);
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       2. ЄДИНА ПАНЕЛЬ НАВІГАЦІЇ ТА КЕРУВАННЯ (ТІЛЬКИ ДЛЯ ЕКРАНА)
+       ========================================================================== */
+    .top-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .toolbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--blue-bg);
+      color: var(--blue-main);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue-main);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-secondary);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 6px;
+    }
+
+    .btn-chip {
+      background: #ffffff;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-chip:hover, .btn-chip.active {
+      background: var(--blue-main);
+      color: #ffffff;
+      border-color: var(--blue-main);
+    }
+
+    /* ==========================================================================
+       3. ОСНОВНИЙ КОНТЕЙНЕР ДОКУМЕНТА ТА ШАПКА ЗАНЯТТЯ
+       ========================================================================== */
+    .document-wrapper {
+      max-width: 1080px;
+      margin: 24px auto 56px;
+      padding: 0 18px;
+    }
+
+    .lesson-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--blue-main);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .discipline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-medium);
+    }
+
+    .badge-discipline {
+      display: inline-flex;
+      align-items: center;
+      background: var(--blue-bg);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .badge-audience {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+    }
+
+    .lesson-kicker {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .lesson-title {
+      font-size: 22.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+
+    .meta-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    .meta-box h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .meta-box ul, .meta-box ol {
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .meta-box li {
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       4. ЗАГОЛОВКИ РОЗДІЛІВ ТА КАРТКИ КОНТЕНТУ
+       ========================================================================== */
+    .part-banner {
+      display: flex;
+      align-items: center;
+      margin: 30px 0 18px;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #eff6ff 0%, #ffffff 100%);
+      border-left: 5px solid var(--blue-main);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      border-top: 1px solid var(--blue-border);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .part-banner.amber {
+      background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%);
+      border-left-color: var(--amber-main);
+      border-top-color: var(--amber-border);
+    }
+
+    .part-banner.practice {
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%);
+      border-left-color: var(--green-main);
+      border-top-color: var(--green-border);
+    }
+
+    .part-banner.violet {
+      background: linear-gradient(90deg, #f5f3ff 0%, #ffffff 100%);
+      border-left-color: var(--violet-main);
+      border-top-color: var(--violet-border);
+    }
+
+    .part-banner h2 {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--blue-main);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .section-heading h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .kw-pill {
+      background: var(--blue-bg);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .example-callout {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue-main);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    .example-callout.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      border-left-color: var(--green-main);
+    }
+
+    .example-callout.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left-color: var(--amber-main);
+    }
+
+    .example-callout.violet {
+      background: var(--violet-bg);
+      border-color: var(--violet-border);
+      border-left-color: var(--violet-main);
+    }
+
+    .callout-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       5. СІТКИ ТЕОРЕТИЧНИХ КАРТОК, ФОРМУЛ ТА ПОРІВНЯНЬ
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-card.blue { border-top: 4px solid var(--blue-main); }
+    .stat-card.green { border-top: 4px solid var(--green-main); }
+    .stat-card.amber { border-top: 4px solid var(--amber-main); }
+    .stat-card.violet { border-top: 4px solid var(--violet-main); }
+
+    .st-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .blue .st-tag { color: var(--blue-main); }
+    .green .st-tag { color: var(--green-main); }
+    .amber .st-tag { color: var(--amber-main); }
+    .violet .st-tag { color: var(--violet-main); }
+
+    .st-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .formula-box {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      text-align: center;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+    }
+
+    .frac-num {
+      border-bottom: 1.5px solid #0f172a;
+      padding: 0 4px 2px;
+    }
+
+    .frac-den {
+      padding: 2px 4px 0;
+    }
+
+    .overline {
+      text-decoration: overline;
+    }
+
+    .st-example {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-medium);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .mini-info-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mini-info-card h4 {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .mini-info-card p, .mini-info-card ul {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. ІНТЕРАКТИВНІ ЛАБОРАТОРНІ СИМУЛЯТОРИ
+       ========================================================================== */
+    .interactive-lab {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .interactive-lab.violet-lab {
+      border-color: var(--violet-border);
+    }
+
+    .interactive-lab.amber-lab {
+      border-color: var(--amber-border);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-main);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .violet-lab .lab-badge { background: var(--violet-main); }
+    .amber-lab .lab-badge { background: var(--amber-main); }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lab-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lab-text-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      font-family: 'Consolas', monospace;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text-primary);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-strip.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-top: 2px;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .slider-group {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue-main);
+      cursor: pointer;
+    }
+
+    .violet-lab input[type="range"] { accent-color: var(--violet-main); }
+    .amber-lab input[type="range"] { accent-color: var(--amber-main); }
+
+    /* ==========================================================================
+       7. ОФОРМЛЕННЯ РИСУНКІВ ТА ВЕКТОРНИХ ДІАГРАМ
+       ========================================================================== */
+    .figure-block {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 14px 16px 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .figure-canvas {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .figure-canvas svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .figure-caption span {
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    /* ==========================================================================
+       8. ТАБЛИЦІ, EXCEL-ШАБЛОН ТА КОНТРОЛЬНІ ЗАПИТАННЯ
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border-medium);
+      border-right: 1px solid var(--border-light);
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    .raw-data-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-family: 'Consolas', monospace;
+      font-size: 13.8px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    .excel-mock {
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      margin: 14px 0;
+    }
+
+    .excel-header-bar {
+      background: #107c41;
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+
+    .sheet-table th {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .sheet-table td {
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      color: #1e293b;
+    }
+
+    .sheet-table td.row-num {
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 700;
+      width: 34px;
+    }
+
+    .formula-cell {
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      color: #047857 !important;
+      background: #f8fafc !important;
+    }
+
+    .result-highlight {
+      background: #ecfdf5 !important;
+      font-weight: 700;
+      color: #065f46 !important;
+    }
+
+    .control-q-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .control-q-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      background: var(--bg-subtle);
+    }
+
+    .cq-question {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14.5px;
+    }
+
+    .cq-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--violet-main);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cq-answer {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      padding-left: 33px;
+    }
+
+    /* ==========================================================================
+       9. ТРЕНАЖЕР САМОПЕРЕВІРКИ ТА ШАБЛОН ЗВІТУ СТУДЕНТА
+       ========================================================================== */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .quiz-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .quiz-card p {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .quiz-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .quiz-feedback {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 18px;
+    }
+
+    .report-sheet {
+      background: #ffffff;
+      border: 2px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-header-box {
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      background: #fafcff;
+      margin-bottom: 18px;
+    }
+
+    .report-block {
+      margin-bottom: 18px;
+    }
+
+    .report-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .form-row-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .input-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-field-wrap label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    .text-area {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 13px;
+    }
+
+    .report-table th {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 7px 8px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .report-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       10. АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ ЕКРАНІВ
+       ========================================================================== */
+    @media (max-width: 880px) {
+      .meta-grid,
+      .two-col-grid,
+      .three-col-grid,
+      .lab-split,
+      .quiz-grid,
+      .form-row,
+      .form-row-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-strip, .kpi-strip.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .lesson-header, .card, .report-sheet {
+        padding: 18px 18px;
+      }
+
+      .lesson-title {
+        font-size: 19.5px;
+      }
+    }
+
+    /* ==========================================================================
+       11. ПРАВИЛА ДЛЯ ДРУКУ (A4, ЗБЕРЕЖЕННЯ КОЛЬОРІВ, ЗАБОРОНА РОЗРИВУ БЛОКІВ)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 13mm 14mm 13mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.2pt;
+        line-height: 1.44;
+      }
+
+      .top-toolbar, .no-print, .lab-controls, .lab-input-row, input[type="range"] {
+        display: none !important;
+      }
+
+      .document-wrapper {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .lesson-header, .card, .report-sheet, .figure-block, .meta-box, .stat-card, .mini-info-card, .interactive-lab, .control-q-item {
+        box-shadow: none !important;
+      }
+
+      .lesson-header {
+        padding: 14px 18px;
+        margin-bottom: 12px;
+      }
+
+      .lesson-title {
+        font-size: 15.5pt;
+        margin-bottom: 10px;
+      }
+
+      .card, .report-sheet, .interactive-lab {
+        padding: 13px 15px;
+        margin-bottom: 12px;
+      }
+
+      .part-banner {
+        margin: 14px 0 10px;
+        padding: 8px 14px;
+      }
+
+      /* Сувора заборона розриву будь-якого логічного блоку між сторінками */
+      .lesson-header,
+      .meta-box,
+      .part-banner,
+      .stat-card,
+      .two-col-grid,
+      .three-col-grid,
+      .mini-info-card,
+      .interactive-lab,
+      .lab-split,
+      .kpi-strip,
+      .figure-block,
+      .example-callout,
+      .excel-mock,
+      .table-wrap,
+      table,
+      tr,
+      thead,
+      .control-q-item,
+      .report-header-box,
+      .report-block,
+      .form-row,
+      .form-row-5,
+      .avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      h1, h2, h3, h4, .section-heading, .part-banner {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 10px;
+      }
+
+      .two-col-grid, .form-row, .lab-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .three-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .kpi-strip.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .form-row-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .figure-canvas svg {
+        max-width: 100% !important;
+        max-height: 220px !important;
+        width: auto !important;
+        height: auto !important;
+      }
+
+      .text-input, .text-area {
+        border: none !important;
+        border-bottom: 1px solid #64748b !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding: 2px 2px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Єдина панель навігації та керування -->
+  <header class="top-toolbar no-print">
+    <div class="toolbar-inner">
+      <nav class="nav-links" aria-label="Навігація по заняттю">
+        <a href="#theory-series">1. Варіаційний ряд</a>
+        <a href="#theory-stats">2. Характеристики + Симулятор</a>
+        <a href="#theory-reg-anova">3. Регресія та ANOVA</a>
+        <a href="#practical-task">4. Практичне завдання</a>
+        <a href="#control-questions">5. Контрольні запитання</a>
+        <a href="#report-template">6. Звіт студента</a>
+      </nav>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-outline" onclick="resetReportForm()">Очистити звіт</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Роздрукувати / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="document-wrapper">
+
+    <!-- ========================================================================
+         ШАПКА ЗАНЯТТЯ
+         ======================================================================== -->
+    <section class="lesson-header avoid-break">
+      <div class="discipline-bar">
+        <span class="badge-discipline">Дисципліна: Основи науково-педагогічних досліджень</span>
+        <span class="badge-audience">Спеціальності: 013 «Початкова освіта», 012 «Дошкільна освіта» (ОС «Бакалавр»)</span>
+      </div>
+
+      <div class="lesson-kicker">Практичне заняття № 5</div>
+      <h1 class="lesson-title">Побудова варіаційного ряду даних. Обчислення основних статистичних характеристик варіаційного ряду. Регресійний аналіз: прогнозування значень залежної змінної. Дисперсійний аналіз: порівняння середніх більше ніж двох груп</h1>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h3>🎯 Мета заняття та обладнання</h3>
+          <ul>
+            <li><strong>Навчальна:</strong> навчити будувати дискретні та інтервальні варіаційні ряди, обчислювати статистичні характеристики, проводити регресійний та дисперсійний аналіз.</li>
+            <li><strong>Розвивальна:</strong> розвиток практичних навичок роботи зі статистичними методами аналізу емпіричних даних.</li>
+            <li><strong>Виховна:</strong> виховання наукової точності та відповідальності за результати дослідження.</li>
+            <li><strong>Обладнання:</strong> інструкційні картки, ПК, табличний процесор (Microsoft Excel / Google Таблиці).</li>
+          </ul>
+        </div>
+
+        <div class="meta-box">
+          <h3>📚 Рекомендована література</h3>
+          <ol>
+            <li>Методичні рекомендації до виконання та захисту курсових робіт для здобувачів ОС «Бакалавр» спеціальності 012 «Дошкільна освіта» / Уклад. Н. В. Лісневська та ін. Глухів, 2023. 65 с.</li>
+            <li>Кравець Н. П. Основи наукових досліджень: навчальний посібник. Київ: Вид-во НПУ імені М. П. Драгоманова, 2020. 74 с.</li>
+            <li>Лаппо В. В. Основи педагогічних досліджень. Івано-Франківськ: НАІР, 2016. 284 с.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ЧАСТИНА І. ТЕОРЕТИЧНІ ОСНОВИ ВАРІАЦІЙНОГО РЯДУ (РОЗШИРЕНА ТЕОРІЯ)
+         ======================================================================== -->
+    <div class="part-banner avoid-break" id="theory-series">
+      <h2>Хід заняття • І. Вступ та теоретичні основи побудови варіаційного ряду</h2>
+    </div>
+
+    <article class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num">1</span>
+        <h3>Роль математичної статистики та види варіаційних рядів у педагогічних дослідженнях</h3>
+      </div>
+
+      <p>
+        Для об'єктивного дослідження педагогічних явищ та процесів у початковій і дошкільній освіті застосовують <strong>методи математичної статистики</strong>. Вони дозволяють перевести розрізнені результати спостережень, контрольних робіт або діагностичних зрізів у систему кількісних показників, оцінити ефективність освітньо-виховного процесу та обґрунтовано планувати індивідуальну й групову роботу з дітьми.
+      </p>
+
+      <div class="keywords-row">
+        <span class="kw-pill">🔑 Варіаційний ряд (дискретний / інтервальний)</span>
+        <span class="kw-pill">📊 Варіанта (Xᵢ) та частота (nᵢ)</span>
+        <span class="kw-pill">📏 Міри центральної тенденції та варіації</span>
+        <span class="kw-pill">📈 Регресія та ANOVA</span>
+      </div>
+
+      <p style="margin-top: 14px;">
+        <strong>Варіаційний ряд</strong> — це впорядкований за зростанням або спаданням набір числових значень досліджуваної ознаки із зазначенням частоти повторення кожного варіанта. Основні структурні елементи ряду:
+      </p>
+
+      <div class="three-col-grid">
+        <div class="mini-info-card avoid-break">
+          <h4>1. Варіанта (X<sub>i</sub>) та розмах (R)</h4>
+          <p><strong>Варіанта (X<sub>i</sub>)</strong> — окреме числове значення ознаки (наприклад, оцінка 7 балів). <strong>Розмах варіації</strong> показує ширину розкиду даних: <code>R = X<sub>max</sub> &minus; X<sub>min</sub></code>.</p>
+        </div>
+        <div class="mini-info-card avoid-break">
+          <h4>2. Частота (n<sub>i</sub>) та частка (w<sub>i</sub>)</h4>
+          <p><strong>Абсолютна частота (n<sub>i</sub>)</strong> — скільки разів значення <em>X<sub>i</sub></em> трапилося у вибірці (&Sigma;<em>n<sub>i</sub> = n</em>). <strong>Відносна частота:</strong> <code>w<sub>i</sub> = (n<sub>i</sub> / n) &middot; 100%</code>.</p>
+        </div>
+        <div class="mini-info-card avoid-break">
+          <h4>3. Дискретний vs Інтервальний</h4>
+          <p><strong>Дискретний ряд</strong> будують для окремих цілих значень (оцінки, кількість помилок). <strong>Інтервальний ряд</strong> — для неперервних величин (зріст, швидкість читання), розбитих на <em>k</em> інтервалів за формулою Стерджесса: <code>k &approx; 1 + 3,322 &middot; lg(n)</code>.</p>
+        </div>
+      </div>
+
+      <!-- Рис. 1: Три етапи побудови варіаційного ряду на прикладі з документа -->
+      <figure class="figure-block avoid-break">
+        <div class="figure-canvas">
+          <svg width="860" height="190" viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="856" height="186" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="430" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Три етапи побудови дискретного варіаційного ряду (на навчальному прикладі з вибіркою n = 8)</text>
+
+            <!-- Етап 1 -->
+            <rect x="18" y="42" width="248" height="130" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+            <text x="142" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">ЕТАП 1. ЗБІР ДАНИХ</text>
+            <text x="142" y="81" text-anchor="middle" font-size="11" fill="#334155">Первинні результати тестування</text>
+            <text x="142" y="96" text-anchor="middle" font-size="11" fill="#334155">учнів у довільному порядку:</text>
+            <rect x="34" y="110" width="216" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+            <text x="142" y="131" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">5, 6, 5, 7, 8, 7, 6, 5</text>
+
+            <path d="M270 107 L296 107" stroke="#64748b" stroke-width="2" marker-end="url(#arr-vr)"/>
+
+            <!-- Етап 2 -->
+            <rect x="302" y="42" width="254" height="130" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+            <text x="429" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">ЕТАП 2. УПОРЯДКУВАННЯ</text>
+            <text x="429" y="81" text-anchor="middle" font-size="11" fill="#334155">Ранжування в порядку зростання</text>
+            <text x="429" y="96" text-anchor="middle" font-size="11" fill="#334155">(розмах R = 8 &minus; 5 = 3 бали):</text>
+            <rect x="318" y="110" width="222" height="34" rx="6" fill="#ffffff" stroke="#fde68a"/>
+            <text x="429" y="131" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">5, 5, 5, 6, 6, 7, 7, 8</text>
+
+            <path d="M560 107 L586 107" stroke="#64748b" stroke-width="2" marker-end="url(#arr-vr)"/>
+
+            <!-- Етап 3 -->
+            <rect x="592" y="42" width="250" height="130" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+            <text x="717" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">ЕТАП 3. ГРУПУВАННЯ</text>
+            <text x="717" y="81" text-anchor="middle" font-size="11" fill="#334155">Підрахунок частоти (nᵢ)</text>
+            <text x="717" y="96" text-anchor="middle" font-size="11" fill="#334155">кожного варіанта (Xᵢ):</text>
+
+            <rect x="615" y="106" width="204" height="52" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+            <line x1="615" y1="132" x2="819" y2="132" stroke="#cbd5e1"/>
+            <line x1="685" y1="106" x2="685" y2="158" stroke="#cbd5e1"/>
+            <line x1="718" y1="106" x2="718" y2="158" stroke="#cbd5e1"/>
+            <line x1="752" y1="106" x2="752" y2="158" stroke="#cbd5e1"/>
+            <line x1="785" y1="106" x2="785" y2="158" stroke="#cbd5e1"/>
+
+            <text x="650" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Значення</text>
+            <text x="701" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">5</text>
+            <text x="735" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">6</text>
+            <text x="768" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">7</text>
+            <text x="802" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">8</text>
+
+            <text x="650" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Частота</text>
+            <text x="701" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">3</text>
+            <text x="735" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">2</text>
+            <text x="768" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">2</text>
+            <text x="802" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">1</text>
+
+            <defs>
+              <marker id="arr-vr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#64748b"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        <figcaption class="figure-caption"><span>Рис. 1.</span> Алгоритм побудови дискретного варіаційного ряду: збір, ранжування та групування за частотами</figcaption>
+      </figure>
+    </article>
+
+    <!-- ========================================================================
+         ЧАСТИНА ІІ. ОСНОВНІ СТАТИСТИЧНІ ХАРАКТЕРИСТИКИ + ІНТЕРАКТИВНИЙ ПРИКЛАД 1
+         ======================================================================== -->
+    <div class="part-banner amber avoid-break" id="theory-stats">
+      <h2>Хід заняття • ІІ. Основні статистичні характеристики варіаційного ряду</h2>
+    </div>
+
+    <article class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--amber-main);">2</span>
+        <h3>Міри центральної тенденції та показники мінливості (варіації)</h3>
+      </div>
+
+      <p>
+        Для повного опису педагогічної вибірки недостатньо знати лише середній бал — необхідно поєднувати <strong>міри центральної тенденції</strong> (описують типовий рівень групи) та <strong>міри варіації</strong> (показують, наскільки сильно відрізняються результати окремих учнів між собою).
+      </p>
+
+      <div class="two-col-grid">
+        <!-- 2.1 Середнє арифметичне -->
+        <div class="stat-card blue avoid-break">
+          <div>
+            <div class="st-tag">2.1. Міра центральної тенденції</div>
+            <div class="st-title">Середнє арифметичне (Mean, <span class="overline">X</span>)</div>
+            <p style="font-size: 13.5px;">Сума всіх значень вибірки, поділена на їх кількість <em>n</em> (для згрупованого ряду використовують середнє зважене за частотами <em>n<sub>i</sub></em>).</p>
+            <div class="formula-box">
+              <span class="overline">X</span> =
+              <span class="frac">
+                <span class="frac-num">&Sigma; X<sub>i</sub></span>
+                <span class="frac-den">n</span>
+              </span>
+              &nbsp;=&nbsp;
+              <span class="frac">
+                <span class="frac-num">&Sigma; (X<sub>i</sub> &middot; n<sub>i</sub>)</span>
+                <span class="frac-den">&Sigma; n<sub>i</sub></span>
+              </span>
+            </div>
+          </div>
+          <div class="st-example">
+            <strong>Приклад:</strong> для <code>5, 6, 7, 8</code>: <span class="overline">X</span> = (5 + 6 + 7 + 8) / 4 = <strong>6,5</strong>. Чутливе до екстремально низьких або високих оцінок («викидів»).
+          </div>
+        </div>
+
+        <!-- 2.2 Мода -->
+        <div class="stat-card green avoid-break">
+          <div>
+            <div class="st-tag">2.2. Показник найбільшої частоти</div>
+            <div class="st-title">Мода (Mode, M<sub>o</sub>)</div>
+            <p style="font-size: 13.5px;">Варіанта, яка зустрічається в ряді найчастіше (має максимальну частоту <em>n<sub>i</sub></em>). Ряд може мати дві моди (бімодальний) або не мати жодної.</p>
+            <div class="formula-box">
+              M<sub>o</sub> = X<sub>i</sub> &nbsp;при&nbsp; n<sub>i</sub> = max
+            </div>
+          </div>
+          <div class="st-example">
+            <strong>Приклад:</strong> у ряді <code>5, 5, 5, 6, 6, 7, 7, 8</code> число 5 повторюється 3 рази, отже <strong>M<sub>o</sub> = 5</strong>. Показує найтиповішу оцінку в класі.
+          </div>
+        </div>
+
+        <!-- 2.3 Медіана -->
+        <div class="stat-card amber avoid-break">
+          <div>
+            <div class="st-tag">2.3. Структурний центр ряду</div>
+            <div class="st-title">Медіана (Median, M<sub>e</sub>)</div>
+            <p style="font-size: 13.5px;">Серединне значення ранжованого ряду, яке ділить вибірку навпіл (50% учнів мають результат &le; <em>M<sub>e</sub></em>, і 50% — &ge; <em>M<sub>e</sub></em>). Стійка до викидів.</p>
+            <div class="formula-box">
+              M<sub>e</sub> =
+              <span class="frac">
+                <span class="frac-num">X<sub>n/2</sub> + X<sub>n/2 + 1</sub></span>
+                <span class="frac-den">2</span>
+              </span>
+              &nbsp;(при парному n)
+            </div>
+          </div>
+          <div class="st-example">
+            <strong>Приклад:</strong> для ряду з центральними елементами 6 і 7: M<sub>e</sub> = (6 + 7) / 2 = <strong>6,5</strong>.
+          </div>
+        </div>
+
+        <!-- 2.4 Дисперсія, СВ, Коефіцієнт варіації -->
+        <div class="stat-card violet avoid-break">
+          <div>
+            <div class="st-tag">2.4. Міри розсіювання та однорідності</div>
+            <div class="st-title">Дисперсія (D), &sigma; та коефіцієнт варіації (V)</div>
+            <p style="font-size: 13.5px;"><strong>Дисперсія (D)</strong> — середній квадрат відхилень від <span class="overline">X</span>. <strong>Середнє квадратичне відхилення</strong> (<em>&sigma; = S<sub>kv</sub> = &radic;D</em>) виражається в тих самих одиницях, що й бали. <strong>Коефіцієнт варіації</strong> (<em>V = (&sigma; / <span class="overline">X</span>) &middot; 100%</em>) оцінює однорідність вибірки (<em>V &lt; 20%</em> — однорідна).</p>
+            <div class="formula-box">
+              D =
+              <span class="frac">
+                <span class="frac-num">&Sigma; (X<sub>i</sub> &minus; <span class="overline">X</span>)<sup>2</sup> &middot; n<sub>i</sub></span>
+                <span class="frac-den">n</span>
+              </span>
+              ; &nbsp; S<sub>kv</sub> = &radic;D
+            </div>
+          </div>
+          <div class="st-example">
+            <strong>Приклад:</strong> для <code>5, 6, 7, 8</code> (<span class="overline">X</span> = 6,5): D = [(5&minus;6,5)<sup>2</sup> + (6&minus;6,5)<sup>2</sup> + (7&minus;6,5)<sup>2</sup> + (8&minus;6,5)<sup>2</sup>] / 4 = <strong>1,25</strong>; S<sub>kv</sub> &approx; <strong>1,12</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- ІНТЕРАКТИВНИЙ ПРИКЛАД № 1 -->
+      <div class="interactive-lab avoid-break" id="lab-variation">
+        <div class="lab-header">
+          <div>
+            <span class="lab-badge">🧪 Інтерактивний приклад № 1</span>
+            <strong style="margin-left: 8px; font-size: 15.5px;">Живий конструктор варіаційного ряду та статистичних характеристик</strong>
+          </div>
+          <span style="font-size: 12.5px; color: var(--text-muted);">Оберіть готовий набір або введіть власні бали через кому</span>
+        </div>
+
+        <div class="lab-controls no-print">
+          <button type="button" class="btn-chip active" onclick="loadVarPreset('lecture', this)">Приклад із теорії (n = 8)</button>
+          <button type="button" class="btn-chip" onclick="loadVarPreset('task30', this)">Практичне завдання (n = 30)</button>
+          <button type="button" class="btn-chip" onclick="loadVarPreset('outlier', this)">Клас із «викидом» (11 балів)</button>
+          <button type="button" class="btn-chip" onclick="loadVarPreset('homogeneous', this)">Однорідна група (7–8 балів)</button>
+        </div>
+
+        <div class="lab-input-row no-print">
+          <input type="text" id="var-raw-input" class="lab-text-input" value="5, 6, 5, 7, 8, 7, 6, 5" aria-label="Числові дані через кому">
+          <button type="button" class="btn btn-primary btn-sm" onclick="computeVariationLab()">Обчислити характеристики</button>
+        </div>
+
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; background: #ffffff; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-light);">
+          <strong>Ранжований ряд:</strong> <span id="var-sorted-out" class="mono">5, 5, 5, 6, 6, 7, 7, 8</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-label">Обсяг (n)</div>
+            <div class="kpi-val" id="kpi-n">8</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Середнє (<span class="overline">X</span>)</div>
+            <div class="kpi-val" id="kpi-mean">6,13</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Мода (M<sub>o</sub>)</div>
+            <div class="kpi-val" id="kpi-mode">5</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Медіана (M<sub>e</sub>)</div>
+            <div class="kpi-val" id="kpi-med">6,0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Дисперсія (D)</div>
+            <div class="kpi-val" id="kpi-var">1,11</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">S<sub>kv</sub> / V%</div>
+            <div class="kpi-val" id="kpi-sd">1,05 (17%)</div>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="table-wrap" style="margin: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Варіанта (X<sub>i</sub>)</th>
+                  <th>Частота (n<sub>i</sub>)</th>
+                  <th>Частка (w<sub>i</sub>, %)</th>
+                  <th>X<sub>i</sub> &middot; n<sub>i</sub></th>
+                </tr>
+              </thead>
+              <tbody id="var-freq-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="figure-block" style="margin: 0;">
+            <div class="figure-canvas">
+              <svg id="var-lab-svg" width="420" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <div id="var-interp-text" style="font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; text-align: left;"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         ЧАСТИНА ІІІ. РЕГРЕСІЙНИЙ ТА ДИСПЕРСІЙНИЙ АНАЛІЗ + ІНТЕРАКТИВНІ ПРИКЛАДИ 2 ТА 3
+         ======================================================================== -->
+    <div class="part-banner violet avoid-break" id="theory-reg-anova">
+      <h2>Хід заняття • ІІІ. Регресійний та дисперсійний аналіз у педагогічних дослідженнях</h2>
+    </div>
+
+    <!-- Блок 3.1: Регресійний аналіз -->
+    <article class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--violet-main);">3</span>
+        <h3>Регресійний аналіз: моделювання зв'язку та прогнозування значень залежної змінної</h3>
+      </div>
+
+      <p>
+        <strong>Регресійний аналіз</strong> — це статистичний метод дослідження залежності між <em>незалежною змінною (фактором, X)</em> та <em>залежною змінною (результатом, Y)</em>. На відміну від кореляційного аналізу (який лише вимірює тісноту зв'язку), регресійний аналіз будує <strong>математичне рівняння</strong>, що дозволяє <strong>прогнозувати</strong> очікуване значення <em>Y</em> для будь-якого заданого значення фактора <em>X</em>.
+      </p>
+
+      <div class="two-col-grid">
+        <div class="stat-card blue avoid-break">
+          <div>
+            <div class="st-tag">Рівняння парної лінійної регресії</div>
+            <div class="st-title">Модель прогнозування: <span style="text-decoration: overline;">Y</span> = aX + b</div>
+            <div class="formula-box">
+              &#374; = a &middot; X + b
+            </div>
+            <p style="font-size: 13.5px;">
+              <strong>a (коефіцієнт регресії / нахил):</strong> показує, на скільки одиниць у середньому зміниться результат <em>Y</em> при збільшенні фактора <em>X</em> на 1 одиницю.<br>
+              <strong>b (вільний член):</strong> теоретичне значення <em>Y</em> при <em>X = 0</em>.
+            </p>
+          </div>
+          <div class="st-example">
+            <strong>Функції Excel:</strong> <code>=SLOPE(відомі_Y; відомі_X)</code> обчислює <em>a</em>; <code>=INTERCEPT(відомі_Y; відомі_X)</code> обчислює <em>b</em>; <code>=FORECAST(нове_X; відомі_Y; відомі_X)</code> робить прогноз.
+          </div>
+        </div>
+
+        <div class="stat-card green avoid-break">
+          <div>
+            <div class="st-tag">Оцінювання якості регресійної моделі</div>
+            <div class="st-title">Коефіцієнт детермінації (R<sup>2</sup>)</div>
+            <div class="formula-box">
+              0 &le; R<sup>2</sup> &le; 1 &nbsp;(або 0% &ndash; 100%)
+            </div>
+            <p style="font-size: 13.5px;">
+              Показує, <strong>яка частка дисперсії (змін) залежної змінної Y пояснюється впливом фактора X</strong>. Наприклад, якщо <em>R<sup>2</sup> = 0,85</em>, то 85% успішності учнів зумовлено досліджуваною методикою, а 15% — іншими чинниками.
+            </p>
+          </div>
+          <div class="st-example">
+            <strong>Шкала точності прогнозу:</strong> <em>R<sup>2</sup> &ge; 0,70</em> — висока точність моделі; <em>0,50 &ndash; 0,69</em> — задовільна; <em>&lt; 0,50</em> — модель потребує врахування додаткових факторів.
+          </div>
+        </div>
+      </div>
+
+      <!-- ІНТЕРАКТИВНИЙ ПРИКЛАД № 2: Лінійна регресія -->
+      <div class="interactive-lab violet-lab avoid-break" id="lab-regression">
+        <div class="lab-header">
+          <div>
+            <span class="lab-badge">📈 Інтерактивний приклад № 2</span>
+            <strong style="margin-left: 8px; font-size: 15.5px;">Симулятор лінійної регресії: прогноз успішності учнів</strong>
+          </div>
+          <span style="font-size: 12.5px; color: var(--text-muted);">Залежність бала з математики (Y) від кількості тренувальних вправ (X)</span>
+        </div>
+
+        <div class="lab-controls no-print">
+          <button type="button" class="btn-chip active" onclick="setRegModel('strong', this)">Систематичні тренування (R² = 0,94)</button>
+          <button type="button" class="btn-chip" onclick="setRegModel('moderate', this)">Помірний вплив (R² = 0,68)</button>
+        </div>
+
+        <div class="lab-split">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Задане значення фактора X (вправ на тиждень):</span>
+                <span id="reg-x-val" style="color: var(--violet-main); font-size: 15px;">6 вправ</span>
+              </div>
+              <input type="range" id="reg-x-slider" min="1" max="10" step="1" value="6" oninput="updateRegressionLab()">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 3px;">
+                <span>1 (мінімум)</span>
+                <span>5 (спостереження)</span>
+                <span>10 (екстраполяція)</span>
+              </div>
+            </div>
+
+            <div class="kpi-strip four" style="margin-bottom: 10px;">
+              <div class="kpi-box">
+                <div class="kpi-label">Нахил (a)</div>
+                <div class="kpi-val" id="reg-a-out" style="color: var(--violet-dark);">0,82</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Зсув (b)</div>
+                <div class="kpi-val" id="reg-b-out" style="color: var(--violet-dark);">4,10</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Точність R<sup>2</sup></div>
+                <div class="kpi-val" id="reg-r2-out" style="color: var(--green-dark);">0,94</div>
+              </div>
+              <div class="kpi-box" style="background: var(--violet-bg); border-color: var(--violet-border);">
+                <div class="kpi-label">Прогноз &#374;</div>
+                <div class="kpi-val" id="reg-yhat-out" style="color: var(--red-main);">9,02 б.</div>
+              </div>
+            </div>
+
+            <div id="reg-explanation" style="font-size: 13px; background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 10px 12px; color: var(--text-secondary);"></div>
+          </div>
+
+          <div class="figure-block" style="margin: 0;">
+            <div class="figure-canvas">
+              <svg id="reg-lab-svg" width="430" height="215" viewBox="0 0 430 215" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Блок 3.2: Дисперсійний аналіз (ANOVA) -->
+    <article class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--amber-main);">4</span>
+        <h3>Дисперсійний аналіз (ANOVA): порівняння середніх більше ніж двох груп</h3>
+      </div>
+
+      <p>
+        Коли педагог-дослідник порівнює результати навчання у <strong>трьох і більше групах</strong> (наприклад, у 3-А, 3-Б та 3-В класах або у трьох групах дошкільників, де застосовувалися різні дидактичні методики), використовувати класичний <em>t</em>-критерій Стьюдента попарно некоректно — це різко збільшує ймовірність помилкового висновку. Для одночасного порівняння середніх кількох груп застосовують <strong>однофакторний дисперсійний аналіз (ANOVA — Analysis of Variance)</strong>.
+      </p>
+
+      <div class="three-col-grid">
+        <div class="mini-info-card avoid-break">
+          <h4>1. Ідея розкладання дисперсії</h4>
+          <p>Загальна варіація оцінок усіх учнів складається з двох частин:<br>
+          • <strong>Міжгрупова дисперсія (D<sub>між</sub>)</strong> — відмінності <em>між</em> середніми балами груп (вплив методики).<br>
+          • <strong>Внутрішньогрупова (D<sub>внутр</sub>)</strong> — випадкові індивідуальні відмінності <em>всередині</em> класів.</p>
+        </div>
+        <div class="mini-info-card avoid-break">
+          <h4>2. F-критерій Фішера</h4>
+          <div class="formula-box" style="margin: 6px 0; font-size: 15px;">
+            F<sub>емп</sub> =
+            <span class="frac">
+              <span class="frac-num">D<sub>між</sub></span>
+              <span class="frac-den">D<sub>внутр</sub></span>
+            </span>
+          </div>
+          <p>Якщо відмінності між групами суттєві, то <em>D<sub>між</sub></em> значно перевищує <em>D<sub>внутр</sub></em>, і значення <strong>F<sub>емп</sub></strong> стає великим.</p>
+        </div>
+        <div class="mini-info-card avoid-break">
+          <h4>3. Правило прийняття рішення</h4>
+          <p>Порівнюють <em>F<sub>емп</sub></em> із табличним критичним значенням <em>F<sub>крит</sub></em> (або <em>p-value</em> з рівнем значущості &alpha; = 0,05):<br>
+          • <strong>F<sub>емп</sub> &gt; F<sub>крит</sub> (p &lt; 0,05):</strong> різниця між середніми груп <em>статистично значуща</em>.<br>
+          • <strong>F<sub>емп</sub> &le; F<sub>крит</sub> (p &ge; 0,05):</strong> відмінності випадкові.</p>
+        </div>
+      </div>
+
+      <!-- ІНТЕРАКТИВНИЙ ПРИКЛАД № 3: Дисперсійний аналіз ANOVA -->
+      <div class="interactive-lab amber-lab avoid-break" id="lab-anova">
+        <div class="lab-header">
+          <div>
+            <span class="lab-badge">⚖️ Інтерактивний приклад № 3</span>
+            <strong style="margin-left: 8px; font-size: 15.5px;">Симулятор ANOVA: порівняння середніх балів трьох класів (по 10 учнів)</strong>
+          </div>
+          <span style="font-size: 12.5px; color: var(--text-muted);">Критичне значення F<sub>крит</sub>(&alpha;=0,05; df₁=2; df₂=27) = 3,35</span>
+        </div>
+
+        <div class="lab-controls no-print">
+          <button type="button" class="btn-chip active" onclick="setAnovaPreset(6.4, 7.5, 9.1, this)">Суттєва різниця методик (F &gt; 3,35)</button>
+          <button type="button" class="btn-chip" onclick="setAnovaPreset(7.2, 7.5, 7.8, this)">Випадкові коливання (F &lt; 3,35)</button>
+        </div>
+
+        <div class="lab-split">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Середній бал 3-А класу (традиційна методика):</span>
+                <span id="anova-g1-val" style="color: var(--amber-dark);">6,4 бала</span>
+              </div>
+              <input type="range" id="anova-g1" min="4.0" max="11.0" step="0.1" value="6.4" oninput="updateAnovaLab()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Середній бал 3-Б класу (часткова гейміфікація):</span>
+                <span id="anova-g2-val" style="color: var(--amber-dark);">7,5 бала</span>
+              </div>
+              <input type="range" id="anova-g2" min="4.0" max="11.0" step="0.1" value="7.5" oninput="updateAnovaLab()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Середній бал 3-В класу (інтерактивні картки):</span>
+                <span id="anova-g3-val" style="color: var(--amber-dark);">9,1 бала</span>
+              </div>
+              <input type="range" id="anova-g3" min="4.0" max="11.0" step="0.1" value="9.1" oninput="updateAnovaLab()">
+            </div>
+
+            <div class="kpi-strip four" style="margin-bottom: 10px;">
+              <div class="kpi-box">
+                <div class="kpi-label">D<sub>між</sub></div>
+                <div class="kpi-val" id="anova-msb" style="color: var(--amber-dark);">18,43</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">D<sub>внутр</sub></div>
+                <div class="kpi-val" id="anova-msw" style="color: var(--text-secondary);">1,20</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">F<sub>емп</sub></div>
+                <div class="kpi-val" id="anova-f" style="color: var(--blue-dark);">15,36</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">F<sub>крит</sub> (0,05)</div>
+                <div class="kpi-val" style="color: var(--text-muted);">3,35</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="figure-block" style="margin: 0;">
+            <div class="figure-canvas">
+              <svg id="anova-lab-svg" width="430" height="205" viewBox="0 0 430 205" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <div id="anova-verdict" style="font-size: 13px; font-weight: 700; margin-top: 8px; padding: 8px 10px; border-radius: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================================
+         ЧАСТИНА IV. ПРАКТИЧНЕ ЗАВДАННЯ ТА ЕТАЛОН РОЗРАХУНКІВ У EXCEL
+         ======================================================================== -->
+    <div class="part-banner practice avoid-break" id="practical-task">
+      <h2>Хід заняття • IV. Практичне завдання (обчислення в табличному процесорі)</h2>
+    </div>
+
+    <section class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--green-main);">5</span>
+        <h3>Побудова варіаційного ряду та обчислення характеристик за оцінками 30 дітей</h3>
+      </div>
+
+      <p>
+        <strong>Вихідні емпіричні дані.</strong> Проведено діагностичне тестування <strong>30 дітей</strong>. Отримано такі первинні результати:
+      </p>
+      <div class="raw-data-box">
+        <strong>Первинний ряд (n = 30):</strong> 5, 6, 7, 8, 5, 7, 6, 9, 8, 6, 7, 8, 9, 5, 6, 7, 8, 7, 6, 9, 8, 7, 5, 6, 7, 8, 9, 6, 7, 8<br>
+        <strong>Упорядкований ряд (за зростанням):</strong> 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9
+      </div>
+
+      <p>
+        <strong>Завдання:</strong> у табличному процесорі (Microsoft Excel або Google Таблиці) сформуйте розрахункову таблицю варіаційного ряду за наведеним нижче шаблоном формул, обчисліть усі статистичні показники (<em>X<sub>ср</sub>, D, S<sub>kv</sub>, M<sub>o</sub>, M<sub>e</sub></em>), побудуйте графік розподілу частот і сформулюйте висновки до роботи за трипунктовим планом.
+      </p>
+
+      <!-- Шаблон Excel з формулами та перевіреними результатами -->
+      <div class="excel-mock avoid-break">
+        <div class="excel-header-bar">
+          <span>Аркуш: Варіаційний_ряд (шаблон формул Excel та перевірочні результати)</span>
+          <span>n = 30 дітей</span>
+        </div>
+        <table class="sheet-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>A (X<sub>i</sub>)</th>
+              <th>B (n<sub>i</sub>)</th>
+              <th>C (X<sub>i</sub> &middot; n<sub>i</sub>)</th>
+              <th>D (X<sub>i</sub> &minus; X<sub>ср</sub>)</th>
+              <th>E (X<sub>i</sub> &minus; X<sub>ср</sub>)<sup>2</sup></th>
+              <th>F (X<sub>i</sub> &minus; X<sub>ср</sub>)<sup>2</sup> &middot; n<sub>i</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-num">2</td>
+              <td><strong>5</strong></td>
+              <td><strong>4</strong></td>
+              <td class="formula-cell">=A2*B2 &rarr; <strong>20</strong></td>
+              <td class="formula-cell">=A2-$B$9 &rarr; <strong>&minus;2</strong></td>
+              <td class="formula-cell">=D2*D2 &rarr; <strong>4</strong></td>
+              <td class="formula-cell">=E2*B2 &rarr; <strong>16</strong></td>
+            </tr>
+            <tr>
+              <td class="row-num">3</td>
+              <td><strong>6</strong></td>
+              <td><strong>7</strong></td>
+              <td class="formula-cell">=A3*B3 &rarr; <strong>42</strong></td>
+              <td class="formula-cell">=A3-$B$9 &rarr; <strong>&minus;1</strong></td>
+              <td class="formula-cell">=D3*D3 &rarr; <strong>1</strong></td>
+              <td class="formula-cell">=E3*B3 &rarr; <strong>7</strong></td>
+            </tr>
+            <tr>
+              <td class="row-num">4</td>
+              <td><strong>7</strong></td>
+              <td><strong>8</strong></td>
+              <td class="formula-cell">=A4*B4 &rarr; <strong>56</strong></td>
+              <td class="formula-cell">=A4-$B$9 &rarr; <strong>0</strong></td>
+              <td class="formula-cell">=D4*D4 &rarr; <strong>0</strong></td>
+              <td class="formula-cell">=E4*B4 &rarr; <strong>0</strong></td>
+            </tr>
+            <tr>
+              <td class="row-num">5</td>
+              <td><strong>8</strong></td>
+              <td><strong>7</strong></td>
+              <td class="formula-cell">=A5*B5 &rarr; <strong>56</strong></td>
+              <td class="formula-cell">=A5-$B$9 &rarr; <strong>+1</strong></td>
+              <td class="formula-cell">=D5*D5 &rarr; <strong>1</strong></td>
+              <td class="formula-cell">=E5*B5 &rarr; <strong>7</strong></td>
+            </tr>
+            <tr>
+              <td class="row-num">6</td>
+              <td><strong>9</strong></td>
+              <td><strong>4</strong></td>
+              <td class="formula-cell">=A6*B6 &rarr; <strong>36</strong></td>
+              <td class="formula-cell">=A6-$B$9 &rarr; <strong>+2</strong></td>
+              <td class="formula-cell">=D6*D6 &rarr; <strong>4</strong></td>
+              <td class="formula-cell">=E6*B6 &rarr; <strong>16</strong></td>
+            </tr>
+            <tr style="background: #f1f5f9; font-weight: 700;">
+              <td class="row-num">7</td>
+              <td>&Sigma;</td>
+              <td class="formula-cell">=SUM(B2:B6) &rarr; <strong>30</strong></td>
+              <td class="formula-cell">=SUM(C2:C6) &rarr; <strong>210</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td class="formula-cell">=SUM(F2:F6) &rarr; <strong>46</strong></td>
+            </tr>
+            <tr>
+              <td class="row-num">9</td>
+              <td><strong>X<sub>ср</sub> =</strong></td>
+              <td class="result-highlight">=C7/B7 &rarr; 7,0</td>
+              <td colspan="4" style="text-align: left; font-size: 12px; color: #475569;">Середній бал вибірки (210 / 30 = 7,0 бала)</td>
+            </tr>
+            <tr>
+              <td class="row-num">10</td>
+              <td><strong>D =</strong></td>
+              <td class="result-highlight">=F7/B7 &rarr; 1,53</td>
+              <td colspan="4" style="text-align: left; font-size: 12px; color: #475569;">Дисперсія варіаційного ряду (46 / 30 &approx; 1,533)</td>
+            </tr>
+            <tr>
+              <td class="row-num">11</td>
+              <td><strong>S<sub>kv</sub> =</strong></td>
+              <td class="result-highlight">=B10^0,5 &rarr; 1,24</td>
+              <td colspan="4" style="text-align: left; font-size: 12px; color: #475569;">Середнє квадратичне відхилення (&radic;1,533 &approx; 1,238 бала; V = 17,7%)</td>
+            </tr>
+            <tr>
+              <td class="row-num">12</td>
+              <td><strong>M<sub>o</sub> =</strong></td>
+              <td class="result-highlight">=A4 &rarr; 7</td>
+              <td colspan="4" style="text-align: left; font-size: 12px; color: #475569;">Мода (найчастіша оцінка 7 балів має частоту n = 8)</td>
+            </tr>
+            <tr>
+              <td class="row-num">13</td>
+              <td><strong>M<sub>e</sub> =</strong></td>
+              <td class="result-highlight">7</td>
+              <td colspan="4" style="text-align: left; font-size: 12px; color: #475569;">Медіана (середнє 15-го та 16-го значень ранжованого ряду: (7 + 7) / 2 = 7)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-callout green avoid-break">
+        <div class="callout-title">📋 План формулювання висновків до практичної роботи:</div>
+        <p style="font-size: 13.5px;">
+          1. <strong>Що було метою практичної роботи:</strong> закріпити вміння будувати варіаційний ряд, обчислювати його основні статистичні характеристики (<em>X<sub>ср</sub>, D, S<sub>kv</sub>, M<sub>o</sub>, M<sub>e</sub></em>) у табличному процесорі та застосовувати регресійний і дисперсійний аналіз.<br>
+          2. <strong>Які етапи аналізу даних було проведено:</strong> здійснено збір первинних тестових балів 30 дітей, їх упорядкування в порядку зростання, групування за частотами та автоматизоване обчислення показників центру й варіації.<br>
+          3. <strong>Як знання про варіаційний ряд може бути корисним у професійній діяльності:</strong> дозволяє вчителю початкових класів і вихователю ЗДО об'єктивно оцінювати рівень успішності групи, виявляти найтиповіші результати (моду), оцінювати однорідність класу за дисперсією та планувати індивідуальну роботу з дітьми.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ЧАСТИНА V. РОЗШИРЕНІ КОНТРОЛЬНІ ЗАПИТАННЯ ТА ТРЕНАЖЕР САМОПЕРЕВІРКИ
+         ======================================================================== -->
+    <div class="part-banner violet avoid-break" id="control-questions">
+      <h2>Хід заняття • V. Розширені контрольні запитання та самоперевірка</h2>
+    </div>
+
+    <section class="card avoid-break">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--violet-main);">6</span>
+        <h3>Вісім контрольних запитань для підготовки до захисту практичної роботи</h3>
+      </div>
+
+      <ul class="control-q-list">
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">1</span> Що таке варіаційний ряд у педагогічних дослідженнях та з яких етапів складається його побудова?</div>
+          <div class="cq-answer"><strong>Варіаційний ряд</strong> — це впорядкований набір числових значень досліджуваної ознаки (варіант <em>X<sub>i</sub></em>) із зазначенням частоти їх повторення (<em>n<sub>i</sub></em>). Побудова включає три етапи: 1) збір первинних даних; 2) упорядкування (ранжування) даних за зростанням або спаданням; 3) групування даних шляхом підрахунку частот.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">2</span> Чим відрізняється дискретний варіаційний ряд від інтервального та коли доцільно використовувати кожен із них?</div>
+          <div class="cq-answer"><strong>Дискретний ряд</strong> будують, коли ознака набуває окремих фіксованих значень (наприклад, оцінки 5, 6, 7, 8, 9 балів). <strong>Інтервальний ряд</strong> застосовують для неперервних величин (зріст, швидкість читання) або при великому розмаху варіації, об'єднуючи значення у числові інтервали.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">3</span> Порівняйте три міри центральної тенденції: середнє арифметичне, моду та медіану. У якому випадку медіана точніше описує клас, ніж середнє арифметичне?</div>
+          <div class="cq-answer"><strong>Середнє арифметичне</strong> враховує суму всіх значень; <strong>мода</strong> вказує на значення з найбільшою частотою; <strong>медіана</strong> ділить упорядкований ряд навпіл. Якщо в класі є один-два учні з аномально низькими або високими балами («викиди»), середнє арифметичне зміщується, а <strong>медіана</strong> залишається стійкою та об'єктивніше відображає типовий рівень.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">4</span> Що характеризують дисперсія (D), середнє квадратичне відхилення (S<sub>kv</sub>) та коефіцієнт варіації (V)?</div>
+          <div class="cq-answer">Вони вимірюють <strong>розсіювання (мінливість)</strong> даних навколо середнього арифметичного. Чим менші <em>D</em> та <em>S<sub>kv</sub></em>, тим ближчі результати всіх дітей до середнього рівня. Якщо коефіцієнт варіації <em>V = (S<sub>kv</sub> / X<sub>ср</sub>) &middot; 100%</em> не перевищує 20%, вибірка вважається <strong>однорідною</strong>.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">5</span> У чому полягає мета регресійного аналізу та як інтерпретувати рівняння лінійної регресії &#374; = aX + b?</div>
+          <div class="cq-answer"><strong>Регресійний аналіз</strong> встановлює аналітичну залежність результативної ознаки <em>Y</em> від фактора <em>X</em> для <strong>прогнозування</strong> значень <em>Y</em>. Коефіцієнт <em>a</em> показує, на скільки одиниць змінюється <em>Y</em> при зростанні <em>X</em> на 1 одиницю, а <em>b</em> — базове значення <em>Y</em> при <em>X = 0</em>.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">6</span> Що показує коефіцієнт детермінації R<sup>2</sup> у регресійному аналізі?</div>
+          <div class="cq-answer"><strong>Коефіцієнт детермінації R<sup>2</sup></strong> (від 0 до 1) показує, яка частка (у відсотках) варіації залежної змінної <em>Y</em> пояснюється впливом досліджуваного фактора <em>X</em> у побудованій регресійній моделі.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">7</span> Для чого використовують однофакторний дисперсійний аналіз (ANOVA) та в чому сутність F-критерію Фішера?</div>
+          <div class="cq-answer"><strong>ANOVA</strong> застосовують для одночасного порівняння середніх значень <strong>трьох і більше груп</strong>. <strong>F-критерій Фішера</strong> обчислюється як відношення <em>міжгрупової дисперсії</em> до <em>внутрішньогрупової</em> (<em>F<sub>емп</sub> = D<sub>між</sub> / D<sub>внутр</sub></em>). Якщо <em>F<sub>емп</sub> &gt; F<sub>крит</sub></em> (<em>p &lt; 0,05</em>), відмінності між групами є статистично значущими.</div>
+        </li>
+        <li class="control-q-item avoid-break">
+          <div class="cq-question"><span class="cq-num">8</span> Які вбудовані функції табличного процесора (Excel / Google Таблиці) автоматизують обчислення характеристик варіаційного ряду та регресії?</div>
+          <div class="cq-answer">Для описової статистики: <code>AVERAGE</code> (середнє), <code>MODE</code> (мода), <code>MEDIAN</code> (медіана), <code>VAR.P</code> (генеральна дисперсія), <code>STDEV.P</code> (середнє квадратичне відхилення); для лінійної регресії: <code>SLOPE</code> (коефіцієнт <em>a</em>), <code>INTERCEPT</code> (коефіцієнт <em>b</em>), <code>FORECAST</code> (прогноз <em>Y</em>).</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Інтерактивний тренажер самоперевірки (6 запитань, тільки для екрана) -->
+    <section class="card no-print">
+      <div class="section-heading">
+        <span class="section-num" style="background: var(--blue-main);">✓</span>
+        <h3>Інтерактивний експрес-тест самоперевірки (6 завдань)</h3>
+      </div>
+      <p style="font-size: 14px;">Оберіть правильний варіант відповіді для кожного тестового завдання:</p>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>1. Упорядкований ряд має вигляд: 4, 5, 6, 8, 9, 10. Чому дорівнює його медіана (M<sub>e</sub>)?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, '7')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="6">6,0</option>
+            <option value="7">7,0 (півсума 6 і 8)</option>
+            <option value="8">8,0</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p>2. У практичному завданні (n = 30) сума &Sigma;(X<sub>i</sub>&minus;X<sub>ср</sub>)<sup>2</sup>&middot;n<sub>i</sub> = 46. Чому дорівнює дисперсія D?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, '1.53')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="1.53">1,53 (46 / 30)</option>
+            <option value="7">7,00 (210 / 30)</option>
+            <option value="1.24">1,24 (&radic;1,53)</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p>3. У регресійній моделі &#374; = 0,8X + 4,0 скільки балів прогнозується для учня, який виконав X = 5 вправ?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, '8')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="4.8">4,8 бала</option>
+            <option value="8">8,0 балів (0,8 &times; 5 + 4,0)</option>
+            <option value="9">9,0 балів</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p>4. Коефіцієнт детермінації моделі становить R<sup>2</sup> = 0,81. Як це інтерпретується?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, '81pct')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="81pct">81% змін результату Y пояснюється впливом фактора X</option>
+            <option value="mean81">Середній бал класу дорівнює 8,1</option>
+            <option value="err">Модель непридатна для прогнозування</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p>5. Для чого застосовують однофакторний дисперсійний аналіз (ANOVA)?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, 'anova3')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="anova3">Для порівняння середніх значень більше ніж двох груп одночасно</option>
+            <option value="anova_med">Для пошуку медіани в одному ряді</option>
+            <option value="anova_pie">Для обчислення кута сектора кругової діаграми</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p>6. У результатах ANOVA отримано F<sub>емп</sub> = 8,42 при F<sub>крит</sub> = 3,35 (p = 0,001). Який висновок правильний?</p>
+          <select class="quiz-select" onchange="checkQuiz(this, 'sig')">
+            <option value="">— Оберіть відповідь —</option>
+            <option value="sig">Відмінності між середніми показниками груп статистично значущі</option>
+            <option value="nosig">Різниця між групами випадкова і несуттєва</option>
+            <option value="zero">Усі групи мають однакові оцінки</option>
+          </select>
+          <div class="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ЧАСТИНА VI. ГОТОВИЙ ШАБЛОН ЗВІТУ СТУДЕНТА (ДЛЯ ЗАПОВНЕННЯ ТА ДРУКУ)
+         ======================================================================== -->
+    <div class="part-banner practice avoid-break" id="report-template">
+      <h2>VI. Шаблон звіту студента (для заповнення та друку на А4)</h2>
+    </div>
+
+    <section class="report-sheet">
+      <div class="report-header-box avoid-break">
+        <div style="text-align: center; font-weight: 800; font-size: 15px; color: var(--text-primary);">
+          ЗВІТ ПРО ВИКОНАННЯ ПРАКТИЧНОГО ЗАНЯТТЯ № 5
+        </div>
+        <div style="text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">
+          Тема: «Побудова варіаційного ряду даних. Обчислення статистичних характеристик. Регресійний та дисперсійний аналіз»
+        </div>
+
+        <div class="form-row">
+          <div class="input-field-wrap">
+            <label for="st-name">Прізвище та ім'я студента</label>
+            <input id="st-name" class="text-input" type="text" placeholder="Наприклад: Ковальчук Дарина">
+          </div>
+          <div class="input-field-wrap">
+            <label for="st-group">Академічна група та дата</label>
+            <input id="st-group" class="text-input" type="text" placeholder="Наприклад: 32-ПО, 08.12.2026">
+          </div>
+        </div>
+      </div>
+
+      <!-- Таблиця варіаційного ряду -->
+      <div class="report-block avoid-break">
+        <h3 style="font-size: 15px; color: var(--blue-dark); margin-bottom: 6px;">1. Розрахункова таблиця варіаційного ряду (n = 30 дітей)</h3>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th style="width: 12%;">X<sub>i</sub></th>
+              <th style="width: 14%;">n<sub>i</sub></th>
+              <th style="width: 18%;">X<sub>i</sub> &middot; n<sub>i</sub></th>
+              <th style="width: 18%;">X<sub>i</sub> &minus; X<sub>ср</sub></th>
+              <th style="width: 18%;">(X<sub>i</sub> &minus; X<sub>ср</sub>)<sup>2</sup></th>
+              <th style="width: 20%;">(X<sub>i</sub> &minus; X<sub>ср</sub>)<sup>2</sup> &middot; n<sub>i</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+            <tr style="background: #f8fafc; font-weight: 700;">
+              <td>&Sigma;</td>
+              <td><input class="text-input" type="text" style="text-align:center;" placeholder="30"></td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+              <td>—</td>
+              <td>—</td>
+              <td><input class="text-input" type="text" style="text-align:center;"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="form-row-5">
+          <div class="input-field-wrap">
+            <label>Середнє (X<sub>ср</sub>)</label>
+            <input class="text-input" type="text" placeholder="=C7/B7">
+          </div>
+          <div class="input-field-wrap">
+            <label>Дисперсія (D)</label>
+            <input class="text-input" type="text" placeholder="=F7/B7">
+          </div>
+          <div class="input-field-wrap">
+            <label>Відхилення (S<sub>kv</sub>)</label>
+            <input class="text-input" type="text" placeholder="=B10^0,5">
+          </div>
+          <div class="input-field-wrap">
+            <label>Мода (M<sub>o</sub>)</label>
+            <input class="text-input" type="text" placeholder="Mo = ...">
+          </div>
+          <div class="input-field-wrap">
+            <label>Медіана (M<sub>e</sub>)</label>
+            <input class="text-input" type="text" placeholder="Me = ...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Висновки за планом -->
+      <div class="report-block avoid-break">
+        <h3 style="font-size: 15px; color: var(--green-dark); margin-bottom: 6px;">2. Висновки до практичної роботи (за планом)</h3>
+        <div class="input-field-wrap" style="margin-bottom: 10px;">
+          <label>1. Що було метою практичної роботи</label>
+          <textarea class="text-area" style="min-height: 44px;" placeholder="Метою практичної роботи було..."></textarea>
+        </div>
+        <div class="input-field-wrap" style="margin-bottom: 10px;">
+          <label>2. Які етапи аналізу даних було проведено</label>
+          <textarea class="text-area" style="min-height: 44px;" placeholder="Під час виконання роботи проведено такі етапи..."></textarea>
+        </div>
+        <div class="input-field-wrap">
+          <label>3. Як знання про варіаційний ряд, регресію та ANOVA може бути корисним у професійній діяльності</label>
+          <textarea class="text-area" style="min-height: 50px;" placeholder="У професійній діяльності вчителя початкової школи та вихователя ЗДО..."></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       ІНТЕРАКТИВНИЙ ПРИКЛАД № 1: КАЛЬКУЛЯТОР ВАРІАЦІЙНОГО РЯДУ
+       ========================================================================== */
+    const varPresets = {
+      lecture: '5, 6, 5, 7, 8, 7, 6, 5',
+      task30: '5, 6, 7, 8, 5, 7, 6, 9, 8, 6, 7, 8, 9, 5, 6, 7, 8, 7, 6, 9, 8, 7, 5, 6, 7, 8, 9, 6, 7, 8',
+      outlier: '6, 6, 7, 7, 7, 7, 8, 12',
+      homogeneous: '7, 7, 8, 7, 8, 8, 7, 8, 7, 8'
+    };
+
+    function loadVarPreset(key, btnEl) {
+      document.querySelectorAll('#lab-variation .btn-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('var-raw-input').value = varPresets[key];
+      computeVariationLab();
+    }
+
+    function fmtUk(num, dec = 2) {
+      return num.toFixed(dec).replace('.', ',');
+    }
+
+    function computeVariationLab() {
+      const rawStr = document.getElementById('var-raw-input').value;
+      const nums = rawStr
+        .split(/[\s,;]+/)
+        .map(s => parseFloat(s.replace(',', '.')))
+        .filter(v => !isNaN(v));
+
+      if (nums.length === 0) return;
+
+      const sorted = [...nums].sort((a, b) => a - b);
+      const n = sorted.length;
+      document.getElementById('var-sorted-out').textContent = sorted.join(', ');
+
+      // Середнє арифметичне
+      const sum = sorted.reduce((acc, v) => acc + v, 0);
+      const mean = sum / n;
+
+      // Частоти
+      const freqMap = new Map();
+      sorted.forEach(v => freqMap.set(v, (freqMap.get(v) || 0) + 1));
+
+      let maxFreq = 0;
+      freqMap.forEach(f => { if (f > maxFreq) maxFreq = f; });
+      const modes = [];
+      freqMap.forEach((f, val) => { if (f === maxFreq) modes.push(val); });
+      const modeStr = (modes.length === freqMap.size && freqMap.size > 1) ? 'немає' : modes.join('; ');
+
+      // Медіана
+      let median;
+      if (n % 2 === 1) {
+        median = sorted[Math.floor(n / 2)];
+      } else {
+        median = (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      }
+
+      // Дисперсія та СВ
+      const sqSum = sorted.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
+      const variance = sqSum / n;
+      const sd = Math.sqrt(variance);
+      const cv = mean !== 0 ? (sd / mean) * 100 : 0;
+
+      document.getElementById('kpi-n').textContent = n;
+      document.getElementById('kpi-mean').textContent = fmtUk(mean, 2);
+      document.getElementById('kpi-mode').textContent = modeStr;
+      document.getElementById('kpi-med').textContent = fmtUk(median, 1);
+      document.getElementById('kpi-var').textContent = fmtUk(variance, 2);
+      document.getElementById('kpi-sd').textContent = `${fmtUk(sd, 2)} (${Math.round(cv)}%)`;
+
+      // Заповнення таблиці частот
+      const tbody = document.getElementById('var-freq-tbody');
+      tbody.innerHTML = '';
+      const entries = Array.from(freqMap.entries());
+      entries.forEach(([val, freq]) => {
+        const pct = (freq / n) * 100;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${val}</strong></td>
+          <td>${freq}</td>
+          <td>${fmtUk(pct, 1)}%</td>
+          <td>${fmtUk(val * freq, 1)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      const trTotal = document.createElement('tr');
+      trTotal.style.background = '#eff6ff';
+      trTotal.style.fontWeight = '700';
+      trTotal.innerHTML = `<td>&Sigma;</td><td>${n}</td><td>100%</td><td>${fmtUk(sum, 1)}</td>`;
+      tbody.appendChild(trTotal);
+
+      // Побудова SVG гістограми частот
+      const svg = document.getElementById('var-lab-svg');
+      const W = 420, H = 190;
+      const padL = 38, padR = 16, padT = 24, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const barStep = plotW / entries.length;
+      const barW = Math.min(44, barStep * 0.62);
+
+      let svgHtml = `
+        <text x="${W / 2}" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Графік частот варіаційного ряду (n = ${n})</text>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${padT + plotH + 3}" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+        <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" font-size="9.5" fill="#475569">${maxFreq}</text>
+      `;
+
+      entries.forEach(([val, freq], idx) => {
+        const cx = padL + barStep * idx + barStep / 2;
+        const bh = (freq / maxFreq) * (plotH - 8);
+        const by = padT + plotH - bh;
+        const isMode = freq === maxFreq;
+        const fill = isMode ? '#2563eb' : '#60a5fa';
+        svgHtml += `
+          <rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" fill="${fill}" rx="2"/>
+          <text x="${cx}" y="${by - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${freq}</text>
+          <text x="${cx}" y="${padT + plotH + 15}" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">${val}</text>
+        `;
+      });
+      svg.innerHTML = svgHtml;
+
+      const homText = cv <= 20
+        ? `Коефіцієнт варіації <strong>${Math.round(cv)}% &le; 20%</strong> — вибірка <strong>однорідна</strong>, середнє арифметичне (${fmtUk(mean, 2)}) надійно описує групу.`
+        : `Коефіцієнт варіації <strong>${Math.round(cv)}% &gt; 20%</strong> — вибірка <strong>неоднорідна</strong> (значний розкид балів), варто орієнтуватися на медіану (${fmtUk(median, 1)}).`;
+      document.getElementById('var-interp-text').innerHTML = homText;
+    }
+
+    /* ==========================================================================
+       ІНТЕРАКТИВНИЙ ПРИКЛАД № 2: СИМУЛЯТОР ЛІНІЙНОЇ РЕГРЕСІЇ
+       ========================================================================== */
+    const regModels = {
+      strong: {
+        a: 0.82,
+        b: 4.10,
+        r2: 0.94,
+        pts: [
+          { x: 1, y: 4.9 }, { x: 2, y: 5.8 }, { x: 3, y: 6.4 },
+          { x: 4, y: 7.5 }, { x: 5, y: 8.1 }, { x: 7, y: 9.9 }
+        ]
+      },
+      moderate: {
+        a: 0.48,
+        b: 5.20,
+        r2: 0.68,
+        pts: [
+          { x: 1, y: 5.2 }, { x: 2, y: 6.8 }, { x: 3, y: 6.1 },
+          { x: 4, y: 7.8 }, { x: 5, y: 7.0 }, { x: 7, y: 8.7 }
+        ]
+      }
+    };
+    let currentRegKey = 'strong';
+
+    function setRegModel(key, btnEl) {
+      currentRegKey = key;
+      document.querySelectorAll('#lab-regression .btn-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      updateRegressionLab();
+    }
+
+    function updateRegressionLab() {
+      const m = regModels[currentRegKey];
+      const xVal = parseInt(document.getElementById('reg-x-slider').value, 10);
+      const yHat = Math.min(12, m.a * xVal + m.b);
+
+      document.getElementById('reg-x-val').textContent = `${xVal} вправ`;
+      document.getElementById('reg-a-out').textContent = fmtUk(m.a, 2);
+      document.getElementById('reg-b-out').textContent = fmtUk(m.b, 2);
+      document.getElementById('reg-r2-out').textContent = fmtUk(m.r2, 2);
+      document.getElementById('reg-yhat-out').textContent = `${fmtUk(yHat, 2)} б.`;
+
+      const isExtrap = xVal > 7;
+      document.getElementById('reg-explanation').innerHTML = `
+        <strong>Рівняння:</strong> &#374; = ${fmtUk(m.a, 2)} &middot; ${xVal} + ${fmtUk(m.b, 2)} = <strong>${fmtUk(yHat, 2)} бала</strong>.<br>
+        ${isExtrap
+          ? '⚠️ <em>Екстраполяція (X &gt; 7):</em> прогноз виходить за межі спостережуваних даних (1–7 вправ), тому його слід інтерпретувати обережно.'
+          : `✅ <em>Інтерполяція:</em> кожна додаткова вправа на тиждень підвищує очікуваний бал у середньому на <strong>+${fmtUk(m.a, 2)}</strong>.`}
+      `;
+
+      const svg = document.getElementById('reg-lab-svg');
+      const W = 430, H = 215;
+      const padL = 44, padR = 20, padT = 26, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const mapX = x => padL + (x / 10) * plotW;
+      const mapY = y => padT + plotH - ((y - 3) / 9) * plotH; // шкала Y від 3 до 12
+
+      const x1 = 0.5, y1 = m.a * x1 + m.b;
+      const x2 = 10, y2 = Math.min(12, m.a * x2 + m.b);
+      const px = mapX(xVal), py = mapY(yHat);
+
+      let svgHtml = `
+        <text x="${W / 2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Лінія регресії &#374; = ${fmtUk(m.a, 2)}X + ${fmtUk(m.b, 2)} та точка прогнозу</text>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${mapY(3) + 3}" text-anchor="end" font-size="9.5" fill="#475569">3</text>
+        <text x="${padL - 6}" y="${mapY(6) + 3}" text-anchor="end" font-size="9.5" fill="#475569">6</text>
+        <text x="${padL - 6}" y="${mapY(9) + 3}" text-anchor="end" font-size="9.5" fill="#475569">9</text>
+        <text x="${padL - 6}" y="${mapY(12) + 3}" text-anchor="end" font-size="9.5" fill="#475569">12</text>
+        <text x="${mapX(2)}" y="${padT + plotH + 14}" text-anchor="middle" font-size="9.5" fill="#475569">2</text>
+        <text x="${mapX(5)}" y="${padT + plotH + 14}" text-anchor="middle" font-size="9.5" fill="#475569">5</text>
+        <text x="${mapX(8)}" y="${padT + plotH + 14}" text-anchor="middle" font-size="9.5" fill="#475569">8</text>
+        <text x="${mapX(10)}" y="${padT + plotH + 14}" text-anchor="middle" font-size="9.5" fill="#475569">10 впр.</text>
+
+        <!-- Лінія регресії -->
+        <line x1="${mapX(x1)}" y1="${mapY(y1)}" x2="${mapX(x2)}" y2="${mapY(y2)}" stroke="#7c3aed" stroke-width="2.4"/>
+
+        <!-- Пунктир прогнозу -->
+        <line x1="${px}" y1="${padT + plotH}" x2="${px}" y2="${py}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="${padL}" y1="${py}" x2="${px}" y2="${py}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+      `;
+
+      m.pts.forEach(p => {
+        svgHtml += `<circle cx="${mapX(p.x)}" cy="${mapY(p.y)}" r="3.8" fill="#2563eb"/>`;
+      });
+
+      svgHtml += `
+        <circle cx="${px}" cy="${py}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="${Math.min(px - 36, W - 92)}" y="${Math.max(py - 24, 22)}" width="74" height="17" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="${Math.min(px + 1, W - 55)}" y="${Math.max(py - 12, 34)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">&#374; = ${fmtUk(yHat, 2)}</text>
+      `;
+
+      svg.innerHTML = svgHtml;
+    }
+
+    /* ==========================================================================
+       ІНТЕРАКТИВНИЙ ПРИКЛАД № 3: СИМУЛЯТОР ANOVA (3 ГРУПИ ПО n = 10)
+       ========================================================================== */
+    function setAnovaPreset(m1, m2, m3, btnEl) {
+      document.querySelectorAll('#lab-anova .btn-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('anova-g1').value = m1;
+      document.getElementById('anova-g2').value = m2;
+      document.getElementById('anova-g3').value = m3;
+      updateAnovaLab();
+    }
+
+    function updateAnovaLab() {
+      const m1 = parseFloat(document.getElementById('anova-g1').value);
+      const m2 = parseFloat(document.getElementById('anova-g2').value);
+      const m3 = parseFloat(document.getElementById('anova-g3').value);
+
+      document.getElementById('anova-g1-val').textContent = `${fmtUk(m1, 1)} бала`;
+      document.getElementById('anova-g2-val').textContent = `${fmtUk(m2, 1)} бала`;
+      document.getElementById('anova-g3-val').textContent = `${fmtUk(m3, 1)} бала`;
+
+      const nPerGroup = 10;
+      const grandMean = (m1 + m2 + m3) / 3;
+      // Міжгрупова сума квадратів SSB = n * sum((mi - grandMean)^2), df1 = 3 - 1 = 2
+      const ssb = nPerGroup * (Math.pow(m1 - grandMean, 2) + Math.pow(m2 - grandMean, 2) + Math.pow(m3 - grandMean, 2));
+      const msb = ssb / 2;
+      const msw = 1.20; // Фіксована внутрішньогрупова дисперсія (df2 = 27)
+      const fEmp = msb / msw;
+      const fCrit = 3.35;
+
+      document.getElementById('anova-msb').textContent = fmtUk(msb, 2);
+      document.getElementById('anova-msw').textContent = fmtUk(msw, 2);
+      document.getElementById('anova-f').textContent = fmtUk(fEmp, 2);
+
+      const verdictEl = document.getElementById('anova-verdict');
+      if (fEmp > fCrit) {
+        verdictEl.style.background = '#ecfdf5';
+        verdictEl.style.color = '#065f46';
+        verdictEl.style.border = '1px solid #a7f3d0';
+        verdictEl.innerHTML = `✅ F<sub>емп</sub> (${fmtUk(fEmp, 2)}) &gt; F<sub>крит</sub> (3,35): різниця між класами <strong>статистично значуща</strong> (p &lt; 0,05). Методика суттєво впливає на результат.`;
+      } else {
+        verdictEl.style.background = '#fffbeb';
+        verdictEl.style.color = '#92400e';
+        verdictEl.style.border = '1px solid #fde68a';
+        verdictEl.innerHTML = `ℹ️ F<sub>емп</sub> (${fmtUk(fEmp, 2)}) &le; F<sub>крит</sub> (3,35): відмінності між середніми <strong>статистично незначущі</strong> (p &ge; 0,05) і пояснюються випадковими коливаннями.`;
+      }
+
+      const svg = document.getElementById('anova-lab-svg');
+      const W = 430, H = 165;
+      const padL = 42, padR = 20, padT = 22, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const groups = [
+        { name: '3-А клас', val: m1, color: '#93c5fd' },
+        { name: '3-Б клас', val: m2, color: '#60a5fa' },
+        { name: '3-В клас', val: m3, color: '#2563eb' }
+      ];
+
+      const grandY = padT + plotH - (grandMean / 12) * plotH;
+
+      let svgHtml = `
+        <text x="${W / 2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Порівняння середніх значень груп відносно загального середнього (${fmtUk(grandMean, 2)})</text>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${padT + plotH + 3}" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+        <text x="${padL - 6}" y="${padT + plotH / 2 + 3}" text-anchor="end" font-size="9.5" fill="#475569">6</text>
+        <text x="${padL - 6}" y="${padT + 5}" text-anchor="end" font-size="9.5" fill="#475569">12</text>
+      `;
+
+      groups.forEach((g, idx) => {
+        const cx = padL + (plotW / 3) * idx + (plotW / 6);
+        const bh = (g.val / 12) * plotH;
+        const by = padT + plotH - bh;
+        svgHtml += `
+          <rect x="${cx - 28}" y="${by}" width="56" height="${bh}" fill="${g.color}" rx="3"/>
+          <text x="${cx}" y="${by - 5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${fmtUk(g.val, 1)}</text>
+          <text x="${cx}" y="${padT + plotH + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${g.name}</text>
+        `;
+      });
+
+      svgHtml += `
+        <line x1="${padL}" y1="${grandY}" x2="${W - padR}" y2="${grandY}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="${W - padR - 4}" y="${grandY - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#dc2626">Загальне X̄ = ${fmtUk(grandMean, 2)}</text>
+      `;
+
+      svg.innerHTML = svgHtml;
+    }
+
+    /* ==========================================================================
+       ЕКСПРЕС-ТЕСТ ТА ОЧИЩЕННЯ ФОРМИ ЗВІТУ
+       ========================================================================== */
+    function checkQuiz(selectEl, correctValue) {
+      const feedbackEl = selectEl.parentElement.querySelector('.quiz-feedback');
+      if (!selectEl.value) {
+        feedbackEl.textContent = '';
+        return;
+      }
+      if (selectEl.value === correctValue) {
+        feedbackEl.style.color = '#047857';
+        feedbackEl.textContent = '✅ Правильно! Відповідь зараховано.';
+      } else {
+        feedbackEl.style.color = '#dc2626';
+        feedbackEl.textContent = '❌ Неточно. Зверніться до теоретичного розділу або симуляторів вище.';
+      }
+    }
+
+    function resetReportForm() {
+      document.querySelectorAll('.text-input, .text-area').forEach(el => {
+        el.value = '';
+      });
+    }
+
+    // Ініціалізація всіх трьох інтерактивних прикладів при завантаженні сторінки
+    document.addEventListener('DOMContentLoaded', () => {
+      computeVariationLab();
+      updateRegressionLab();
+      updateAnovaLab();
+    });
+  </script>
+</body>
+</html>
