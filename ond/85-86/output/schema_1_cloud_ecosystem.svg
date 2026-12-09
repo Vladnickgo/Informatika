@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="914.4pt" height="365.328pt" viewBox="0 0 914.4 365.328" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T13:11:46.030092</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 365.328 
+L 914.4 365.328 
+L 914.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.49 332.352 
+L 220.05 332.352 
+Q 231.21 332.352 231.21 321.264 
+L 231.21 93.96 
+Q 231.21 82.872 220.05 82.872 
+L 41.49 82.872 
+Q 30.33 82.872 30.33 93.96 
+L 30.33 321.264 
+Q 30.33 332.352 41.49 332.352 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 50.418 113.9184 
+L 211.122 113.9184 
+Q 218.934 113.9184 218.934 106.1568 
+L 218.934 100.6128 
+Q 218.934 92.8512 211.122 92.8512 
+L 50.418 92.8512 
+Q 42.606 92.8512 42.606 100.6128 
+L 42.606 106.1568 
+Q 42.606 113.9184 50.418 113.9184 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #0071e3"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 259.11 332.352 
+L 437.67 332.352 
+Q 448.83 332.352 448.83 321.264 
+L 448.83 93.96 
+Q 448.83 82.872 437.67 82.872 
+L 259.11 82.872 
+Q 247.95 82.872 247.95 93.96 
+L 247.95 321.264 
+Q 247.95 332.352 259.11 332.352 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 268.038 113.9184 
+L 428.742 113.9184 
+Q 436.554 113.9184 436.554 106.1568 
+L 436.554 100.6128 
+Q 436.554 92.8512 428.742 92.8512 
+L 268.038 92.8512 
+Q 260.226 92.8512 260.226 100.6128 
+L 260.226 106.1568 
+Q 260.226 113.9184 268.038 113.9184 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #248a3d"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 476.73 332.352 
+L 655.29 332.352 
+Q 666.45 332.352 666.45 321.264 
+L 666.45 93.96 
+Q 666.45 82.872 655.29 82.872 
+L 476.73 82.872 
+Q 465.57 82.872 465.57 93.96 
+L 465.57 321.264 
+Q 465.57 332.352 476.73 332.352 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 485.658 113.9184 
+L 646.362 113.9184 
+Q 654.174 113.9184 654.174 106.1568 
+L 654.174 100.6128 
+Q 654.174 92.8512 646.362 92.8512 
+L 485.658 92.8512 
+Q 477.846 92.8512 477.846 100.6128 
+L 477.846 106.1568 
+Q 477.846 113.9184 485.658 113.9184 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #c93400"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 694.35 332.352 
+L 872.91 332.352 
+Q 884.07 332.352 884.07 321.264 
+L 884.07 93.96 
+Q 884.07 82.872 872.91 82.872 
+L 694.35 82.872 
+Q 683.19 82.872 683.19 93.96 
+L 683.19 321.264 
+Q 683.19 332.352 694.35 332.352 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 703.278 113.9184 
+L 863.982 113.9184 
+Q 871.794 113.9184 871.794 106.1568 
+L 871.794 100.6128 
+Q 871.794 92.8512 863.982 92.8512 
+L 703.278 92.8512 
+Q 695.466 92.8512 695.466 100.6128 
+L 695.466 106.1568 
+Q 695.466 113.9184 703.278 113.9184 
+z
+" clip-path="url(#pa61ba5bdd2)" style="fill: #6e30a8"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="457.2" y="40.073391" transform="rotate(-0 457.2 40.073391)">Хмарні офісні сервіси у роботі вчителя початкової школи</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #86868b" x="457.2" y="62.304011" transform="rotate(-0 457.2 62.304011)">Єдине онлайн-середовище Google Workspace / Microsoft 365 без прив'язки до одного ПК</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #ffffff" x="130.77" y="106.558081" transform="rotate(-0 130.77 106.558081)">ДОКУМЕНТИ</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="130.77" y="138.385991" transform="rotate(-0 130.77 138.385991)">Google Документи / Word</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 42.606 151.6176 
+L 218.934 151.6176 
+" clip-path="url(#pa61ba5bdd2)" style="fill: none; stroke: #e5e5ea; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="43.722" y="175.303681" transform="rotate(-0 43.722 175.303681)">• Конспекти уроків</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="43.722" y="199.795211" transform="rotate(-0 43.722 199.795211)">• Робочі аркуші учнів</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="43.722" y="224.090881" transform="rotate(-0 43.722 224.090881)">• Спільні пам'ятки класу</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="43.722" y="248.484481" transform="rotate(-0 43.722 248.484481)">• Експорт у DOCX та PDF</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #86868b" x="130.77" y="317.646513" transform="rotate(-0 130.77 317.646513)">Текстові матеріали</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #ffffff" x="348.39" y="106.558081" transform="rotate(-0 348.39 106.558081)">ТАБЛИЦІ</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="348.39" y="138.590092" transform="rotate(-0 348.39 138.590092)">Google Таблиці / Excel</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 260.226 151.6176 
+L 436.554 151.6176 
+" clip-path="url(#pa61ba5bdd2)" style="fill: none; stroke: #e5e5ea; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="261.342" y="175.401611" transform="rotate(-0 261.342 175.401611)">• Облік досягнень учнів</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="261.342" y="199.795211" transform="rotate(-0 261.342 199.795211)">• Автопідрахунок балів</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="261.342" y="224.090881" transform="rotate(-0 261.342 224.090881)">• Графік чергувань класу</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="261.342" y="248.484481" transform="rotate(-0 261.342 248.484481)">• Умовне форматування</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #86868b" x="348.39" y="317.646513" transform="rotate(-0 348.39 317.646513)">Дані та аналітика</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #ffffff" x="566.01" y="107.213941" transform="rotate(-0 566.01 107.213941)">ПРЕЗЕНТАЦІЇ</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="566.01" y="138.473881" transform="rotate(-0 566.01 138.473881)">Google Презентації / PPT</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 477.846 151.6176 
+L 654.174 151.6176 
+" clip-path="url(#pa61ba5bdd2)" style="fill: none; stroke: #e5e5ea; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="478.962" y="175.303681" transform="rotate(-0 478.962 175.303681)">• Наочний супровід уроку</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="478.962" y="199.697281" transform="rotate(-0 478.962 199.697281)">• Інтерактивні вікторини</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="478.962" y="224.090881" transform="rotate(-0 478.962 224.090881)">• Командні проєкти учнів</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="478.962" y="248.582411" transform="rotate(-0 478.962 248.582411)">• Вбудоване відео та звук</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #86868b" x="566.01" y="317.646513" transform="rotate(-0 566.01 317.646513)">Візуалізація та гра</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #ffffff" x="783.63" y="106.558081" transform="rotate(-0 783.63 106.558081)">СХОВИЩЕ</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="783.63" y="138.385991" transform="rotate(-0 783.63 138.385991)">Google Диск / OneDrive</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 695.466 151.6176 
+L 871.794 151.6176 
+" clip-path="url(#pa61ba5bdd2)" style="fill: none; stroke: #e5e5ea; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="696.582" y="175.303681" transform="rotate(-0 696.582 175.303681)">• Папки за класами й темами</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="696.582" y="199.697281" transform="rotate(-0 696.582 199.697281)">• Доступ за посиланням</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="696.582" y="224.188811" transform="rotate(-0 696.582 224.188811)">• Автозбереження змін</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1d1d1f" x="696.582" y="248.484481" transform="rotate(-0 696.582 248.484481)">• Історія попередніх версій</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #86868b" x="783.63" y="317.740184" transform="rotate(-0 783.63 317.740184)">Зберігання та обмін</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa61ba5bdd2">
+   <rect x="10.8" y="10.8" width="892.8" height="343.728"/>
+  </clipPath>
+ </defs>
+</svg>

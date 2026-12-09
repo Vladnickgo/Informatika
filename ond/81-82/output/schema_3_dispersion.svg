@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="668.88pt" height="254.448pt" viewBox="0 0 668.88 254.448" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T08:27:15.252686</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 254.448 
+L 668.88 254.448 
+L 668.88 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.142 134.9856 
+L 313.794 134.9856 
+Q 324.954 134.9856 324.954 123.8976 
+L 324.954 60.696 
+Q 324.954 49.608 313.794 49.608 
+L 38.142 49.608 
+Q 26.982 49.608 26.982 60.696 
+L 26.982 123.8976 
+Q 26.982 134.9856 38.142 134.9856 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 358.434 134.9856 
+L 634.086 134.9856 
+Q 645.246 134.9856 645.246 123.8976 
+L 645.246 60.696 
+Q 645.246 49.608 634.086 49.608 
+L 358.434 49.608 
+Q 347.274 49.608 347.274 60.696 
+L 347.274 123.8976 
+Q 347.274 134.9856 358.434 134.9856 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 38.142 234.7776 
+L 313.794 234.7776 
+Q 324.954 234.7776 324.954 223.6896 
+L 324.954 160.488 
+Q 324.954 149.4 313.794 149.4 
+L 38.142 149.4 
+Q 26.982 149.4 26.982 160.488 
+L 26.982 223.6896 
+Q 26.982 234.7776 38.142 234.7776 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 358.434 234.7776 
+L 634.086 234.7776 
+Q 645.246 234.7776 645.246 223.6896 
+L 645.246 160.488 
+Q 645.246 149.4 634.086 149.4 
+L 358.434 149.4 
+Q 347.274 149.4 347.274 160.488 
+L 347.274 223.6896 
+Q 347.274 234.7776 358.434 234.7776 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 36.468 132.768 
+L 312.12 132.768 
+Q 323.28 132.768 323.28 121.68 
+L 323.28 58.4784 
+Q 323.28 47.3904 312.12 47.3904 
+L 36.468 47.3904 
+Q 25.308 47.3904 25.308 58.4784 
+L 25.308 121.68 
+Q 25.308 132.768 36.468 132.768 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 356.76 132.768 
+L 632.412 132.768 
+Q 643.572 132.768 643.572 121.68 
+L 643.572 58.4784 
+Q 643.572 47.3904 632.412 47.3904 
+L 356.76 47.3904 
+Q 345.6 47.3904 345.6 58.4784 
+L 345.6 121.68 
+Q 345.6 132.768 356.76 132.768 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 36.468 232.56 
+L 312.12 232.56 
+Q 323.28 232.56 323.28 221.472 
+L 323.28 158.2704 
+Q 323.28 147.1824 312.12 147.1824 
+L 36.468 147.1824 
+Q 25.308 147.1824 25.308 158.2704 
+L 25.308 221.472 
+Q 25.308 232.56 36.468 232.56 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 356.76 232.56 
+L 632.412 232.56 
+Q 643.572 232.56 643.572 221.472 
+L 643.572 158.2704 
+Q 643.572 147.1824 632.412 147.1824 
+L 356.76 147.1824 
+Q 345.6 147.1824 345.6 158.2704 
+L 345.6 221.472 
+Q 345.6 232.56 356.76 232.56 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="334.44" y="31.478406" transform="rotate(-0 334.44 31.478406)">Показники варіації (розсіювання) результатів навчання</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 37.026 57.3696 
+L 311.562 57.3696 
+Q 313.236 57.3696 313.236 55.7064 
+L 313.236 55.7064 
+Q 313.236 54.0432 311.562 54.0432 
+L 37.026 54.0432 
+Q 35.352 54.0432 35.352 55.7064 
+L 35.352 55.7064 
+Q 35.352 57.3696 37.026 57.3696 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #0071e3"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 357.318 57.3696 
+L 631.854 57.3696 
+Q 633.528 57.3696 633.528 55.7064 
+L 633.528 55.7064 
+Q 633.528 54.0432 631.854 54.0432 
+L 357.318 54.0432 
+Q 355.644 54.0432 355.644 55.7064 
+L 355.644 55.7064 
+Q 355.644 57.3696 357.318 57.3696 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #6e30a8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 37.026 157.1616 
+L 311.562 157.1616 
+Q 313.236 157.1616 313.236 155.4984 
+L 313.236 155.4984 
+Q 313.236 153.8352 311.562 153.8352 
+L 37.026 153.8352 
+Q 35.352 153.8352 35.352 155.4984 
+L 35.352 155.4984 
+Q 35.352 157.1616 37.026 157.1616 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #248a3d"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 357.318 157.1616 
+L 631.854 157.1616 
+Q 633.528 157.1616 633.528 155.4984 
+L 633.528 155.4984 
+Q 633.528 153.8352 631.854 153.8352 
+L 357.318 153.8352 
+Q 355.644 153.8352 355.644 155.4984 
+L 355.644 155.4984 
+Q 355.644 157.1616 357.318 157.1616 
+z
+" clip-path="url(#pcdca475f7d)" style="fill: #c4001d"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="174.294" y="75.406" transform="rotate(-0 174.294 75.406)">Розмах варіації (R)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(119.898141 95.467808)">R = x_max − x_min</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(107.915875 109.345081)">Різниця між найвищим</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(111.045719 122.916417)">та найнижчим балом.</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="494.586" y="75.525" transform="rotate(-0 494.586 75.525)">Дисперсія (D або σ²)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(442.433969 95.49432)">Середній квадрат</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(432.033813 109.31857)">відхилень балів учнів</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(443.457484 122.889905)">від середнього X̄.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="174.294" y="175.108" transform="rotate(-0 174.294 175.108)">Середнє квадр. відхилення (σ)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(127.017203 195.694652)">σ = √D (у балах)</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(102.795719 209.265987)">Показує типовий розкид</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(107.961422 222.837323)">навколо середнього X̄.</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="494.586" y="175.198" transform="rotate(-0 494.586 175.198)">Коефіцієнт варіації (V)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(444.857406 195.412777)">V = (σ / X̄) · 100%</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(439.650453 208.984112)">V &lt; 10% — слабка;</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(388.125766 222.555448)">10–20% — середня; &gt;20% — сильна.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcdca475f7d">
+   <rect x="10.8" y="10.8" width="647.28" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

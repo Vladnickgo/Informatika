@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="237.816pt" viewBox="0 0 691.2 237.816" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T08:27:15.086214</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 237.816 
+L 691.2 237.816 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 35.91 208.1664 
+L 216.702 208.1664 
+Q 227.862 208.1664 227.862 197.0784 
+L 227.862 72.8928 
+Q 227.862 61.8048 216.702 61.8048 
+L 35.91 61.8048 
+Q 24.75 61.8048 24.75 72.8928 
+L 24.75 197.0784 
+Q 24.75 208.1664 35.91 208.1664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 256.878 208.1664 
+L 437.67 208.1664 
+Q 448.83 208.1664 448.83 197.0784 
+L 448.83 72.8928 
+Q 448.83 61.8048 437.67 61.8048 
+L 256.878 61.8048 
+Q 245.718 61.8048 245.718 72.8928 
+L 245.718 197.0784 
+Q 245.718 208.1664 256.878 208.1664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 477.846 208.1664 
+L 658.638 208.1664 
+Q 669.798 208.1664 669.798 197.0784 
+L 669.798 72.8928 
+Q 669.798 61.8048 658.638 61.8048 
+L 477.846 61.8048 
+Q 466.686 61.8048 466.686 72.8928 
+L 466.686 197.0784 
+Q 466.686 208.1664 477.846 208.1664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 34.236 205.9488 
+L 215.028 205.9488 
+Q 226.188 205.9488 226.188 194.8608 
+L 226.188 70.6752 
+Q 226.188 59.5872 215.028 59.5872 
+L 34.236 59.5872 
+Q 23.076 59.5872 23.076 70.6752 
+L 23.076 194.8608 
+Q 23.076 205.9488 34.236 205.9488 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 255.204 205.9488 
+L 435.996 205.9488 
+Q 447.156 205.9488 447.156 194.8608 
+L 447.156 70.6752 
+Q 447.156 59.5872 435.996 59.5872 
+L 255.204 59.5872 
+Q 244.044 59.5872 244.044 70.6752 
+L 244.044 194.8608 
+Q 244.044 205.9488 255.204 205.9488 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 476.172 205.9488 
+L 656.964 205.9488 
+Q 668.124 205.9488 668.124 194.8608 
+L 668.124 70.6752 
+Q 668.124 59.5872 656.964 59.5872 
+L 476.172 59.5872 
+Q 465.012 59.5872 465.012 70.6752 
+L 465.012 194.8608 
+Q 465.012 205.9488 476.172 205.9488 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="31.613211" transform="rotate(-0 345.6 31.613211)">Міри центральної тенденції: вибір показника для аналізу успішності</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 34.794 69.5664 
+L 214.47 69.5664 
+Q 216.144 69.5664 216.144 67.9032 
+L 216.144 67.9032 
+Q 216.144 66.24 214.47 66.24 
+L 34.794 66.24 
+Q 33.12 66.24 33.12 67.9032 
+L 33.12 67.9032 
+Q 33.12 69.5664 34.794 69.5664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #0071e3"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 255.762 69.5664 
+L 435.438 69.5664 
+Q 437.112 69.5664 437.112 67.9032 
+L 437.112 67.9032 
+Q 437.112 66.24 435.438 66.24 
+L 255.762 66.24 
+Q 254.088 66.24 254.088 67.9032 
+L 254.088 67.9032 
+Q 254.088 69.5664 255.762 69.5664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #248a3d"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 476.73 69.5664 
+L 656.406 69.5664 
+Q 658.08 69.5664 658.08 67.9032 
+L 658.08 67.9032 
+Q 658.08 66.24 656.406 66.24 
+L 476.73 66.24 
+Q 475.056 66.24 475.056 67.9032 
+L 475.056 67.9032 
+Q 475.056 69.5664 476.73 69.5664 
+z
+" clip-path="url(#paefaf2fed9)" style="fill: #c93400"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="124.632" y="87.430019" transform="rotate(-0 124.632 87.430019)">Середнє арифметичне (X̄)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(50.770437 131.61758)">Сума всіх балів, поділена</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(65.762234 145.188916)">на кількість учнів N.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(67.737937 158.760252)">Чутливе до викидів</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(62.181219 172.331588)">(одного «2» чи «12»).</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="345.6" y="87.430019" transform="rotate(-0 345.6 87.430019)">Медіана (Me)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(287.306875 131.523909)">Середнє значення у</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(281.502656 145.095245)">впорядкованому ряді.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(290.664453 158.66658)">Ділить клас навпіл</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(273.980547 172.237916)">(50% нижче, 50% вище).</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="566.568" y="87.430019" transform="rotate(-0 566.568 87.430019)">Мода (Mo)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(497.591984 131.523909)">Найчастіший результат</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(505.831672 145.095245)">у класі (пік частоти).</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(500.197609 158.66658)">Показує найтиповіший</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(513.620187 172.237916)">рівень виконання.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paefaf2fed9">
+   <rect x="10.8" y="10.8" width="669.6" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg>

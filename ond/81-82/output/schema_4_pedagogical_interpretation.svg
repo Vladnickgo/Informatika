@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="702.36pt" height="232.272pt" viewBox="0 0 702.36 232.272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T08:27:15.411764</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.272 
+L 702.36 232.272 
+L 702.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.142 203.7312 
+L 218.934 203.7312 
+Q 230.094 203.7312 230.094 192.6432 
+L 230.094 76.7736 
+Q 230.094 65.6856 218.934 65.6856 
+L 38.142 65.6856 
+Q 26.982 65.6856 26.982 76.7736 
+L 26.982 192.6432 
+Q 26.982 203.7312 38.142 203.7312 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 262.458 203.7312 
+L 443.25 203.7312 
+Q 454.41 203.7312 454.41 192.6432 
+L 454.41 76.7736 
+Q 454.41 65.6856 443.25 65.6856 
+L 262.458 65.6856 
+Q 251.298 65.6856 251.298 76.7736 
+L 251.298 192.6432 
+Q 251.298 203.7312 262.458 203.7312 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 486.774 203.7312 
+L 667.566 203.7312 
+Q 678.726 203.7312 678.726 192.6432 
+L 678.726 76.7736 
+Q 678.726 65.6856 667.566 65.6856 
+L 486.774 65.6856 
+Q 475.614 65.6856 475.614 76.7736 
+L 475.614 192.6432 
+Q 475.614 203.7312 486.774 203.7312 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #e5e5ea; opacity: 0.55"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 36.468 201.5136 
+L 217.26 201.5136 
+Q 228.42 201.5136 228.42 190.4256 
+L 228.42 74.556 
+Q 228.42 63.468 217.26 63.468 
+L 36.468 63.468 
+Q 25.308 63.468 25.308 74.556 
+L 25.308 190.4256 
+Q 25.308 201.5136 36.468 201.5136 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 260.784 201.5136 
+L 441.576 201.5136 
+Q 452.736 201.5136 452.736 190.4256 
+L 452.736 74.556 
+Q 452.736 63.468 441.576 63.468 
+L 260.784 63.468 
+Q 249.624 63.468 249.624 74.556 
+L 249.624 190.4256 
+Q 249.624 201.5136 260.784 201.5136 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 485.1 201.5136 
+L 665.892 201.5136 
+Q 677.052 201.5136 677.052 190.4256 
+L 677.052 74.556 
+Q 677.052 63.468 665.892 63.468 
+L 485.1 63.468 
+Q 473.94 63.468 473.94 74.556 
+L 473.94 190.4256 
+Q 473.94 201.5136 485.1 201.5136 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #f5f5f7; stroke: #e5e5ea; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="351.18" y="31.433094" transform="rotate(-0 351.18 31.433094)">Порівняння контрольного та експериментального класів</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 37.026 73.4472 
+L 216.702 73.4472 
+Q 218.376 73.4472 218.376 71.784 
+L 218.376 71.784 
+Q 218.376 70.1208 216.702 70.1208 
+L 37.026 70.1208 
+Q 35.352 70.1208 35.352 71.784 
+L 35.352 71.784 
+Q 35.352 73.4472 37.026 73.4472 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #0071e3"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 261.342 73.4472 
+L 441.018 73.4472 
+Q 442.692 73.4472 442.692 71.784 
+L 442.692 71.784 
+Q 442.692 70.1208 441.018 70.1208 
+L 261.342 70.1208 
+Q 259.668 70.1208 259.668 71.784 
+L 259.668 71.784 
+Q 259.668 73.4472 261.342 73.4472 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #248a3d"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 485.658 73.4472 
+L 665.334 73.4472 
+Q 667.008 73.4472 667.008 71.784 
+L 667.008 71.784 
+Q 667.008 70.1208 665.334 70.1208 
+L 485.658 70.1208 
+Q 483.984 70.1208 483.984 71.784 
+L 483.984 71.784 
+Q 483.984 73.4472 485.658 73.4472 
+z
+" clip-path="url(#p07b2977a8f)" style="fill: #c93400"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="126.864" y="91.17285" transform="rotate(-0 126.864 91.17285)">Крок 1. Центральна тенденція</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(47.776406 138.415505)">Порівняти X̄ та Me до і після</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(29.116266 151.493337)">впровадження ігрових тренажерів</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(59.267469 164.57117)">на уроках інформатики.</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="351.18" y="91.17285" transform="rotate(-0 351.18 91.17285)">Крок 2. Однорідність знань</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(301.511547 138.415505)">Обчислити σ та V.</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(257.344328 151.493337)">Зменшення V означає, що слабші</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(256.944344 164.57117)">учні підтягнулися до рівня класу.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1d1d1f" x="575.496" y="91.1991" transform="rotate(-0 575.496 91.1991)">Крок 3. Педагогічний висновок</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(495.690422 138.415505)">Зростання X̄ при зниженні V</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(499.914688 151.493337)">підтверджує ефективність</text>
+    <text style="font-size: 10.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #3a3a3c" transform="translate(522.159781 164.57117)">методики вчителя.</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 232.650501 132.4908 
+Q 239.022528 132.4908 243.158488 132.4908 
+" style="fill: none; stroke: #86868b; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 239.158488 130.4908 
+L 243.158488 132.4908 
+L 239.158488 134.4908 
+" style="fill: none; stroke: #86868b; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 456.966501 132.4908 
+Q 463.338528 132.4908 467.474488 132.4908 
+" style="fill: none; stroke: #86868b; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 463.474488 130.4908 
+L 467.474488 132.4908 
+L 463.474488 134.4908 
+" style="fill: none; stroke: #86868b; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p07b2977a8f">
+   <rect x="10.8" y="10.8" width="680.76" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>
