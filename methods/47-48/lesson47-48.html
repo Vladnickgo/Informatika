@@ -62,7 +62,7 @@
       body {
         background-color: #ffffff !important;
         color: #000000 !important;
-        font-size: 10.5pt;
+        font-size: 12pt;
         line-height: 1.45;
       }
 
@@ -155,10 +155,6 @@
           <span id="sample-btn-text">Заповнити зошит зразком</span>
         </button>
 
-        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-800 text-white hover:bg-blue-900 shadow-sm transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          <span>Друкувати / Зберегти в PDF</span>
-        </button>
       </div>
     </div>
   </header>
@@ -203,39 +199,6 @@
         <div>
           <label for="student-date" class="block text-xs font-bold uppercase text-slate-600 mb-1">Дата виконання</label>
           <input id="student-date" type="date" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-        </div>
-      </div>
-
-      <!-- Триєдина мета -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-          <div class="flex items-center gap-2 font-bold text-blue-900 text-sm mb-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-            Навчальна мета
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700">
-            Ознайомити студентів із системою вправ та завдань, спрямованих на розвиток пізнавальних процесів молодших школярів (пам’яті, уваги, логічного мислення).
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-          <div class="flex items-center gap-2 font-bold text-amber-900 text-sm mb-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-            Розвивальна мета
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700">
-            Розвивати вміння розробляти та адаптовувати ігрові й практичні завдання відповідно до вікових особливостей учнів 1–4 класів.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-          <div class="flex items-center gap-2 font-bold text-emerald-900 text-sm mb-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-            Виховна мета
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700">
-            Виховувати прагнення до всебічного інтелектуального та творчого розвитку особистості учня початкової школи.
-          </p>
         </div>
       </div>
 
@@ -359,11 +322,11 @@
             <text x="675" y="66" text-anchor="middle" font-size="11" fill="#047857">(Образно-інтуїтивна)</text>
             <line x1="570" y1="78" x2="780" y2="78" stroke="#6ee7b7" stroke-width="1.5"/>
             <g font-size="12.5" fill="#0f172a" font-weight="500">
-              <circle cx="578" cy="102" r="4" fill="#059669"/><text x="590" y="106">Уява та просторове мислення</text>
-              <circle cx="578" cy="130" r="4" fill="#059669"/><text x="590" y="134">Ритм і динаміка фізкультхвилинок</text>
-              <circle cx="578" cy="158" r="4" fill="#059669"/><text x="590" y="162">Рима, віршовані правила, ребуси</text>
-              <circle cx="578" cy="186" r="4" fill="#059669"/><text x="590" y="190">Кольори та візуальне кодування</text>
-              <circle cx="578" cy="214" r="4" fill="#059669"/><text x="590" y="218">Розпізнавання піктограм і об’єктів</text>
+              <circle cx="570" cy="102" r="4" fill="#059669"/><text x="580" y="106">Уява та просторове мислення</text>
+              <circle cx="570" cy="130" r="4" fill="#059669"/><text x="580" y="134">Ритм і динаміка фізкультхвилинок</text>
+              <circle cx="570" cy="158" r="4" fill="#059669"/><text x="580" y="162">Рима, віршовані правила, ребуси</text>
+              <circle cx="570" cy="186" r="4" fill="#059669"/><text x="580" y="190">Кольори та візуальне кодування</text>
+              <circle cx="570" cy="214" r="4" fill="#059669"/><text x="580" y="218">Розпізнавання піктограм і об’єктів</text>
             </g>
           </svg>
         </div>
@@ -442,10 +405,10 @@
             <text x="482" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">до 30 сек.</text>
 
             <!-- Фільтр уваги -->
-            <polygon points="560,65 655,65 640,135 575,135" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-            <text x="607" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">ФІЛЬТР</text>
-            <text x="607" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">УВАГИ ТА</text>
-            <text x="607" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">ОСМИСЛЕННЯ</text>
+            <polygon points="555,65 660,65 640,135 575,135" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="607" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">ФІЛЬТР</text>
+            <text x="607" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">УВАГИ ТА</text>
+            <text x="607" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">ОСМИСЛЕННЯ</text>
 
             <!-- Довготривала пам'ять -->
             <rect x="675" y="55" width="125" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
@@ -456,7 +419,7 @@
 
             <!-- Забування -->
             <path d="M 482 145 L 482 178 L 545 178" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <text x="635" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">Без емоційного інтересу та повторення — забувається</text>
+            <text x="635" y="190" text-anchor="middle" font-size="10.5" fill="#64748b">Без емоційного інтересу та повторення — забувається</text>
           </svg>
         </div>
       </article>
@@ -1856,7 +1819,7 @@
       {
         id: 2,
         q: 'В один кінець літак долетів за 80 хв, а назад — за 1 год 20 хв. Чому?',
-        valid: ['однаково', 'це один час', '80 хв = 1 год 20 хв', 'рівно', 'один і той самий час'],
+        valid: ['однаково', 'це один час', '80 хв = 1 год 20 хв', 'рівно', 'один і той самий час','одне і те ж', 'те ж саме'],
         explain: '80 хвилин і 1 година 20 хвилин — це один і той самий проміжок часу!'
       },
       {
