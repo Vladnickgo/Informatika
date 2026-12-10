@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Україна в ГЛДВ електроніки, фармацевтика, побутова хімія, легка, меблева та харчова промисловість</title>
+  <style>
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-card: #ffffff;
+      --bg-soft-blue: #eff6ff;
+      --bg-soft-emerald: #ecfdf5;
+      --bg-soft-amber: #fffbeb;
+      --bg-soft-indigo: #eef2ff;
+      --bg-soft-rose: #fff1f2;
+      --bg-soft-slate: #f8fafc;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --emerald: #059669;
+      --amber: #d97706;
+      --indigo: #4338ca;
+      --rose: #e11d48;
+      --teal: #0d9488;
+
+      --border: #dbe3ee;
+      --border-strong: #cbd5e1;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Навігаційна панель */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toolbar-nav a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft-slate);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .toolbar-nav a:hover {
+      background: var(--bg-soft-blue);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Основний контейнер */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Шапка теми */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #ecfdf5 100%);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 28px 34px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+      break-inside: avoid;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11.8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 25.5px;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: 15.5px;
+      color: var(--text-body);
+      max-width: 960px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 12.8px;
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    .meta-pill span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Секції та заголовки */
+    .lecture-section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      break-after: avoid;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 20.5px;
+      color: var(--text-main);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    /* Картки */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      font-size: 17.5px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h4 {
+      font-size: 15.2px;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Сітки */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* KPI-картки */
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .kpi-card.emerald { border-left-color: var(--emerald); }
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-card.indigo { border-left-color: var(--indigo); }
+    .kpi-card.rose { border-left-color: var(--rose); }
+
+    .kpi-label {
+      font-size: 11.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 12.6px;
+      color: var(--text-body);
+    }
+
+    /* Теги та бейджі */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      background: var(--bg-soft-blue);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .tag.emerald { background: var(--bg-soft-emerald); color: #047857; border-color: #a7f3d0; }
+    .tag.amber { background: var(--bg-soft-amber); color: #b45309; border-color: #fde68a; }
+    .tag.indigo { background: var(--bg-soft-indigo); color: #3730a3; border-color: #c7d2fe; }
+    .tag.rose { background: var(--bg-soft-rose); color: #9f1239; border-color: #fecdd3; }
+
+    /* Спеціальні блоки */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0;
+      border: 1px solid;
+      break-inside: avoid;
+    }
+
+    .callout-blue { background: var(--bg-soft-blue); border-color: #bfdbfe; border-left: 4px solid var(--primary); }
+    .callout-emerald { background: var(--bg-soft-emerald); border-color: #a7f3d0; border-left: 4px solid var(--emerald); }
+    .callout-amber { background: var(--bg-soft-amber); border-color: #fde68a; border-left: 4px solid var(--amber); }
+    .callout-indigo { background: var(--bg-soft-indigo); border-color: #c7d2fe; border-left: 4px solid var(--indigo); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 13.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .callout-blue .callout-title { color: #1e40af; }
+    .callout-emerald .callout-title { color: #065f46; }
+    .callout-amber .callout-title { color: #92400e; }
+    .callout-indigo .callout-title { color: #3730a3; }
+
+    ul.styled-list {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    ul.styled-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Підкартки */
+    .sector-card {
+      background: var(--bg-soft-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      break-inside: avoid;
+    }
+
+    .sector-card h4 {
+      font-size: 14.8px;
+      color: var(--text-main);
+      margin-top: 0;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Інтерактивні кнопки та вкладки */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft-slate);
+      color: var(--text-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-soft-blue);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.2);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Інтерактивна крива усмішки (GVC) */
+    .gvc-stages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .gvc-stage-btn {
+      background: var(--bg-soft-slate);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .gvc-stage-btn:hover {
+      border-color: #93c5fd;
+      background: var(--bg-soft-blue);
+    }
+
+    .gvc-stage-btn.active {
+      border-color: var(--primary);
+      background: var(--bg-soft-blue);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.14);
+    }
+
+    .gvc-stage-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gvc-stage-title {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .gvc-stage-val {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .gvc-detail-box {
+      background: linear-gradient(to right, #f8fafc, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 10px;
+    }
+
+    /* Таблиці */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: #ffffff;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    tbody td {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    /* Діаграми та інтерактивна карта */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 8px;
+    }
+
+    .figure-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .figure-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .svg-responsive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .map-node:hover circle {
+      stroke-width: 3.5;
+      stroke: #0f172a;
+    }
+
+    .map-info-panel {
+      background: var(--bg-soft-slate);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 295px;
+    }
+
+    /* Інтерактивний тест */
+    .quiz-item {
+      background: var(--bg-soft-slate);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-size: 14.8px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-soft-blue);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #9f1239;
+    }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .quiz-score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-soft-blue);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .map-layout, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .gvc-stages {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Друк на аркушах А4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        font-size: 9.8pt;
+      }
+      .toolbar, .no-print, .tab-bar {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 14px !important;
+      }
+      .card, .figure-box, .kpi-card, .callout, .sector-card, .quiz-item {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навігаційна панель -->
+  <header class="toolbar no-print">
+    <nav class="toolbar-nav" aria-label="Навігація по темах">
+      <a href="#sec-1">1. ГЛДВ електроніки та ІТ</a>
+      <a href="#sec-2">2. Фармацевтика і побутова хімія</a>
+      <a href="#sec-3">3. Меблі, легка та харчова</a>
+      <a href="#sec-4">4. Карта та сектори економіки</a>
+      <a href="#sec-5">5. Тест-тренажер</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Друкувати конспект (A4)
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- ШАПКА ТЕМИ -->
+    <section class="hero">
+      <div class="hero-badge">Інтерактивний навчальний модуль • Економічна географія України</div>
+      <h1>Місце України в глобальних ланцюгах доданої вартості електронної продукції. Фармацевтична, хімічна, меблева, легка та харчова промисловість</h1>
+      <p class="hero-subtitle">
+        Комплексний аналіз інтеграції України у світові виробничі ланцюги (ГЛДВ), взаємозв'язку між інвестиціями, ІТ-сектором та переробною промисловістю, а також провідних чинників і просторової організації виробництв споживчого призначення.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-pill"><span>Сектор економіки:</span> Вторинний (переробна промисловість)</div>
+        <div class="meta-pill"><span>Головні чинники:</span> Наукоємний, працересурсний, сировинний, споживчий</div>
+        <div class="meta-pill"><span>Інтерактив:</span> Крива ГЛДВ, перемикачі галузей, карта центрів, тест (10 питань)</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РОЗДІЛ 1. МІСЦЕ УКРАЇНИ В ГЛДВ ЕЛЕКТРОННОЇ ПРОДУКЦІЇ
+         ============================================================ -->
+    <section id="sec-1" class="lecture-section">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>Місце України в глобальних ланцюгах доданої вартості (ГЛДВ) виробництва та реалізації електронної продукції</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Місце у світі за ІТ-експортом</div>
+          <div class="kpi-value">4-те місце</div>
+          <div class="kpi-desc">Провідний центр розробки ПЗ у Східній та Центральній Європі</div>
+        </div>
+        <div class="kpi-card indigo">
+          <div class="kpi-label">ІТ-індустрія та R&amp;D</div>
+          <div class="kpi-value">&gt;3 000 компаній</div>
+          <div class="kpi-desc">Понад 1 000 стартапів, ~20 R&amp;D-центрів, до 15 ІТ-кластерів (7% експорту)</div>
+        </div>
+        <div class="kpi-card emerald">
+          <div class="kpi-label">Контрактна електроніка (EMS)</div>
+          <div class="kpi-value">Західний кластер</div>
+          <div class="kpi-desc">Заводи Jabil (Ужгород), Flex (Мукачево), Leoni, Fujikura, Yazaki</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Головні замовники</div>
+          <div class="kpi-value">ЄС, США, Ізраїль</div>
+          <div class="kpi-desc">Близькість до кордонів ЄС (nearshoring) та кваліфіковані кадри</div>
+        </div>  
+      </div>
+      <div>
+        <img src="img01.jpeg" alt="" width="100%">
+      </div>
+
+      <div class="card">
+        <h3>1.1. Інтерактивна модель: «Крива усмішки» (Smiling Curve) ГЛДВ електронної продукції</h3>
+        <p>У сучасній світовій економіці виробництво смартфона, ноутбука чи бортового комп'ютера автомобіля розподілене між десятками країн. Найвища <strong>додана вартість</strong> створюється на початкових етапах (наукові дослідження, дизайн, мікроелектроніка, програмне забезпечення) та на завершальних етапах (маркетинг, брендинг, мережі збуту). Натисніть на кожен із 5 етапів нижче, щоб дослідити роль України:</p>
+
+        <div class="gvc-stages" id="gvcStages">
+          <button class="gvc-stage-btn active" onclick="selectGvcStage(0)">
+            <div class="gvc-stage-num">1</div>
+            <div class="gvc-stage-title">R&amp;D, інжиніринг та ПЗ</div>
+            <span class="gvc-stage-val tag emerald">Висока додана вартість</span>
+          </button>
+          <button class="gvc-stage-btn" onclick="selectGvcStage(1)">
+            <div class="gvc-stage-num">2</div>
+            <div class="gvc-stage-title">Сировина та базові компоненти</div>
+            <span class="gvc-stage-val tag">Середня додана вартість</span>
+          </button>
+          <button class="gvc-stage-btn" onclick="selectGvcStage(2)">
+            <div class="gvc-stage-num">3</div>
+            <div class="gvc-stage-title">Контрактне складання (EMS)</div>
+            <span class="gvc-stage-val tag amber">Низька/середня вартість</span>
+          </button>
+          <button class="gvc-stage-btn" onclick="selectGvcStage(3)">
+            <div class="gvc-stage-num">4</div>
+            <div class="gvc-stage-title">Брендинг та маркетинг</div>
+            <span class="gvc-stage-val tag indigo">Висока додана вартість</span>
+          </button>
+          <button class="gvc-stage-btn" onclick="selectGvcStage(4)">
+            <div class="gvc-stage-num">5</div>
+            <div class="gvc-stage-title">Дистрибуція, ритейл та сервіс</div>
+            <span class="gvc-stage-val tag emerald">Висока додана вартість</span>
+          </button>
+        </div>
+
+        <div class="gvc-detail-box" id="gvcDetailBox">
+          <!-- Динамічно оновлюється JS -->
+        </div>
+<div>
+  <img src="img02.jpeg" alt="" width="100%">
+</div>
+        <div class="grid-2" style="margin-top: 16px; margin-bottom: 0;">
+          <div class="sector-card" style="border-left: 4px solid #1d4ed8;">
+            <h4>1. Високотехнологічний інжиніринг та розробка ПЗ (ІТ-аутсорсинг і R&amp;D)</h4>
+            <p style="font-size: 13.8px;">Завдяки потужній інженерній школі <strong>Києва, Львова та Харкова</strong> (компанії <em>SoftServe, Ciklum, ELEKS, GlobalLogic</em>, R&amp;D-підрозділи <em>Samsung, Ring/Amazon, Infineon</em>) Україна створює вбудоване програмне забезпечення (Embedded Software) для електроніки, систем «розумного дому», телекомунікацій, Big Data та штучного інтелекту.</p>
+          </div>
+          <div class="sector-card" style="border-left: 4px solid #059669;">
+            <h4>2. Контрактне виробництво електроніки та автоелектроніки (Nearshoring)</h4>
+            <p style="font-size: 13.8px;">У прикордонних із ЄС областях (<strong>Закарпатська, Львівська, Івано-Франківська, Волинська</strong>) світові корпорації розмістили заводи зі складання друкованих плат, кабельних джгутів, кавомашин, медіаплеєрів і приладів для автопрому ЄС: <strong>Jabil</strong> (Ужгород), <strong>Flex</strong> (Мукачево), <strong>Leoni</strong> (Стрий, Коломия), <strong>Fujikura</strong> (Львів), <strong>Kromberg &amp; Schubert</strong> (Луцьк, Житомир), <strong>Yazaki</strong> (Ужгород).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РОЗДІЛ 2. ФАРМАЦЕВТИЧНА ПРОМИСЛОВІСТЬ ТА ПОБУТОВА ХІМІЯ
+         ============================================================ -->
+    <section id="sec-2" class="lecture-section">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>Виробництво фармацевтичної продукції та побутової хімії: чинники та особливості розташування підприємств</h2>
+      </div>
+
+      <div class="card">
+        <h3>2.1. Порівняльний аналіз підгалузей хімічної промисловості споживчого профілю</h3>
+        <p>Обидві галузі належать до тонкої хімії та виробляють продукцію з високою доданою вартістю, проте мають суттєві відмінності у чинниках розташування та сировинній базі. Перемикайте вкладки для детального вивчення:</p>
+
+        <div class="tab-bar no-print">
+          <button class="tab-btn active" onclick="switchChemTab('pharma', this)">Фармацевтична промисловість</button>
+          <button class="tab-btn" onclick="switchChemTab('household', this)">Побутова хімія та косметика</button>
+          <button class="tab-btn" onclick="switchChemTab('chem-problems', this)">Проблеми та модернізація хімічної індустрії</button>
+        </div>
+
+        <!-- Вкладка 1: Фармацевтика -->
+        <div id="tab-pharma" class="tab-panel active">
+          <div class="grid-2">
+            <div class="sector-card" style="border-left: 4px solid #4338ca;">
+              <h4>Провідні чинники розміщення фармацевтики <span class="tag indigo">Наукоємність</span></h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li><strong>Наукоємний та кваліфікований працересурсний чинники (головні):</strong> потреба в хіміках, біотехнологах, провізорах, дослідницьких лабораторіях та випробувальних центрах.</li>
+                <li><strong>Споживчий чинник:</strong> концентрація у найбільших міських агломераціях зі значним попитом і розвиненою аптечно-логістичною мережею.</li>
+                <li><strong>Сировинний чинник:</strong> використовує переважно імпортні активні фармацевтичні інгредієнти (АФІ / субстанції), а також вітчизняну лікарську рослинну сировину (Полісся, Лісостеп, Карпати).</li>
+              </ul>
+            </div>
+            <div class="sector-card" style="border-left: 4px solid #1d4ed8;">
+              <h4>Головні центри та підприємства України <span class="tag">Географія</span></h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li><strong>Київський вузол (лідер галузі):</strong> ПрАТ «Фармацевтична фірма «Дарниця», АТ «Фармак», «Київмедпрепарат» (корпорація <em>Arterium</em>), Борщагівський хіміко-фармацевтичний завод, «Індар» (інсуліни).</li>
+                <li><strong>Харківський вузол:</strong> Фармацевтична компанія «Здоров'я», АТ «Лекхім-Харків», «Біолік», ДНЦЛЗ.</li>
+                <li><strong>Інші важливі центри:</strong> <strong>Львів</strong> («Галичфарм»), <strong>Житомир</strong> («Ліктрави» — переробка лікарських рослин), <strong>Біла Церква</strong> («Біофарма»), <strong>Одеса</strong> («ІнтерХім»), <strong>Умань</strong>, <strong>Тернопіль</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладка 2: Побутова хімія -->
+        <div id="tab-household" class="tab-panel">
+          <div class="grid-2">
+            <div class="sector-card" style="border-left: 4px solid #059669;">
+              <h4>Провідні чинники розміщення побутової хімії <span class="tag green">Споживчий + сировинний</span></h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li><strong>Споживчий чинник (визначальний):</strong> синтетичні мийні засоби (пральні порошки, гелі), чистячі та дезінфікуючі засоби є масовою, відносно дешевою та громіздкою у перевезенні продукцією, тому заводи тяжіють до великих міст і густонаселених регіонів.</li>
+                <li><strong>Сировинний та коопераційний чинники:</strong> зв'язок із підприємствами основної хімії, нафтохімії (поверхнево-активні речовини — ПАР, фосфати/цеоліти, ароматизатори) та олійно-жирової промисловості (жирні кислоти для миловаріння).</li>
+                <li><strong>Екологічний чинник:</strong> контроль за викидами та перехід на безфосфатні біорозкладні рецептури за стандартами ЄС.</li>
+              </ul>
+            </div>
+            <div class="sector-card" style="border-left: 4px solid #d97706;">
+              <h4>Головні центри та підприємства України <span class="tag amber">Центри виробництва</span></h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li><strong>Вінниця:</strong> ПрАТ «Вінницяпобутхім» (одне з найбільших в Україні підприємств із випуску пральних порошків, мийних засобів та дитячої косметики).</li>
+                <li><strong>Харківська область:</strong> ТОВ «Слобожанський миловар» (м. Подвірки — провідний виробник туалетного й господарського мила), підприємства Харкова («Ефект»).</li>
+                <li><strong>Київ, Дніпро, Львів, Одеса, Миколаїв («Амальгама Люкс»):</strong> виробництво синтетичних мийних засобів, побутових аерозолів, засобів догляду за оселею та парфумерно-косметичної продукції.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Проблеми хімічної промисловості -->
+        <div id="tab-chem-problems" class="tab-panel">
+          <div class="callout callout-amber" style="margin: 0;">
+            <div class="callout-title">Ключові виклики та напрями розвитку хімічної індустрії України</div>
+            <ul class="styled-list" style="font-size: 14px;">
+              <li><strong>Сировинна база:</strong> на відміну від базової хімії (яка має власні запаси сірки, калійної та кухонної солі, титанових руд), фармацевтика та виробництво сучасної побутової хімії критично залежать від імпорту високоочищених хімічних субстанцій і ПАР.</li>
+              <li><strong>Екологічні та технологічні завдання:</strong> необхідність модернізації застарілих потужностей, впровадження міжнародних стандартів якості <strong>GMP</strong> (Good Manufacturing Practice) у фармацевтиці та екологічної безпеки <strong>REACH</strong> у побутовій хімії.</li>
+              <li><strong>Експортний потенціал:</strong> українські фармпрепарати (генерики, фітопрепарати, інсуліни) та безфосфатні мийні засоби активно експортуються до країн Центрально-Східної Європи, Кавказу та Центральної Азії.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="img03.jpeg" alt="" width="100%">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РОЗДІЛ 3. МЕБЛІ, ТЕКСТИЛЬ, ОДЯГ, ВЗУТТЯ ТА ПРОДУКТИ ХАРЧУВАННЯ
+         ============================================================ -->
+    <section id="sec-3" class="lecture-section">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>Особливості розвитку й просторової організації виробництва меблів, текстилю, одягу, взуття, продуктів харчування</h2>
+      </div>
+
+      <div class="card">
+        <h3>3.1. Інтерактивний огляд галузей споживчого комплексу</h3>
+        <p>Оберіть галузь, щоб проаналізувати провідні чинники розміщення, особливості сировинної бази та головні географічні центри в Україні:</p>
+
+        <div class="tab-bar no-print">
+          <button class="tab-btn active" onclick="switchConsumerTab('furniture', this)">1. Деревообробна та меблева</button>
+          <button class="tab-btn" onclick="switchConsumerTab('light', this)">2. Текстиль, одяг і взуття (легка)</button>
+          <button class="tab-btn" onclick="switchConsumerTab('food', this)">3. Харчова промисловість</button>
+        </div>
+
+        <!-- Вкладка 1: Меблева -->
+        <div id="tab-furniture" class="tab-panel active">
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="sector-card" style="border-left: 4px solid #059669;">
+              <h4>Подвійна орієнтація розміщення меблевої промисловості</h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li><strong>Сировинний чинник (Карпати та Полісся):</strong> первинна деревообробка, виробництво пиломатеріалів, фанери, плит ДСП/МДФ та масивних меблів зосереджені в лісозабезпечених областях — <strong>Львівській, Закарпатській, Івано-Франківській, Чернівецькій, Рівненській, Житомирській, Волинській</strong> (центри: <em>Львів, Стрий, Мукачево, Ужгород, Костопіль, Коростень, Надвірна</em>).</li>
+                <li><strong>Споживчий чинник (великі міста):</strong> складання корпусних і м'яких меблів із готових плит тяжіє до центрів споживання, оскільки готові меблі менш транспортабельні, ніж плити ДСП — <strong>Київ, Харків, Дніпро, Одеса, Запоріжжя, Вінниця</strong>.</li>
+              </ul>
+            </div>
+            <div class="sector-card" style="border-left: 4px solid #d97706;">
+              <h4>Сучасні тенденції та експорт до ЄС</h4>
+              <ul class="styled-list" style="font-size: 13.8px;">
+                <li>Прихід світових виробників деревних плит (<strong>«Кроноспан»</strong> у Нововолинську, <strong>«Свісс Кроно»</strong> у Кам'янці-Бузькій та Брошневі-Осаді).</li>
+                <li>Меблева промисловість стала однією з найдинамічніших експортних галузей України: понад <strong>60–70% меблів</strong> постачається до країн ЄС (Польщі, Німеччини, Данії, Румунії) та світових мереж (зокрема <em>IKEA, JYSK</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладка 2: Легка промисловість -->
+        <div id="tab-light" class="tab-panel">
+          <div class="grid-3" style="margin-bottom: 12px;">
+            <div class="sector-card" style="border-top: 3px solid #1d4ed8;">
+              <h4>Текстильна промисловість <span class="tag">Сировинний + працересурсний</span></h4>
+              <ul class="styled-list" style="font-size: 13.5px;">
+                <li><strong>Бавовняна галузь:</strong> працює <strong>виключно на імпортній сировині</strong> (Туреччина, Центральна Азія, США). Центри: <em>Херсон, Тернопіль, Донецьк, Львів, Нововолинськ</em>.</li>
+                <li><strong>Лляна галузь:</strong> орієнтована на власну сировину (<strong>Українське Полісся</strong>) — <em>Житомир, Рівне</em>.</li>
+                <li><strong>Вовняна та шовкова:</strong> <em>Чернігів, Суми, Харків, Київ, Черкаси, Луцьк</em>.</li>
+              </ul>
+            </div>
+            <div class="sector-card" style="border-top: 3px solid #059669;">
+              <h4>Швейна та трикотажна <span class="tag green">Працересурсний + споживчий</span></h4>
+              <ul class="styled-list" style="font-size: 13.5px;">
+                <li>Розміщується повсюдно у великих та середніх містах із наявністю жіночих трудових ресурсів: <strong>Київ, Львів, Харків, Одеса, Вінниця, Житомир, Чернівці, Хмельницький, Полтава, Мукачево</strong>.</li>
+                <li><strong>Трикотажна промисловість:</strong> <em>Київ, Львів, Житомир, Харків, Миколаїв, Рівне</em>.</li>
+              </ul>
+            </div>
+            <div class="sector-card" style="border-top: 3px solid #d97706;">
+              <h4>Шкіряно-взуттєва галузь <span class="tag amber">Сировинний + споживчий</span></h4>
+              <ul class="styled-list" style="font-size: 13.5px;">
+                <li><strong>Шкіряні заводи</strong> тяжіють до центрів тваринництва і м'ясокомбінатів (<em>Бердичів, Васильків, Івано-Франківськ, Вознесенськ</em>).</li>
+                <li><strong>Взуттєві фабрики</strong> розміщені у великих містах і центрах працересурсного забезпечення: <strong>Київ, Львів, Харків, Дніпро, Запоріжжя, Ужгород, Мукачево, Бровари</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout callout-indigo" style="margin: 0;">
+            <div class="callout-title">Ключова тенденція легкої промисловості: робота на давальницькій сировині (Tolling)</div>
+            <p style="font-size: 13.8px;">Понад <strong>70–80% швейних та взуттєвих фабрик Західної й Центральної України</strong> інтегровані у європейські ланцюги постачання за схемою <strong>давальницької сировини</strong>: іноземні замовники (<em>Zara, Marks &amp; Spencer, Hugo Boss, Benetton, Esprit, Ecco</em>) надають тканини, фурнітуру та лекала, українські підприємства виконують пошиття, після чого готова продукція експортується до ЄС. Паралельно розвиваються сильні власні українські бренди одягу та взуття (<em>Mida, Kachorovska, Vovk, MustHave, Goldi</em>).</p>
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Харчова промисловість -->
+        <div id="tab-food" class="tab-panel">
+          <p style="font-size: 14px; margin-bottom: 8px;">Харчова промисловість посідає провідне місце в переробній індустрії та експорті України. Її просторова організація чітко поділяється за двома головними чинниками розміщення:</p>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Підгалузь харчової промисловості</th>
+                  <th style="width: 22%;">Провідний чинник розміщення</th>
+                  <th style="width: 54%;">Особливості розташування та головні центри в Україні</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Цукрова</strong></td>
+                  <td><span class="tag emerald">Сировинний</span></td>
+                  <td>Цукровий буряк швидко втрачає цукристість і є малотранспортабельним. Заводи розміщені у <strong>Лісостепу</strong> (Вінницька, Полтавська, Тернопільська, Хмельницька, Київська, Черкаська обл.).</td>
+                </tr>
+                <tr>
+                  <td><strong>Олійно-жирова</strong></td>
+                  <td><span class="tag emerald">Сировинний + транспортний</span></td>
+                  <td>Україна — <strong>світовий лідер з експорту соняшникової олії</strong>. Олійноекстракційні заводи розташовані у <strong>Степу та Лісостепу</strong> (Полтавська, Дніпропетровська, Кіровоградська, Вінницька, Запорізька обл.) та в <strong>морських портах</strong> (Чорноморськ, Південний, Миколаїв).</td>
+                </tr>
+                <tr>
+                  <td><strong>Маслосироробна (тваринні жири і сир)</strong></td>
+                  <td><span class="tag emerald">Сировинний</span></td>
+                  <td>Представлена десятками заводів переважно у <strong>невеликих містечках та селищах сільської місцевості</strong>, безпосередньо наближених до районів молочного скотарства (Полісся, Лісостеп).</td>
+                </tr>
+                <tr>
+                  <td><strong>Плодоовочеконсервна</strong></td>
+                  <td><span class="tag emerald">Сировинний</span></td>
+                  <td>Зосереджена у районах садівництва та овочівництва — <strong>Південь</strong> (Херсонська, Одеська, Миколаївська обл.), <strong>Поділля</strong> (Вінницька обл.) та <strong>Закарпаття</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Хлібопекарська, кондитерська, цільномолочна</strong></td>
+                  <td><span class="tag">Споживчий</span></td>
+                  <td>Виробляють продукцію з <strong>коротким терміном зберігання</strong> або високим попитом населення, тому розміщуються у <strong>великих містах та густонаселених районах</strong> (Київ, Харків, Львів, Дніпро, Одеса, Вінниця, Кременчук, Полтава).</td>
+                </tr>
+                <tr>
+                  <td><strong>М'ясна та борошномельно-круп'яна</strong></td>
+                  <td><span class="tag amber">Сировинний + споживчий</span></td>
+                  <td>М'ясокомбінати та птахофабрики (<em>МХП</em>) працюють як у районах кормової бази та тваринництва (Черкаська, Вінницька, Київська, Дніпропетровська обл.), так і біля великих міст.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РОЗДІЛ 4. ІНТЕРАКТИВНА КАРТА ТА СЕКТОРАЛЬНИЙ АНАЛІЗ
+         ============================================================ -->
+    <section id="sec-4" class="lecture-section">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2>Інтерактивна карта промислових центрів та секторальна модель економіки України</h2>
+      </div>
+
+      <!-- Інтерактивна карта -->
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-title">Рис. 1. Інтерактивна карта спеціалізації центрів обробної промисловості України</span>
+          <span class="figure-caption">Оберіть фільтр галузі та натисніть на місто на карті, щоб побачити підприємства й чинники розміщення</span>
+        </div>
+
+        <div class="tab-bar no-print" style="margin-bottom: 12px; padding-bottom: 8px;">
+          <button class="tab-btn active" onclick="filterMap('all', this)">Усі галузі</button>
+          <button class="tab-btn" onclick="filterMap('electronics', this)">Електроніка та ІТ-R&amp;D</button>
+          <button class="tab-btn" onclick="filterMap('pharma', this)">Фармацевтика і побутова хімія</button>
+          <button class="tab-btn" onclick="filterMap('light', this)">Меблі, текстиль, одяг, взуття</button>
+          <button class="tab-btn" onclick="filterMap('food', this)">Харчова промисловість</button>
+        </div>
+
+        <div class="map-layout">
+          <div>
+            <svg class="svg-responsive" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Інтерактивна карта промислових центрів України">
+              <rect x="0" y="0" width="640" height="420" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+
+              <!-- Контур України -->
+              <path d="M85,95 L165,65 L255,58 L335,40 L415,72 L505,112 L555,175 L530,255 L455,305 L390,325 L355,372 L305,362 L285,310 L220,322 L190,275 L120,270 L65,215 L55,150 Z"
+                    fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5" />
+
+              <!-- Річка Дніпро -->
+              <path d="M285,58 Q300,135 335,180 T390,255 T340,328" fill="none" stroke="#60a5fa" stroke-width="2.5" />
+
+              <!-- Лісові масиви (Полісся і Карпати — підказка для меблевої) -->
+              <ellipse cx="185" cy="88" rx="75" ry="22" fill="#dcfce7" opacity="0.7" />
+              <text x="185" y="92" text-anchor="middle" fill="#15803d" font-size="10" font-weight="600">Полісся (ліс, льон, молоко)</text>
+
+              <ellipse cx="95" cy="205" rx="35" ry="45" fill="#dcfce7" opacity="0.7" />
+              <text x="95" y="242" text-anchor="middle" fill="#15803d" font-size="10" font-weight="600">Карпати (деревообробка)</text>
+
+              <!-- Вузли міст (інтерактивні) -->
+              <!-- Київ -->
+              <g class="map-node" data-cats="electronics pharma light food" onclick="showCityInfo('kyiv')">
+                <circle cx="288" cy="118" r="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
+                <text x="288" y="101" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">Київ</text>
+              </g>
+
+              <!-- Львів -->
+              <g class="map-node" data-cats="electronics pharma light food" onclick="showCityInfo('lviv')">
+                <circle cx="105" cy="152" r="11" fill="#059669" stroke="#ffffff" stroke-width="2.5" />
+                <text x="105" y="136" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">Львів</text>
+              </g>
+
+              <!-- Ужгород / Мукачево -->
+              <g class="map-node" data-cats="electronics light" onclick="showCityInfo('zakarpattia')">
+                <circle cx="68" cy="205" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+                <text x="72" y="227" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11">Ужгород / Мукачево</text>
+              </g>
+
+              <!-- Житомир -->
+              <g class="map-node" data-cats="electronics pharma light" onclick="showCityInfo('zhytomyr')">
+                <circle cx="225" cy="122" r="9.5" fill="#4338ca" stroke="#ffffff" stroke-width="2.5" />
+                <text x="225" y="108" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11">Житомир</text>
+              </g>
+
+              <!-- Вінниця -->
+              <g class="map-node" data-cats="pharma light food" onclick="showCityInfo('vinnytsia')">
+                <circle cx="235" cy="178" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="235" y="198" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">Вінниця</text>
+              </g>
+
+              <!-- Харків -->
+              <g class="map-node" data-cats="electronics pharma light food" onclick="showCityInfo('kharkiv')">
+                <circle cx="475" cy="138" r="11" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
+                <text x="475" y="121" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">Харків</text>
+              </g>
+
+              <!-- Дніпро -->
+              <g class="map-node" data-cats="pharma light food" onclick="showCityInfo('dnipro')">
+                <circle cx="420" cy="212" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="420" y="232" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11.5">Дніпро</text>
+              </g>
+
+              <!-- Одеса -->
+              <g class="map-node" data-cats="pharma light food" onclick="showCityInfo('odesa')">
+                <circle cx="295" cy="292" r="10.5" fill="#059669" stroke="#ffffff" stroke-width="2.5" />
+                <text x="295" y="312" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">Одеса</text>
+              </g>
+
+              <!-- Херсон -->
+              <g class="map-node" data-cats="light food" onclick="showCityInfo('kherson')">
+                <circle cx="355" cy="295" r="9.5" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
+                <text x="355" y="314" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="11">Херсон</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-info-panel" id="mapInfoPanel">
+            <!-- Заповнюється через JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Секторальна структура економіки та інвестиції (з Практичної роботи №10 та презентації) -->
+      <div class="card">
+        <h3>4.2. Зв'язок із секторальною моделлю економіки України та прямими іноземними інвестиціями</h3>
+        <p>Переробна промисловість (електроніка, фармацевтика, побутова хімія, меблі, легка та харчова індустрія) є основою <strong>вторинного сектору економіки</strong>, розвиток якого безпосередньо залежить від залучення прямих іноземних інвестицій (ПІІ) та взаємодії з третинним сектором (ІТ-послуги, фінанси, логістика):</p>
+
+        <div class="grid-2" style="margin-top: 10px; margin-bottom: 0;">
+          <div class="table-wrap" style="margin: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Сектор економіки України</th>
+                  <th>2010 р.</th>
+                  <th>2017 р.</th>
+                  <th>Зміна (в. п.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Первинний сектор</strong> (с/г, лісове, рибне, добувна)</td>
+                  <td>12,4%</td>
+                  <td>19,5%</td>
+                  <td><span class="tag emerald">+7,1%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Вторинний сектор</strong> (переробна пром., будівництво)</td>
+                  <td>22,8%</td>
+                  <td>17,5%</td>
+                  <td><span class="tag rose">-5,3%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Третинний сектор</strong> (торгівля, ІТ, фінанси, транспорт)</td>
+                  <td>64,8%</td>
+                  <td>63,0%</td>
+                  <td><span class="tag amber">-1,8%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sector-card" style="background: var(--bg-soft-blue); border-color: #bfdbfe;">
+            <h4>Роль іноземних інвестицій та МФО у модернізації галузей</h4>
+            <ul class="styled-list" style="font-size: 13.5px;">
+              <li><strong>Країни-інвестори ЄС у промисловість України:</strong> Нідерланди (20,6%), Велика Британія (6,1%), Німеччина (5,5%), Швейцарія (4,7%), Австрія (3,4%) — саме капітал цих країн створив заводи електроніки, автокомпонентів, деревообробки та харчової промисловості.</li>
+              <li><strong>Порівняння з розвиненими країнами:</strong> у <strong>Німеччині</strong> (30,5%) та <strong>Японії</strong> (30,1%) вторинний сектор має значно вищу частку ВВП завдяки високотехнологічній електроніці, фармацевтиці й машинобудуванню (у <strong>США</strong> третинний сектор сягає 80%, первинний — лише 1,9%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РОЗДІЛ 5. ІНТЕРАКТИВНИЙ ТЕСТ-ТРЕНАЖЕР (10 ЗАПИТАНЬ)
+         ============================================================ -->
+    <section id="sec-5" class="lecture-section">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2>Інтерактивний тест-тренажер для самоперевірки</h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div class="quiz-score-bar">
+          <div>
+            <strong>Перевірте свої знання:</strong> оберіть правильний варіант відповіді у кожному з 10 запитань (включаючи завдання формату ЗНО/НМТ та тесту «На Урок»).
+          </div>
+          <div>
+            <span class="tag" id="quizScoreBadge" style="font-size: 13.5px; padding: 5px 12px;">Результат: 0 / 10</span>
+          </div>
+        </div>
+
+        <div id="quizContainer">
+          <!-- Запитання рендеряться через JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Дані для інтерактивної "Кривої усмішки" ГЛДВ електронної продукції
+    const gvcData = [
+      {
+        title: "Етап 1. Наукові дослідження (R&D), інжиніринг та розробка програмного забезпечення",
+        badge: "Найвища додана вартість • Сильна позиція України",
+        desc: "На цьому етапі проєктуються мікросхеми, друковані плати, сенсори та вбудоване програмне забезпечення (Embedded Software). Україна є потужним глобальним гравцем завдяки понад 3 000 сервісним ІТ-компаніям, ~20 R&D-центрам світових корпорацій (Samsung, Ring/Amazon, Infineon, GlobalLogic, SoftServe, Ciklum, ELEKS) та високій кваліфікації інженерів Києва, Львова і Харкова."
+      },
+      {
+        title: "Етап 2. Видобуток рідкісних металів та виробництво базових електронних компонентів",
+        badge: "Середня додана вартість • Залежність від імпорту напівпровідників",
+        desc: "Виробництво напівпровідникових чипів, дисплеїв та акумуляторів зосереджене у країнах Східної Азії (Тайвань, Республіка Корея, Японія, Китай) та США. Україна імпортує готові мікросхеми, водночас маючи значні поклади стратегічної сировини для електроніки й енергетики (титан, літій, графіт, галій) та виробляючи кабельно-провідникову продукцію."
+      },
+      {
+        title: "Етап 3. Контрактне складання електроніки (EMS) та автомобільних джгутів",
+        badge: "Низька/середня додана вартість • Активний розвиток у Західній Україні",
+        desc: "Завдяки вигідному географічному положенню на кордоні з ЄС (nearshoring) у Закарпатській, Львівській, Івано-Франківській та Волинській областях працюють великі контрактні заводи світових компаній: Jabil (Ужгород), Flex (Мукачево), Leoni, Fujikura, Kromberg & Schubert, Yazaki. Вони збирають побутову електроніку, медіаплеєри, кавомашини, розумні лічильники та бортові кабельні мережі для автогігантів ЄС."
+      },
+      {
+        title: "Етап 4. Брендинг, патентування та глобальний маркетинг",
+        badge: "Найвища додана вартість • Домінування ТНК",
+        desc: "Основну частку прибутку від продажу електронних гаджетів отримують власники глобальних брендів (Apple, Samsung, Bosch, Sony, Siemens). Українські виробники поки що представлені переважно в нішевих сегментах — наприклад, охоронні системи Ajax Systems (Київ), чия продукція успішно продається у понад 160 країнах світу."
+      },
+      {
+        title: "Етап 5. Логістика, дистрибуція, ритейл та післяпродажний сервіс",
+        badge: "Висока додана вартість • Розвинений внутрішній ринок",
+        desc: "Реалізація електронної продукції в Україні забезпечується великими мережами ритейлу та електронної комерції (Rozetka, Comfy, Алло, Фокстрот), а сервісні центри й ІТ-підтримка працюють як на внутрішній, так і на європейський ринок."
+      }
+    ];
+
+    function selectGvcStage(index) {
+      const buttons = document.querySelectorAll('.gvc-stage-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+      const item = gvcData[index];
+      document.getElementById('gvcDetailBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong style="color:#0f172a; font-size:15.5px;">${item.title}</strong>
+          <span class="tag">${item.badge}</span>
+        </div>
+        <p style="font-size:14.2px; color:#334155; margin:0;">${item.desc}</p>
+      `;
+    }
+
+    // 2. Перемикання вкладок у розділі 2
+    function switchChemTab(tabId, btn) {
+      document.querySelectorAll('#sec-2 .tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#sec-2 .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 3. Перемикання вкладок у розділі 3
+    function switchConsumerTab(tabId, btn) {
+      document.querySelectorAll('#sec-3 .tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#sec-3 .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 4. Інтерактивна карта промислових центрів
+    const cityDatabase = {
+      kyiv: {
+        name: "Київ та Київська агломерація",
+        badge: "Головний наукоємний та споживчий центр",
+        sectors: [
+          "<strong>Електроніка та ІТ-R&D:</strong> провідні ІТ-компанії (Ciklum, GlobalLogic), розробка систем безпеки (Ajax Systems), приладобудування.",
+          "<strong>Фармацевтика (лідер України):</strong> «Дарниця», «Фармак», «Київмедпрепарат» (Arterium), Борщагівський ХФЗ, «Індар».",
+          "<strong>Меблева та легка промисловість:</strong> швейні, трикотажні, взуттєві фабрики, виробництво корпусних і м'яких меблів (споживчий чинник).",
+          "<strong>Харчова промисловість:</strong> кондитерська («Рошен»), хлібопекарська, молочна (споживчий чинник)."
+        ]
+      },
+      lviv: {
+        name: "Львів та Львівська область",
+        badge: "Західний хаб ІТ, електроніки, меблів і легкої індустрії",
+        sectors: [
+          "<strong>Електроніка та ІТ:</strong> штаб-квартири SoftServe та ELEKS, заводи автоелектроніки й кабельних мереж Fujikura (Львів) і Leoni (Стрий).",
+          "<strong>Фармацевтика:</strong> АТ «Галичфарм» (корпорація Arterium).",
+          "<strong>Деревообробна та меблева:</strong> «Свісс Кроно» (Кам'янка-Бузька), меблеві фабрики Львова і Стрия (сировинний чинник).",
+          "<strong>Легка та харчова:</strong> швейні й взуттєві підприємства (робота на експорт до ЄС), кондитерська («Світоч» / Nestlé)."
+        ]
+      },
+      zakarpattia: {
+        name: "Закарпаття (Ужгород, Мукачево)",
+        badge: "Кластер контрактної електроніки та деревообробки",
+        sectors: [
+          "<strong>Контрактна електроніка (EMS):</strong> заводи світових корпорацій Jabil (Ужгород), Flex (Мукачево), Yazaki (Ужгород) — близькість до кордону ЄС.",
+          "<strong>Меблева та деревообробна:</strong> фанерно-меблеві комбінати Мукачева та Ужгорода (карпатська деревина).",
+          "<strong>Легка та харчова:</strong> швейні й взуттєві фабрики на давальницькій сировині, виноробство та плодоовочеконсервна галузь."
+        ]
+      },
+      zhytomyr: {
+        name: "Житомир та Житомирська область",
+        badge: "Центр текстилю, фармацевтики та деревообробки",
+        sectors: [
+          "<strong>Легка промисловість:</strong> льонокомбінат (на поліській сировині), панчішно-шкарпеткова і трикотажна фабрики, шкіряні заводи (Бердичів).",
+          "<strong>Фармацевтика:</strong> ПрАТ «Ліктрави» (переробка лікарських рослин).",
+          "<strong>Деревообробка та автокомпоненти:</strong> завод плит МДФ у Коростені, кабельні мережі Kromberg & Schubert."
+        ]
+      },
+      vinnytsia: {
+        name: "Вінниця та Вінницька область",
+        badge: "Лідер побутової хімії та харчової індустрії",
+        sectors: [
+          "<strong>Побутова хімія:</strong> ПрАТ «Вінницяпобутхім» (один із найбільших виробників мийних засобів та порошків в Україні).",
+          "<strong>Харчова промисловість:</strong> провідний регіон цукрової, олійно-жирової, плодоовочеконсервної, молочної та кондитерської галузей.",
+          "<strong>Легка та меблева:</strong> швейна фабрика «Володарка», виробництво меблів."
+        ]
+      },
+      kharkiv: {
+        name: "Харків та Харківська область",
+        badge: "Потужний центр фармацевтики, ІТ, миловаріння та харчопрому",
+        sectors: [
+          "<strong>Електроніка та ІТ:</strong> один із трьох найбільших ІТ-кластерів України, приладобудування.",
+          "<strong>Фармацевтика та побутова хімія:</strong> фармкомпанія «Здоров'я», «Лекхім-Харків», «Біолік», ТОВ «Слобожанський миловар».",
+          "<strong>Легка та харчова:</strong> швейні й взуттєві фабрики, бісквітна і кондитерська промисловість."
+        ]
+      },
+      dnipro: {
+        name: "Дніпро та Придніпров'я",
+        badge: "Центр побутової хімії, взуття та харчової індустрії",
+        sectors: [
+          "<strong>Побутова хімія та парфумерія:</strong> виробництво синтетичних мийних засобів, побутових аерозолів, косметики.",
+          "<strong>Легка та меблева:</strong> великі взуттєві та швейні виробництва, фабрики корпусних меблів.",
+          "<strong>Харчова промисловість:</strong> олійно-жирова, борошномельна, м'ясо-молочна та кондитерська галузі."
+        ]
+      },
+      odesa: {
+        name: "Одеса та Причорномор'я",
+        badge: "Портово-промисловий вузол експорту",
+        sectors: [
+          "<strong>Харчова промисловість:</strong> найбільші олійноекстракційні термінали (Чорноморськ, Південний), виноробство, консервна та кондитерська галузі.",
+          "<strong>Фармацевтика і хімія:</strong> ТДВ «ІнтерХім», лакофарбова та парфумерно-косметична продукція.",
+          "<strong>Легка та меблева:</strong> швейні фабрики та меблеві підприємства (споживчий чинник)."
+        ]
+      },
+      kherson: {
+        name: "Херсон та Південь України",
+        badge: "Центр бавовняного текстилю та плодоовочевої переробки",
+        sectors: [
+          "<strong>Текстильна промисловість:</strong> Херсонський бавовняний комбінат (історичний центр галузі, що працює на імпортній бавовні).",
+          "<strong>Харчова промисловість:</strong> плодоовочеконсервні заводи (переробка томатів, овочів і фруктів — сировинний чинник), виноробство."
+        ]
+      }
+    };
+
+    function showCityInfo(cityKey) {
+      const c = cityDatabase[cityKey];
+      const listHtml = c.sectors.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('mapInfoPanel').innerHTML = `
+        <div style="margin-bottom:8px;">
+          <span class="tag" style="margin-bottom:6px;">${c.badge}</span>
+          <h4 style="margin:4px 0; font-size:16.5px; color:#0f172a;">${c.name}</h4>
+        </div>
+        <ul class="styled-list" style="font-size:13.5px; color:#334155;">
+          ${listHtml}
+        </ul>
+      `;
+    }
+
+    function filterMap(category, btn) {
+      document.querySelectorAll('#sec-4 .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.map-node').forEach(node => {
+        const cats = node.getAttribute('data-cats').split(' ');
+        if (category === 'all' || cats.includes(category)) {
+          node.style.opacity = '1';
+          node.style.pointerEvents = 'auto';
+        } else {
+          node.style.opacity = '0.2';
+          node.style.pointerEvents = 'none';
+        }
+      });
+    }
+
+    // 5. Інтерактивний тест-тренажер (10 запитань)
+    const quizQuestions = [
+      {
+        q: "1. На якому етапі глобального ланцюга доданої вартості (ГЛДВ) електронної продукції Україна має найсильніші позиції у світі?",
+        options: [
+          "Виробництво кремнієвих мікропроцесорів",
+          "R&D-інжиніринг, розробка вбудованого ПЗ та контрактне складання для ЄС",
+          "Видобуток рідкісноземельних металів",
+          "Глобальний маркетинг смартфонів"
+        ],
+        correct: 1,
+        explanation: "Україна посідає 4-те місце у світі за експортом ІТ-послуг (>3 000 компаній, R&D-центри) та має потужні заводи контрактної електроніки й автокомпонентів у Західній Україні (Jabil, Flex, Leoni, Fujikura)."
+      },
+      {
+        q: "2. Який чинник є визначальним для розміщення підприємств фармацевтичної промисловості України (Київ, Харків, Львів)?",
+        options: [
+          "Паливно-енергетичний",
+          "Наукоємний та кваліфікований працересурсний",
+          "Водний",
+          "Сировинний (поклади нафти і газу)"
+        ],
+        correct: 1,
+        explanation: "Фармацевтика потребує висококваліфікованих науковців, провізорів, дослідницьких лабораторій та клінічних баз, тому концентрується у найбільших науково-освітніх центрах."
+      },
+      {
+        q: "3. Яка проблема НЕ характерна для хімічної промисловості України (за матеріалами тесту)?",
+        options: [
+          "Екологічна, наявність шкідливих виробництв",
+          "Необхідність оновлення обладнання для переходу на нові технології",
+          "Гостра нестача власної базової сировини, бідна сировинна база",
+          "Потреба у впровадженні сучасних екологічних стандартів"
+        ],
+        correct: 2,
+        explanation: "Україна має багату власну сировинну базу для базової хімії (сірка, калійні та кухонні солі, титанові руди, коксівне вугілля), тому твердження про «бідну сировинну базу» не характерне."
+      },
+      {
+        q: "4. Оберіть галузь текстильної промисловості України, що працює тільки на імпортній сировині:",
+        options: [
+          "Лляна",
+          "Шовкова",
+          "Бавовняна",
+          "Конопле-джутова"
+        ],
+        correct: 2,
+        explanation: "Через кліматичні умови бавовник в Україні у промислових масштабах не вирощується, тому бавовняна промисловість (Херсон, Тернопіль, Львів) працює виключно на імпортній бавовні."
+      },
+      {
+        q: "5. Виробництво тваринних жирів та сиру в Україні представлене десятками заводів, переважна більшість яких працює у маленьких містечках. Із чим це пов'язано?",
+        options: [
+          "Підприємства розміщені на перетині транспортних шляхів",
+          "Підприємства наближені до споживача продукції з коротким терміном зберігання",
+          "Виробництво наближене до сировини (районів молочного скотарства)",
+          "Екологічно небезпечні підприємства винесені за межі великих міст"
+        ],
+        correct: 2,
+        explanation: "На виробництво 1 т сиру або вершкового масла витрачається 10–22 т молока, тому маслосироробні заводи розміщують безпосередньо в сільській місцевості та малих містечках біля сировинної бази."
+      },
+      {
+        q: "6. Основний чинник розміщення підприємств кондитерської, цільномолочної та хлібопекарської промисловості України:",
+        options: [
+          "Водний",
+          "Сировинний",
+          "Споживчий",
+          "Працересурсний"
+        ],
+        correct: 2,
+        explanation: "Хліб, цільномолочні та кондитерські вироби мають короткий термін зберігання або високий масовий попит, тому підприємства розташовують у великих містах і густонаселених районах (споживчий чинник)."
+      },
+      {
+        q: "7. Чим пояснюється подвійна орієнтація розміщення меблевої промисловості України?",
+        options: [
+          "Первинна деревообробка та виробництво плит ДСП тяжіють до лісової сировини (Карпати, Полісся), а складання меблів — до великих міст (споживача)",
+          "Меблі виробляють лише біля морських портів",
+          "Уся меблева промисловість орієнтована тільки на електроенергетику",
+          "Меблеві фабрики розміщують виключно біля металургійних комбінатів"
+        ],
+        correct: 0,
+        explanation: "Пиломатеріали та плити ДСП/МДФ вигідно виробляти біля лісосировинної бази (Львівська, Закарпатська, Рівненська, Житомирська обл.), тоді як готові об'ємні меблі складають у великих містах-споживачах (Київ, Харків, Дніпро)."
+      },
+      {
+        q: "8. Яка форма міжнародної кооперації домінує у швейній та взуттєвій промисловості Західної і Центральної України?",
+        options: [
+          "Повний цикл від вирощування бавовнику до світового маркетингу",
+          "Робота на давальницькій сировині (tolling) для європейських брендів",
+          "Імпорт готового одягу без його переробки",
+          "Виключно державне оборонне замовлення"
+        ],
+        correct: 1,
+        explanation: "Українські швейні та взуттєві фабрики отримують від замовників із ЄС тканини, фурнітуру й лекала, виконують пошиття та експортують готові вироби за схемою давальницької сировини."
+      },
+      {
+        q: "9. У якому місті розташоване одне з найбільших в Україні підприємств із виробництва пральних порошків та засобів побутової хімії («Вінницяпобутхім»)?",
+        options: [
+          "Ужгород",
+          "Вінниця",
+          "Кривий Ріг",
+          "Чернігів"
+        ],
+        correct: 1,
+        explanation: "ПрАТ «Вінницяпобутхім» у м. Вінниця — один із провідних українських виробників синтетичних мийних засобів та побутової хімії (споживчо-логістичний чинник у центрі України)."
+      },
+      {
+        q: "10. До якого сектору національної економіки належать переробна промисловість (електроніка, фармацевтика, харчова і легка індустрія)?",
+        options: [
+          "Первинного сектору",
+          "Вторинного сектору",
+          "Третинного сектору",
+          "Четвертинного сектору"
+        ],
+        correct: 1,
+        explanation: "Згідно із секторальною моделлю економіки (Практична робота №10), уся переробна промисловість, електроенергетика та будівництво утворюють вторинний сектор економіки."
+      }
+    ];
+
+    let score = 0;
+    const answeredSet = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="quiz-item" id="q-item-${qIdx}">
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="quiz-opt-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">
+                ${String.fromCharCode(1072 + oIdx)}) ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answeredSet.has(qIdx)) return;
+      answeredSet.add(qIdx);
+
+      const item = quizQuestions[qIdx];
+      const buttons = document.querySelectorAll(`#q-item-${qIdx} .quiz-opt-btn`);
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.correct) b.classList.add('correct');
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      fb.style.display = 'block';
+
+      if (oIdx === item.correct) {
+        score++;
+        fb.style.background = '#ecfdf5';
+        fb.style.color = '#065f46';
+        fb.style.border = '1px solid #a7f3d0';
+        fb.innerHTML = `<strong>Правильно!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('wrong');
+        fb.style.background = '#fff1f2';
+        fb.style.color = '#9f1239';
+        fb.style.border = '1px solid #fecdd3';
+        fb.innerHTML = `<strong>Помилка.</strong> ${item.explanation}`;
+      }
+
+      document.getElementById('quizScoreBadge').textContent = `Результат: ${score} / ${quizQuestions.length}`;
+    }
+
+    // Ініціалізація при завантаженні сторінки
+    selectGvcStage(0);
+    showCityInfo('kyiv');
+    renderQuiz();
+  </script>
+</body>
+</html>

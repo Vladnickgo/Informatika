@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гурток інформатики · Заняття 7 · Створюємо простий калькулятор на JS</title>
+<style>
+  :root{
+    --ink:#0d233a;
+    --ink-soft:#34526f;
+    --blue:#2563eb;
+    --blue-deep:#1e40af;
+    --sky:#dbeafe;
+    --mint:#dcfce7;
+    --amber:#fef3c7;
+    --amber-deep:#b45309;
+    --gold:#f59e0b;
+    --rose:#ffe4e6;
+    --rose2:#e11d48;
+    --violet:#ede9fe;
+    --violet2:#7c3aed;
+    --cyan:#cffafe;
+    --cyan-deep:#0e7490;
+    --teal:#0891b2;
+    --green:#16a34a;
+    --line:#d3e3f3;
+    --card:#ffffff;
+    --bg1:#f2f7fd;
+    --bg2:#e6eefb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 5% -10%, #cffafe 0%, transparent 60%),
+      radial-gradient(1000px 500px at 100% 5%, #dbeafe 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    color:var(--ink);
+    line-height:1.65;
+    padding:2rem 1.2rem 4rem;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg,#ffffff 0%,#ecfeff 100%);
+    border-radius:36px;
+    padding:2.6rem 2.4rem;
+    box-shadow:0 30px 60px -30px rgba(13,52,110,.35), 0 2px 0 #ffffff inset;
+    border:1px solid rgba(255,255,255,.9);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
+    gap:2rem;
+    align-items:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:auto -80px -120px auto;
+    width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #a5f3fc, transparent 70%);
+    z-index:0;
+  }
+  .hero-text{position:relative;z-index:1;}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--cyan);color:var(--cyan-deep);
+    font-weight:700;font-size:.82rem;letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:.45rem 1rem;border-radius:999px;
+    margin-bottom:1rem;
+  }
+  .kicker .lvl{
+    background:var(--teal);color:#fff;
+    width:22px;height:22px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.75rem;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 4vw, 2.9rem);
+    line-height:1.15;
+    letter-spacing:-.02em;
+    color:var(--ink);
+    margin-bottom:.7rem;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg, var(--teal), var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--ink-soft);font-size:1.08rem;max-width:52ch;}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;
+  }
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:#fff;border:1px solid var(--line);
+    padding:.35rem .85rem;border-radius:12px;
+    font-size:.85rem;font-weight:600;color:var(--ink-soft);
+  }
+  .meta-chip svg{width:16px;height:16px;}
+  .hero-svg{position:relative;z-index:1;display:flex;justify-content:center;}
+  .hero-svg svg{width:100%;max-width:340px;height:auto;
+    filter:drop-shadow(0 20px 30px rgba(8,145,178,.22));}
+
+  /* SECTION */
+  section{margin-top:3rem;}
+  .section-head{display:flex;align-items:center;gap:1rem;margin-bottom:.6rem;}
+  .section-icon{
+    width:56px;height:56px;flex-shrink:0;
+    border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#cffafe,#eff6ff);
+    border:1px solid var(--line);
+    box-shadow:0 8px 18px -10px rgba(8,145,178,.35);
+  }
+  .section-icon svg{width:30px;height:30px;}
+  .section-head h2{
+    font-size:clamp(1.5rem,2.6vw,2rem);
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .section-sub{
+    color:var(--ink-soft);font-size:1.05rem;margin-bottom:1.4rem;
+    max-width:75ch;
+  }
+
+  /* AGENDA */
+  .agenda{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1rem;
+    margin-top:1.4rem;
+  }
+  .agenda-item{
+    position:relative;
+    background:#fff;
+    border-radius:20px;
+    padding:1.2rem 1.1rem 1.1rem;
+    border:1px solid #eaf1fa;
+    box-shadow:0 12px 26px -22px rgba(13,52,110,.4);
+  }
+  .agenda-item .time{
+    font-size:.78rem;font-weight:800;letter-spacing:.06em;
+    color:var(--cyan-deep);text-transform:uppercase;
+    margin-bottom:.4rem;
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .agenda-item .time .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--teal);
+  }
+  .agenda-item b{color:var(--ink);display:block;font-size:1rem;margin-bottom:.2rem;}
+  .agenda-item p{color:var(--ink-soft);font-size:.88rem;}
+
+  /* ІНТЕРАКТИВНА АКТУАЛІЗАЦІЯ (Детектив типів: Рядок vs Число) */
+  .warmup-box{
+    background:linear-gradient(135deg,#fffbeb,#fef3c7);
+    border:2px solid #fde68a;
+    border-radius:28px;
+    padding:2rem;
+    box-shadow:0 20px 45px -25px rgba(245,158,11,.35);
+  }
+  .bug-stage{
+    display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;
+    margin-top:1.2rem;align-items:stretch;
+  }
+  @media (max-width:780px){ .bug-stage{grid-template-columns:1fr;} }
+  .bug-card{
+    background:#fff;border-radius:20px;padding:1.4rem;
+    border:2px solid #fcd34d;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .bug-inputs{
+    display:flex;gap:.6rem;align-items:center;margin:1rem 0;
+  }
+  .bug-inputs input{
+    width:90px;padding:.55rem .8rem;border:2px solid #cbd5e1;
+    border-radius:10px;font-size:1.05rem;font-weight:700;text-align:center;
+  }
+  .bug-out{
+    background:#f8fafc;border-radius:12px;padding:.8rem 1rem;
+    font-family:"JetBrains Mono",monospace;font-size:1.05rem;font-weight:700;
+    color:var(--ink);margin-bottom:.9rem;border:1px solid #e2e8f0;
+  }
+  .bug-btns{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .btn-bug{
+    background:#f59e0b;color:#fff;border:0;padding:.65rem 1rem;
+    border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem;
+  }
+  .btn-bug:hover{background:#d97706;}
+  .btn-fix{
+    background:#16a34a;color:#fff;border:0;padding:.65rem 1rem;
+    border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem;
+  }
+  .btn-fix:hover{background:#15803d;}
+  .bug-explain{
+    background:#fff;border-radius:20px;padding:1.4rem;
+    border:2px dashed #f59e0b;display:flex;flex-direction:column;justify-content:center;
+  }
+
+  /* GRIDS + TILES */
+  .grid-2{
+    display:grid;gap:1.2rem;
+    grid-template-columns:1fr 1fr;margin-top:1.2rem;
+  }
+  @media (max-width:820px){ .grid-2{grid-template-columns:1fr;} }
+  .tile{
+    background:#fff;
+    border-radius:22px;
+    padding:1.4rem 1.3rem;
+    border:1px solid #eaf1fa;
+    box-shadow:0 12px 26px -22px rgba(13,52,110,.4);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .tile:hover{
+    transform:translateY(-4px);
+    border-color:#a5f3fc;
+    box-shadow:0 22px 40px -22px rgba(8,145,178,.28);
+  }
+  .tile h4{font-size:1.1rem;margin-bottom:.35rem;color:var(--ink);}
+  .tile p{color:var(--ink-soft);font-size:.95rem;}
+  .tile code, p code, li code{
+    background:#eef3f8;padding:.12rem .5rem;border-radius:6px;
+    font-family:"JetBrains Mono","Fira Code",monospace;
+    font-size:.88em;color:#1e40af;
+  }
+
+  /* CALLOUTS */
+  .callout{
+    display:flex;gap:1rem;align-items:flex-start;
+    background:linear-gradient(135deg,#fffbeb,#fff7e0);
+    border:1px solid #fde68a;
+    border-left:6px solid #f59e0b;
+    border-radius:20px;
+    padding:1.2rem 1.4rem;
+    margin:1.4rem 0;
+  }
+  .callout svg{flex-shrink:0;width:30px;height:30px;margin-top:2px;}
+  .callout p{color:#5c4212;font-size:1rem;}
+  .callout.info{
+    background:linear-gradient(135deg,#eff6ff,#e0edff);
+    border-color:#bfdbfe;border-left-color:var(--blue);
+  }
+  .callout.info p{color:#1e3a8a;}
+  .callout.good{
+    background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+    border-color:#86efac;border-left-color:var(--green);
+  }
+  .callout.good p{color:#14532d;}
+
+  /* CODE */
+  .code{
+    background:#0b1a2b;
+    border-radius:22px;
+    overflow:hidden;
+    margin:1.2rem 0;
+    box-shadow:0 22px 44px -30px #0a1a2e, 0 0 0 1px #1c3a56 inset;
+  }
+  .code-bar{
+    display:flex;align-items:center;gap:.5rem;
+    padding:.75rem 1.1rem;
+    background:#0e2238;
+    border-bottom:1px solid #16324c;
+  }
+  .code-bar .d{width:11px;height:11px;border-radius:50%;}
+  .code-bar .d1{background:#ff5f57;}
+  .code-bar .d2{background:#febc2e;}
+  .code-bar .d3{background:#28c840;}
+  .code-bar .fname{
+    margin-left:.6rem;color:#7fa8c9;
+    font-family:"JetBrains Mono",monospace;font-size:.82rem;
+  }
+  pre{
+    padding:1.3rem 1.5rem;
+    color:#d4e6ff;
+    font-family:"JetBrains Mono","Fira Code",monospace;
+    font-size:.9rem;line-height:1.7;
+    overflow-x:auto;
+  }
+  .k{color:#7dd3fc;}
+  .a{color:#fbbf24;}
+  .v{color:#86efac;}
+  .cm{color:#64748b;font-style:italic;}
+  .p{color:#e2e8f0;}
+  .fn{color:#c4b5fd;}
+
+  /* SIMPLE EXAMPLE SHOWCASE */
+  .simple-split{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;
+    align-items:stretch;margin-top:1.2rem;
+  }
+  @media (max-width:850px){ .simple-split{grid-template-columns:1fr;} }
+  .simple-result{
+    background:#fff;border-radius:22px;padding:1.6rem;
+    border:2px dashed var(--teal);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  }
+  .simple-result-label{
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+    font-weight:800;color:var(--cyan-deep);margin-bottom:1rem;
+  }
+  .mini-calc-row{
+    display:flex;gap:.5rem;align-items:center;justify-content:center;margin-bottom:1rem;
+  }
+  .mini-calc-row input{
+    width:84px;padding:.6rem;border:2px solid #cbd5e1;border-radius:10px;
+    font-size:1.05rem;font-weight:700;text-align:center;
+  }
+  .mini-calc-row span{font-weight:800;font-size:1.2rem;color:var(--teal);}
+  .mini-calc-btn{
+    background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff;
+    border:0;padding:.7rem 1.3rem;border-radius:12px;
+    font-weight:700;font-size:.96rem;cursor:pointer;
+  }
+  .mini-calc-btn:hover{opacity:.92;}
+  .mini-calc-res{
+    margin-top:.9rem;font-size:1.15rem;font-weight:800;color:#14532d;
+    background:var(--mint);padding:.5rem 1rem;border-radius:10px;width:100%;
+  }
+
+  /* TAG / CONCEPT LIST */
+  .tag-list{
+    display:grid;gap:.7rem;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    margin-top:1.2rem;
+  }
+  .tag-item{
+    display:flex;align-items:flex-start;gap:.9rem;
+    background:#fff;border-radius:16px;
+    padding:.95rem 1rem;
+    border:1px solid #eaf1fa;
+    box-shadow:0 8px 18px -18px rgba(13,52,110,.5);
+  }
+  .tag-item .code-tag{
+    flex-shrink:0;
+    font-family:"JetBrains Mono",monospace;
+    font-size:.8rem;font-weight:700;
+    background:#0b1a2b;color:#67e8f9;
+    padding:.35rem .65rem;border-radius:8px;
+    white-space:nowrap;
+  }
+  .tag-item p{font-size:.9rem;color:var(--ink-soft);}
+
+  /* LIVE EDITOR */
+  .editor-grid{
+    display:grid;gap:1.2rem;grid-template-columns:1fr 1fr;
+    margin-top:1.2rem;
+  }
+  @media (max-width:900px){ .editor-grid{grid-template-columns:1fr;} }
+  .editor-label{
+    font-size:.8rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--cyan-deep);
+    margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;
+  }
+  .editor-label .pin{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  #liveCode{
+    width:100%;
+    min-height:480px;
+    padding:1.3rem 1.4rem;
+    background:#0b1a2b;color:#d4e6ff;
+    font-family:"JetBrains Mono","Fira Code",monospace;
+    font-size:.85rem;line-height:1.7;
+    border:0;border-radius:22px;resize:vertical;
+    box-shadow:0 22px 44px -30px #0a1a2e, 0 0 0 1px #1c3a56 inset;
+    outline:none;
+    tab-size:2;
+  }
+  #liveCode:focus{outline:2px solid var(--teal);outline-offset:2px;}
+  .preview{
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#fff;
+    box-shadow:0 18px 40px -30px rgba(13,52,110,.4);
+    height:100%;
+    min-height:480px;
+  }
+  .preview iframe{
+    width:100%;height:100%;min-height:480px;border:0;display:block;background:#fff;
+  }
+
+  /* KEYBOARD */
+  .kb{
+    display:inline-block;
+    background:#0e2238;color:#d4e6ff;
+    font-family:"JetBrains Mono",monospace;
+    font-size:.82rem;font-weight:600;
+    padding:.18rem .55rem;border-radius:8px;
+    border-bottom:2px solid #06121f;
+    margin:0 .1rem;
+  }
+
+  /* QUIZ */
+  .quiz-grid{
+    display:grid;gap:1.1rem;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    margin-top:1.4rem;
+  }
+  .quiz{
+    background:#fff;border-radius:22px;padding:1.4rem 1.4rem 1.2rem;
+    border:1px solid #eaf1fa;
+    box-shadow:0 14px 30px -24px rgba(13,52,110,.5);
+    cursor:pointer;
+    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .quiz::before{
+    content:"";
+    position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--teal),var(--blue));
+    opacity:.9;
+  }
+  .quiz:hover{transform:translateY(-3px);border-color:#a5f3fc;box-shadow:0 22px 36px -24px rgba(8,145,178,.35);}
+  .quiz .q{
+    display:flex;gap:.7rem;align-items:flex-start;
+    font-weight:600;font-size:1.02rem;color:var(--ink);
+    margin-bottom:.6rem;
+  }
+  .quiz .q .badge{
+    flex-shrink:0;width:26px;height:26px;border-radius:50%;
+    background:var(--cyan);color:var(--cyan-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:800;
+  }
+  .quiz .hint{
+    font-size:.88rem;color:#94a3b8;
+    transition:opacity .2s;
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .quiz .answer{
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .35s ease, opacity .3s ease, margin-top .3s ease, padding .3s ease;
+    color:#14532d;background:var(--mint);
+    border-radius:12px;padding:0 1rem;
+    font-size:.95rem;font-weight:600;
+  }
+  .quiz.open .answer{
+    max-height:180px;opacity:1;
+    padding:.7rem 1rem;margin-top:.7rem;
+  }
+  .quiz.open .hint{opacity:0;height:0;margin:0;}
+
+  /* REFLECTION */
+  .refl-box{
+    background:linear-gradient(135deg,#ede9fe,#f5f3ff);
+    border:2px solid #ddd6fe;
+    border-radius:28px;
+    padding:2rem;
+    box-shadow:0 20px 45px -28px rgba(124,58,237,.35);
+  }
+  .mood-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:1rem;margin:1.2rem 0 1.6rem;
+  }
+  .mood-card{
+    background:#fff;border:2px solid #e9d5ff;border-radius:18px;
+    padding:1.1rem;text-align:center;cursor:pointer;
+    transition:all .18s ease;
+  }
+  .mood-card:hover{transform:translateY(-3px);border-color:var(--violet2);}
+  .mood-card.active{
+    background:#7c3aed;color:#fff;border-color:#5b21b6;
+    box-shadow:0 12px 24px -12px rgba(124,58,237,.7);
+  }
+  .mood-card .emo{font-size:2rem;display:block;margin-bottom:.35rem;}
+  .mood-card b{display:block;font-size:.96rem;}
+  .mood-card small{font-size:.82rem;opacity:.85;}
+
+  .refl-form{
+    background:#fff;border-radius:20px;padding:1.5rem;
+    border:1px solid #e9d5ff;
+    display:grid;gap:1rem;
+  }
+  .refl-field label{
+    display:block;font-weight:700;color:#4c1d95;margin-bottom:.35rem;font-size:.95rem;
+  }
+  .refl-field input, .refl-field select{
+    width:100%;padding:.7rem .95rem;border:2px solid #e2e8f0;
+    border-radius:12px;font-size:.95rem;color:var(--ink);
+  }
+  .refl-field input:focus, .refl-field select:focus{
+    outline:none;border-color:var(--violet2);
+  }
+  .btn-refl{
+    background:linear-gradient(90deg,var(--violet2),var(--blue));
+    color:#fff;border:0;padding:.85rem 1.4rem;border-radius:12px;
+    font-weight:700;font-size:1rem;cursor:pointer;justify-self:start;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-refl:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(124,58,237,.7);}
+  .refl-summary{
+    display:none;margin-top:1rem;padding:1.2rem 1.4rem;
+    background:#f0fdf4;border:2px solid #86efac;border-radius:16px;
+    color:#14532d;
+  }
+
+  /* HOMEWORK */
+  .hw{
+    background:linear-gradient(135deg,#ecfeff,#cffafe);
+    border:1px solid #a5f3fc;
+    border-radius:26px;
+    padding:1.8rem 1.9rem;
+    margin-top:1.4rem;
+  }
+  .hw h3{
+    color:var(--cyan-deep);font-size:1.25rem;margin-bottom:.8rem;
+    display:flex;align-items:center;gap:.6rem;
+  }
+  .hw h3 svg{width:26px;height:26px;}
+  .hw ol{padding-left:1.4rem;color:#164e63;}
+  .hw ol li{margin-bottom:.5rem;font-size:.98rem;}
+
+  footer{
+    margin-top:3.5rem;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:.92rem;
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+  }
+  footer svg{width:26px;height:26px;}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:2rem 1.6rem;}
+    .hero-svg{order:-1;}
+    .hero-svg svg{max-width:220px;}
+    body{padding:1.2rem .8rem 3rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-text">
+      <span class="kicker"><span class="lvl">7</span> Гурток інформатики · Заняття 7</span>
+      <h1>Створюємо <span>простий калькулятор</span> на JS</h1>
+      <p>Час створити перший корисний веб-застосунок! Навчимо JavaScript перетворювати текст із полів на справжні числа, виконувати арифметичні дії та захищатися від ділення на нуль.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          60 хвилин
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          1 курс · Вчитель початкових класів
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>
+          Власний веб-додаток
+        </span>
+      </div>
+    </div>
+    <div class="hero-svg">
+      <!-- Велика SVG-ілюстрація калькулятора -->
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#2563eb"/>
+          </linearGradient>
+          <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecfeff"/>
+          </linearGradient>
+          <filter id="csh" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0891b2" flood-opacity="0.22"/>
+          </filter>
+        </defs>
+        <!-- Корпус калькулятора -->
+        <rect x="85" y="22" width="230" height="296" rx="28" fill="url(#cg2)" stroke="#a5f3fc" stroke-width="2.5" filter="url(#csh)"/>
+        <!-- Екран -->
+        <rect x="108" y="46" width="184" height="58" rx="14" fill="#0b1a2b"/>
+        <text x="276" y="83" text-anchor="end" fill="#67e8f9" font-family="monospace" font-size="24" font-weight="700">12 + 8 = 20</text>
+        <!-- Кнопки 4x3 -->
+        <rect x="108" y="120" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="128" y="143" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">7</text>
+        <rect x="156" y="120" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="176" y="143" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">8</text>
+        <rect x="204" y="120" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="224" y="143" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">9</text>
+        <rect x="252" y="120" width="40" height="36" rx="10" fill="#fef3c7"/><text x="272" y="144" text-anchor="middle" fill="#b45309" font-weight="800" font-size="16">÷</text>
+
+        <rect x="108" y="166" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="128" y="189" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">4</text>
+        <rect x="156" y="166" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="176" y="189" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">5</text>
+        <rect x="204" y="166" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="224" y="189" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">6</text>
+        <rect x="252" y="166" width="40" height="36" rx="10" fill="#fef3c7"/><text x="272" y="190" text-anchor="middle" fill="#b45309" font-weight="800" font-size="16">×</text>
+
+        <rect x="108" y="212" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="128" y="235" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">1</text>
+        <rect x="156" y="212" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="176" y="235" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">2</text>
+        <rect x="204" y="212" width="40" height="36" rx="10" fill="#e2e8f0"/><text x="224" y="235" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">3</text>
+        <rect x="252" y="212" width="40" height="36" rx="10" fill="#fef3c7"/><text x="272" y="236" text-anchor="middle" fill="#b45309" font-weight="800" font-size="16">−</text>
+
+        <rect x="108" y="258" width="88" height="36" rx="10" fill="url(#cg1)"/><text x="152" y="281" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="15">=</text>
+        <rect x="204" y="258" width="40" height="36" rx="10" fill="#ffe4e6"/><text x="224" y="281" text-anchor="middle" fill="#e11d48" font-weight="800" font-size="14">C</text>
+        <rect x="252" y="258" width="40" height="36" rx="10" fill="#dcfce7"/><text x="272" y="282" text-anchor="middle" fill="#16a34a" font-weight="800" font-size="16">+</text>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ============ 1. ІНТЕРАКТИВНА АКТУАЛІЗАЦІЯ ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h2>Актуалізація: загадка «Чому 2 + 3 = 23?»</h2>
+    </div>
+    <p class="section-sub">На минулому занятті ми дізналися, що <code>.value</code> зчитує дані з поля <code>&lt;input&gt;</code>. Але у новачків при створенні калькулятора стається кумедна пастка. Перевірте її самі!</p>
+
+    <div class="warmup-box">
+      <strong style="font-size:1.15rem;color:#92400e;">🕵️ Проведіть експеримент: натисніть спочатку червоно-жовту кнопку, а потім зелену!</strong>
+      <div class="bug-stage">
+        <div class="bug-card">
+          <div>
+            <span style="font-size:.82rem;font-weight:800;color:#b45309;text-transform:uppercase;">Міні-тест додавання</span>
+            <div class="bug-inputs">
+              <input id="bugA" type="text" value="2">
+              <span style="font-weight:800;font-size:1.2rem;">+</span>
+              <input id="bugB" type="text" value="3">
+            </div>
+            <div id="bugOutput" class="bug-out">Результат: ?</div>
+          </div>
+          <div class="bug-btns">
+            <button class="btn-bug" onclick="runBuggyAdd()">1. Додати як є (a + b)</button>
+            <button class="btn-fix" onclick="runFixedAdd()">2. Додати через Number()</button>
+          </div>
+        </div>
+
+        <div id="bugExplain" class="bug-explain">
+          <h4 style="color:#92400e;margin-bottom:.4rem;">💡 Що відбувається всередині?</h4>
+          <p style="color:#78350f;">Усе, що введено в <code>&lt;input&gt;</code>, JavaScript спочатку сприймає як <strong>звичайний текст (рядок)</strong>, наче слова у реченні. Спробуйте натиснути обидві кнопки ліворуч, щоб побачити різницю!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПЛАН ЗАНЯТТЯ ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/>
+        </svg>
+      </div>
+      <h2>План заняття (60 хвилин)</h2>
+    </div>
+    <p class="section-sub">Від додавання двох чисел — до повноцінного шкільного калькулятора на 4 дії з перевіркою помилок.</p>
+
+    <div class="agenda">
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>0–7 хв</div>
+        <b>Актуалізація</b>
+        <p>Розгадуємо пастку <code>"2" + "3" = "23"</code> і знайомимося з <code>Number()</code>.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>7–18 хв</div>
+        <b>Найпростіший суматор</b>
+        <p>Пишемо калькулятор лише на одну дію (<code>+</code>) за 3 кроки.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>18–28 хв</div>
+        <b>4 дії та умова if</b>
+        <p>Додаємо <code>-</code>, <code>*</code>, <code>/</code> та захищаємось від ділення на <code>0</code>.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>28–48 хв</div>
+        <b>Практика</b>
+        <p>Збираємо красивий 4-кнопковий калькулятор із кнопкою очищення.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>48–55 хв</div>
+        <b>Тестування</b>
+        <p>Перевіряємо дробові числа, нуль і порожні поля.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="time"><span class="dot"></span>55–60 хв</div>
+        <b>Квіз + рефлексія</b>
+        <p>Закріплюємо матеріал і генеруємо підсумкову картку уроку.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ПОЯСНЕННЯ НА НАЙПРОСТІШОМУ ПРИКЛАДІ ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      <h2>Пояснення на найпростішому прикладі</h2>
+    </div>
+    <p class="section-sub">
+      Перш ніж робити всі 4 дії, створимо <strong>найпростіший калькулятор-суматор</strong>. Він складається з 3 кроків: <strong>взяти числа</strong> з полів → <strong>порахувати суму</strong> → <strong>показати відповідь</strong> на екрані.
+    </p>
+
+    <div class="simple-split">
+      <div>
+        <div class="code" style="margin:0;height:100%;">
+          <div class="code-bar">
+            <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+            <span class="fname">найпростіший калькулятор (лише додавання)</span>
+          </div>
+<pre><span class="p">&lt;</span><span class="k">input</span> <span class="a">id</span>=<span class="v">"num1"</span> <span class="a">type</span>=<span class="v">"number"</span> <span class="a">placeholder</span>=<span class="v">"Число 1"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="k">input</span> <span class="a">id</span>=<span class="v">"num2"</span> <span class="a">type</span>=<span class="v">"number"</span> <span class="a">placeholder</span>=<span class="v">"Число 2"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="k">button</span> <span class="a">onclick</span>=<span class="v">"sum()"</span><span class="p">&gt;</span>Порахувати суму<span class="p">&lt;/</span><span class="k">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="k">p</span> <span class="a">id</span>=<span class="v">"answer"</span><span class="p">&gt;</span>Відповідь з'явиться тут<span class="p">&lt;/</span><span class="k">p</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="k">script</span><span class="p">&gt;</span>
+  <span class="k">function</span> <span class="fn">sum</span>() {
+    <span class="cm">// 1. Беремо значення і перетворюємо в числа</span>
+    <span class="k">let</span> a = <span class="fn">Number</span>(document.<span class="fn">getElementById</span>(<span class="v">"num1"</span>).value);
+    <span class="k">let</span> b = <span class="fn">Number</span>(document.<span class="fn">getElementById</span>(<span class="v">"num2"</span>).value);
+
+    <span class="cm">// 2. Рахуємо результат</span>
+    <span class="k">let</span> total = a + b;
+
+    <span class="cm">// 3. Виводимо на сторінку</span>
+    document.<span class="fn">getElementById</span>(<span class="v">"answer"</span>).textContent = <span class="v">"Сума: "</span> + total;
+  }
+<span class="p">&lt;/</span><span class="k">script</span><span class="p">&gt;</span></pre>
+        </div>
+      </div>
+
+      <div class="simple-result">
+        <div class="simple-result-label">👀 Перевірте суматор наживо:</div>
+        <div class="mini-calc-row">
+          <input id="demoA" type="number" value="15">
+          <span>+</span>
+          <input id="demoB" type="number" value="27">
+        </div>
+        <button class="mini-calc-btn" onclick="runSimpleSum()">Порахувати суму</button>
+        <div id="demoRes" class="mini-calc-res">Натисніть кнопку вище ↑</div>
+      </div>
+    </div>
+
+    <!-- Розбір 4 понять -->
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <div class="tile">
+        <h4>1. <code>Number(...)</code> — перекладач у числа</h4>
+        <p>Бере текст із поля введення (наприклад, <code>"15"</code>) і перетворює його на справжнє математичне число <code>15</code>, яке можна додавати, віднімати й множити.</p>
+      </div>
+      <div class="tile">
+        <h4>2. Арифметичні знаки в JS</h4>
+        <p>Додавання <code>+</code> і віднімання <code>-</code> пишуться як у зошиті. А от множення позначається зірочкою <code>*</code>, а ділення — скісною рискою <code>/</code>.</p>
+      </div>
+      <div class="tile">
+        <h4>3. Захист від ділення на нуль: <code>if (b === 0)</code></h4>
+        <p>Якщо поділити на <code>0</code> у JavaScript, на екрані з'явиться дивне слово <code>Infinity</code> (нескінченність). Тому ми ставимо перевірку <code>if</code> і виводимо зрозумілу підказку!</p>
+      </div>
+      <div class="tile">
+        <h4>4. Одна функція з параметром: <code>calc('+')</code></h4>
+        <p>Щоб не писати 4 майже однакові функції для кожної кнопки, ми передаємо знак дії у дужках: <code>calc('+')</code>, <code>calc('-')</code>, <code>calc('*')</code>, <code>calc('/')</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. КОРОТКА ШПАРГАЛКА ОПЕРАЦІЙ ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M8 9h8M8 13h6M8 17h4"/>
+        </svg>
+      </div>
+      <h2>Шпаргалка: математика та логіка в JS</h2>
+    </div>
+    <p class="section-sub">Усі команди, які працюють всередині нашого калькулятора:</p>
+
+    <div class="tag-list">
+      <div class="tag-item">
+        <span class="code-tag">a + b</span>
+        <p>Додавання двох чисел (наприклад, <code>12 + 8</code> дасть <code>20</code>).</p>
+      </div>
+      <div class="tag-item">
+        <span class="code-tag">a - b</span>
+        <p>Віднімання (наприклад, <code>20 - 5</code> дасть <code>15</code>).</p>
+      </div>
+      <div class="tag-item">
+        <span class="code-tag">a * b</span>
+        <p>Множення — замість звичного хрестика використовуємо зірочку <code>*</code>.</p>
+      </div>
+      <div class="tag-item">
+        <span class="code-tag">a / b</span>
+        <p>Ділення — замість двокрапки використовуємо слеш <code>/</code>.</p>
+      </div>
+      <div class="tag-item">
+        <span class="code-tag">if (op === '+')</span>
+        <p>Потрійне дорівнює <code>===</code> перевіряє, чи натиснута саме кнопка «плюс».</p>
+      </div>
+      <div class="tag-item">
+        <span class="code-tag">.value = ""</span>
+        <p>Очищає поле <code>&lt;input&gt;</code>, записуючи туди порожній рядок (для кнопки «Скинути»).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. ПРАКТИКА ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 17l-5-5 5-5M16 7l5 5-5 5"/>
+        </svg>
+      </div>
+      <h2>Практика: калькулятор на 4 дії</h2>
+    </div>
+    <p class="section-sub">Перед вами готовий шкільний калькулятор. Введіть два числа праворуч, перевірте всі 4 операції, спробуйте поділити на <code>0</code>, а потім подивіться, як це влаштовано в коді ліворуч!</p>
+
+    <div class="editor-grid">
+      <div>
+        <div class="editor-label"><span class="pin"></span>calculator.html — редагуйте код</div>
+        <textarea id="liveCode" spellcheck="false"><!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Шкільний калькулятор</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #ecfeff;
+      padding: 24px;
+      color: #0d233a;
+    }
+
+    .calc-box {
+      background: #ffffff;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 26px;
+      border-radius: 24px;
+      border: 2px solid #a5f3fc;
+      box-shadow: 0 14px 32px rgba(8, 145, 178, 0.15);
+      text-align: center;
+    }
+
+    h1 { color: #0e7490; font-size: 22px; margin-bottom: 16px; }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0891b2;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px 0;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #0891b2;
+      color: white;
+    }
+
+    button:hover { background: #0e7490; }
+
+    .screen {
+      background: #0b1a2b;
+      color: #67e8f9;
+      padding: 16px;
+      border-radius: 14px;
+      font-family: monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-clear {
+      width: 100%;
+      background: #ffe4e6;
+      color: #e11d48;
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    .btn-clear:hover { background: #fecdd3; }
+  </style>
+</head>
+<body>
+
+  <div class="calc-box">
+    <h1>🧮 Мій калькулятор</h1>
+
+    <input id="first" type="number" placeholder="Перше число">
+    <input id="second" type="number" placeholder="Друге число">
+
+    <div class="buttons">
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">−</button>
+      <button onclick="calculate('*')">×</button>
+      <button onclick="calculate('/')">÷</button>
+    </div>
+
+    <div class="screen" id="display">Результат: 0</div>
+
+    <button class="btn-clear" onclick="clearAll()">Очистити (C)</button>
+  </div>
+
+  <script>
+    function calculate(action) {
+      let a = Number(document.getElementById("first").value);
+      let b = Number(document.getElementById("second").value);
+      let result = 0;
+
+      if (action === "+") {
+        result = a + b;
+      }
+      if (action === "-") {
+        result = a - b;
+      }
+      if (action === "*") {
+        result = a * b;
+      }
+      if (action === "/") {
+        if (b === 0) {
+          document.getElementById("display").textContent = "На 0 ділити не можна!";
+          return;
+        }
+        result = a / b;
+      }
+
+      document.getElementById("display").textContent = "Результат: " + result;
+    }
+
+    function clearAll() {
+      document.getElementById("first").value = "";
+      document.getElementById("second").value = "";
+      document.getElementById("display").textContent = "Результат: 0";
+    }
+  </script>
+
+</body>
+</html></textarea>
+      </div>
+      <div>
+        <div class="editor-label"><span class="pin"></span>Живий результат</div>
+        <div class="preview"><iframe id="previewFrame"></iframe></div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+      <p><strong>Виклик для найшвидших:</strong> спробуйте додати в <code>.buttons</code> п'яту кнопку <code>&lt;button onclick="calculate('avg')"&gt;Сер.&lt;/button&gt;</code> і в скрипті умову <code>if (action === "avg") { result = (a + b) / 2; }</code> — вийде калькулятор середньої оцінки учня!</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. ПЕРЕВІРТЕ СЕБЕ (КВІЗ) ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/>
+          <circle cx="12" cy="17.5" r=".8" fill="#0891b2" stroke="none"/>
+        </svg>
+      </div>
+      <h2>Перевірте себе</h2>
+    </div>
+    <p class="section-sub">Натисніть на картку, щоб відкрити відповідь.</p>
+
+    <div class="quiz-grid">
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">1</span>Чому без функції Number() вираз "5" + "4" дає "54", а не 9?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Тому що дані з &lt;input&gt; приходять як текст, а знак + для тексту працює як «склеювання» слів.</div>
+      </div>
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">2</span>Якими символами в JavaScript позначають множення та ділення?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Множення — зірочкою *, а ділення — скісною рискою /.</div>
+      </div>
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">3</span>Що покаже браузер, якщо поділити число на 0 без перевірки if?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Спеціальне значення Infinity (нескінченність).</div>
+      </div>
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">4</span>Для чого в нашому коді потрібне слово return після повідомлення про ділення на нуль?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Щоб негайно зупинити роботу функції і не перезаписати попередження звичайним результатом.</div>
+      </div>
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">5</span>Як у JavaScript очистити текстове поле &lt;input id="first"&gt;?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Присвоїти його властивості .value порожні лапки: document.getElementById("first").value = "";</div>
+      </div>
+      <div class="quiz" tabindex="0">
+        <div class="q"><span class="badge">6</span>Чому в умові if ми пишемо три знаки дорівнює (action === "+"), а не один?</div>
+        <div class="hint">↳ Натисніть, щоб побачити відповідь</div>
+        <div class="answer">Один знак = записує значення у змінну, а === порівнює два значення між собою.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. ПІДСУМКОВА РЕФЛЕКСІЯ ============ -->
+  <section>
+    <div class="section-head">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/>
+        </svg>
+      </div>
+      <h2>Підсумкова рефлексія: ваш перший веб-додаток готовий!</h2>
+    </div>
+    <p class="section-sub">Зафіксуйте свій прогрес на 7-му занятті — оберіть емоцію та заповніть картку підсумків.</p>
+
+    <div class="refl-box">
+      <strong style="font-size:1.1rem;color:#4c1d95;">1. Як почуваєтесь після створення власного калькулятора?</strong>
+      <div class="mood-row" id="moodRow">
+        <div class="mood-card" data-mood="🧮 Круто! Мій калькулятор рахує без помилок!">
+          <span class="emo">🧮</span>
+          <b>Круто!</b>
+          <small>Усе рахує, зрозумів(ла) логіку</small>
+        </div>
+        <div class="mood-card" data-mood="🙂 Добре! Уже знаю, як працює Number() та if">
+          <span class="emo">🙂</span>
+          <b>Добре</b>
+          <small>Основне ясно, ще потренуюсь</small>
+        </div>
+        <div class="mood-card" data-mood="🤔 Було непросто, але розібрались!">
+          <span class="emo">🤔</span>
+          <b>Непросто, але цікаво</b>
+          <small>Потрібно ще раз переглянути код</small>
+        </div>
+      </div>
+
+      <form class="refl-form" onsubmit="event.preventDefault(); submitReflection();">
+        <div class="refl-field">
+          <label for="rName">2. Ваше ім'я:</label>
+          <input id="rName" type="text" placeholder="Наприклад: Олена" required>
+        </div>
+
+        <div class="refl-field">
+          <label for="rSkill">3. Який прийом із сьогоднішнього заняття найкорисніший?</label>
+          <select id="rSkill">
+            <option value="Перетворення тексту на число через Number()">Перетворення тексту на число через Number()</option>
+            <option value="Одна функція calculate(action) для всіх кнопок">Одна функція calculate(action) для всіх кнопок</option>
+            <option value="Захист від ділення на нуль через if (b === 0)">Захист від ділення на нуль через if (b === 0)</option>
+            <option value="Очищення полів формою через .value = ''">Очищення полів через .value = ""</option>
+          </select>
+        </div>
+
+        <div class="refl-field">
+          <label for="rIdea">4. Який корисний калькулятор можна зробити для початкової школи?</label>
+          <input id="rIdea" type="text" placeholder="Наприклад: калькулятор периметра прямокутника або переведення метрів у сантиметри" required>
+        </div>
+
+        <button type="submit" class="btn-refl">🧮 Зберегти підсумок заняття</button>
+
+        <div id="reflSummary" class="refl-summary"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ ДОМАШНЄ ЗАВДАННЯ ============ -->
+  <section>
+    <div class="hw">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4z"/>
+        </svg>
+        Домашнє завдання
+      </h3>
+      <ol>
+        <li>Збережіть код калькулятора з практики у файл <code>calculator.html</code>.</li>
+        <li>Додайте до нього <strong>п'яту математичну кнопку</strong> на вибір: піднесення до квадрата першого числа (<code>a * a</code>) або обчислення периметра прямокутника (<code>(a + b) * 2</code>).</li>
+        <li>Зробіть так, щоб при натисканні кнопки «Очистити (C)» екран <code>#display</code> ставав світло-сірим, а при обчисленні результату — знову темним.</li>
+        <li>Протестуйте калькулятор на 5 різних прикладах (включно з діленням на <code>0</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4b6f91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>
+    </svg>
+    Гурток інформатики · Педагогічний коледж · Заняття 7 · Створюємо простий калькулятор на JS
+  </footer>
+
+</div>
+
+<script>
+  /* ---- 1. Інтерактивна актуалізація: "2" + "3" = "23" ---- */
+  function runBuggyAdd() {
+    const a = document.getElementById('bugA').value;
+    const b = document.getElementById('bugB').value;
+    const out = document.getElementById('bugOutput');
+    const exp = document.getElementById('bugExplain');
+
+    out.textContent = 'Результат: "' + (a + b) + '" 😱';
+    out.style.background = '#ffe4e6';
+    out.style.color = '#9f1239';
+
+    exp.innerHTML =
+      '<h4 style="color:#9f1239;margin-bottom:.4rem;">❌ Чому вийшло "' + (a + b) + '"?</h4>' +
+      '<p style="color:#881337;">Без функції <code>Number()</code> JavaScript думає, що ви складаєте два слова: як <code>"кот" + "ик" = "котик"</code>, так і <code>"' + a + '" + "' + b + '" = "' + (a + b) + '"</code>!</p>';
+  }
+
+  function runFixedAdd() {
+    const a = Number(document.getElementById('bugA').value);
+    const b = Number(document.getElementById('bugB').value);
+    const out = document.getElementById('bugOutput');
+    const exp = document.getElementById('bugExplain');
+
+    out.textContent = 'Результат: ' + (a + b) + ' ✅';
+    out.style.background = '#dcfce7';
+    out.style.color = '#14532d';
+
+    exp.innerHTML =
+      '<h4 style="color:#14532d;margin-bottom:.4rem;">✅ Магія функції Number()!</h4>' +
+      '<p style="color:#14532d;">Команда <code>Number()</code> перетворила текст у справжні числа, і компʼютер виконав чесне додавання: <strong>' + a + ' + ' + b + ' = ' + (a + b) + '</strong>.</p>';
+  }
+
+  /* ---- 2. Найпростіший суматор ---- */
+  function runSimpleSum() {
+    const a = Number(document.getElementById('demoA').value);
+    const b = Number(document.getElementById('demoB').value);
+    document.getElementById('demoRes').textContent = 'Сума: ' + (a + b);
+  }
+
+  /* ---- 3. Живий редактор ---- */
+  const codeEl = document.getElementById('liveCode');
+  const frame  = document.getElementById('previewFrame');
+
+  function render(){
+    const html = codeEl.value;
+    const doc = frame.contentDocument || frame.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+  }
+
+  render();
+
+  let debounce;
+  codeEl.addEventListener('input', () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(render, 250);
+  });
+
+  codeEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab'){
+      e.preventDefault();
+      const start = codeEl.selectionStart;
+      const end = codeEl.selectionEnd;
+      codeEl.value = codeEl.value.substring(0, start) + '  ' + codeEl.value.substring(end);
+      codeEl.selectionStart = codeEl.selectionEnd = start + 2;
+    }
+  });
+
+  /* ---- 4. Квіз ---- */
+  document.querySelectorAll('.quiz').forEach(card => {
+    const toggle = () => card.classList.toggle('open');
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ---- 5. Інтерактивна рефлексія ---- */
+  let chosenMood = '🧮 Круто! Мій калькулятор рахує без помилок!';
+  const moodCards = document.querySelectorAll('.mood-card');
+  moodCards[0].classList.add('active');
+
+  moodCards.forEach(card => {
+    card.addEventListener('click', () => {
+      moodCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      chosenMood = card.dataset.mood;
+    });
+  });
+
+  function submitReflection() {
+    const name  = document.getElementById('rName').value.trim();
+    const skill = document.getElementById('rSkill').value;
+    const idea  = document.getElementById('rIdea').value.trim();
+    const box   = document.getElementById('reflSummary');
+
+    box.style.display = 'block';
+    box.innerHTML =
+      '<strong>🧮 Картка рефлексії сформована!</strong><br>' +
+      '• <b>Учасник:</b> ' + name + '<br>' +
+      '• <b>Настрій:</b> ' + chosenMood + '<br>' +
+      '• <b>Головний прийом:</b> ' + skill + '<br>' +
+      '• <b>Ідея для початкової школи:</b> «' + idea + '»';
+  }
+</script>
+</body>
+</html>
